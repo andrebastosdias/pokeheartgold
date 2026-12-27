@@ -5928,7 +5928,7 @@ static void *BattleScriptGetVarPointer(BattleSystem *battleSystem, BattleContext
     case BSCRIPT_VAR_WAITING_BATTLERS:
         return &ctx->battlersOnField;
     case BSCRIPT_VAR_70:
-        return &battleSystem->unk2478;
+        return &battleSystem->mixedVersions;
     }
 
     return NULL;

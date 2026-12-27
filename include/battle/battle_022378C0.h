@@ -11,6 +11,8 @@ void ov12_02237B6C(BattleSystem *battleSystem);
 void ov12_02237BB8(BattleSystem *battleSystem);
 void ov12_02237CC4(BattleSystem *battleSystem);
 void ov12_02237D00(BattleSystem *battleSystem);
+BOOL ov12_02238358(OverlayManager *man);
+void ov12_0223843C(OverlayManager *man);
 void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup);
 void ov12_0223A664(BattleSystem *battleSystem, BattleSetup *setup);
 
@@ -24,8 +26,6 @@ BOOL ov12_0223A218(OverlayManager *man);
 BOOL ov12_0223A260(OverlayManager *man);
 BOOL ov12_0223A3A8(OverlayManager *man);
 void ov12_02237F18(OverlayManager *man);
-BOOL ov12_02238358(OverlayManager *man);
-void ov12_0223843C(OverlayManager *man);
 BOOL ov12_0223A3F0(OverlayManager *man);
 BOOL ov12_0223A5E4(OverlayManager *man);
 void BgConfig_CleanupBattleMenuBackgrounds(BgConfig *bgConfig);

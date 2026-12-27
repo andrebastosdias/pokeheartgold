@@ -292,7 +292,7 @@ static void BattleControllerPlayer_SelectionScreenInput(BattleSystem *battleSyst
                 break;
             }
 
-            if ((ov12_02261264(BattleSystem_GetOpponentData(battleSystem, battlerId)) == 1) || (ctx->totalTurns)) {
+            if ((ov12_02261264(BattleSystem_GetOpponentData(battleSystem, battlerId)) == BATTLER_CONTROLLER_AI) || (ctx->totalTurns)) {
                 BattleController_EmitSetCommandSelectionMenu(battleSystem, ctx, battlerId, ctx->selectedMonIndex[battlerId]);
                 ctx->unk_0[battlerId] = SSI_STATE_1;
             } else {
@@ -307,7 +307,7 @@ static void BattleControllerPlayer_SelectionScreenInput(BattleSystem *battleSyst
                     continue;
                 }
 
-                if (ov12_02261264(BattleSystem_GetOpponentData(battleSystem, battlerIdCheck)) != 0x1) {
+                if (ov12_02261264(BattleSystem_GetOpponentData(battleSystem, battlerIdCheck)) != BATTLER_CONTROLLER_AI) {
                     continue;
                 }
 

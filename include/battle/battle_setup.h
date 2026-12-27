@@ -20,9 +20,9 @@
 #include "unk_020755E8.h"
 
 struct BattleSetupSub_138 {
-    int unk_0;
-    int unk_4;
-    int unk_8;
+    int totalTurns;
+    int totalTimesFainted;
+    int totalDamage;
 };
 
 struct BattleSetup {                     // declared in trainer_data.h
@@ -66,11 +66,11 @@ struct BattleSetup {                     // declared in trainer_data.h
     u16 localLinkId;
     u8 unk1B2;
     u8 unk1B3;
-    int unk1B4;
+    int unk1B4; // Turn count for this battle
     void *unk1B8;
     int unk1BC;
     SaveData *saveData; // 1c0
-    int unk1C4;
+    BOOL recordingPaused;
     Pokemon *bugContestMon; // 1c8
     u8 unk1CC[BATTLER_MAX];
     BOOL unk_1D0;

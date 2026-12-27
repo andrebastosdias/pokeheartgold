@@ -196,6 +196,8 @@
 .public ov12_02237CC4
 .public ov12_02237D00
 .public ov12_02237ED0
+.public ov12_022387AC
+.public ov12_022389B8
 .public ov12_02238A68
 .public ov12_022395BC
 .public ov12_02239644
@@ -266,8 +268,11 @@
 .public sLinkDoubleTypes
 .public sLinkMultiTypes
 .public sDoubleTypes
+.public ov12_0226BFE8
 .public ov12_0226BFF8
 .public ov12_0226C044
 .public ov12_0226C080
+.public ov12_0226C0A8
 .public ov12_0226C0D0
 .public ov12_0226C0F8
+.public ov12_0226C174

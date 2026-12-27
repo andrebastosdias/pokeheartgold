@@ -483,7 +483,7 @@ static void BattleIOCmd_SlideInBackground(BattleSystem *battleSystem, OpponentDa
     u32 battleType = BattleSystem_GetBattleType(battleSystem);
     BattleInput *battleInput = BattleSystem_GetBattleInput(battleSystem);
 
-    if (opponentData->unk196 == 0) {
+    if (opponentData->controllerType == BATTLER_CONTROLLER_LOCAL) {
         if ((battleType & BATTLE_TYPE_MULTI)
             || ((battleType & BATTLE_TYPE_MULTI) == FALSE && opponentData->battlerType != BATTLER_TYPE_PLAYER_SIDE_SLOT_2)) {
             BattleInput_StartMenuScrollHorizontalTask(battleInput, -0xd00, 0);
@@ -581,7 +581,7 @@ static void BattleIOCmd_UpdateBg(BattleSystem *battleSystem, OpponentData *oppon
 }
 
 static void BattleIOCmd_ClearTouchScreen(BattleSystem *battleSystem, OpponentData *opponentData) {
-    if (opponentData->unk196 == 0) {
+    if (opponentData->controllerType == BATTLER_CONTROLLER_LOCAL) {
         BattleInput *battleInput;
         int partner;
         BattleHpBar *hpBar;
@@ -671,11 +671,11 @@ static void BattleIOCmd_IncrementRecord(BattleSystem *battleSystem, OpponentData
     RecordIncrementMessage *message = (RecordIncrementMessage *)&opponentData->unk94[0];
 
     if (message->battlerType == BATTLER_TYPE_SOLO_PLAYER) {
-        if (opponentData->unk196 == 0) {
+        if (opponentData->controllerType == BATTLER_CONTROLLER_LOCAL) {
             BattleSystem_GameStatIncrement(battleSystem, message->record);
         }
     } else {
-        if (opponentData->unk196 != 0) {
+        if (opponentData->controllerType != BATTLER_CONTROLLER_LOCAL) {
             BattleSystem_GameStatIncrement(battleSystem, message->record);
         }
     }

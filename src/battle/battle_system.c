@@ -838,7 +838,7 @@ void ov12_0223B854(BattleSystem *battleSystem, int battlerId, int selectedMonInd
 }
 
 // used to be related to poketch in dppt
-void ov12_0223B870() {
+void ov12_0223B870(BattleSystem *battleSystem, Pokemon *mon) {
 }
 
 void BattleSystem_SetBackground(BattleSystem *battleSystem) {
@@ -1008,7 +1008,7 @@ void ov12_0223BBD8(UnkBattleSystemSub1D0 *ptr, int index, int a2) {
 }
 
 void ov12_0223BBF0(BattleSystem *battleSystem, u8 a1) {
-    battleSystem->unk23FD = a1;
+    battleSystem->renderMode = a1;
 }
 
 void ov12_0223BBFC(BattleSystem *battleSystem, u8 *a1) {
@@ -1028,7 +1028,7 @@ void ov12_0223BC20(BattleSystem *battleSystem, u8 a1) {
 }
 
 void ov12_0223BC2C(BattleSystem *battleSystem, u8 a1) {
-    battleSystem->unk23FE = a1;
+    battleSystem->battleEnded = a1;
 }
 
 BattleHpBar *BattleSystem_GetHpBar(BattleSystem *battleSystem, int battlerId) {
@@ -1228,10 +1228,10 @@ BOOL ov12_0223C080(BattleSystem *battleSystem) {
 }
 
 void ov12_0223C0C4(BattleSystem *battleSystem) {
-    if (!(battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) || battleSystem->unk247C) {
+    if (!(battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) || battleSystem->playbackTask) {
         return;
     }
-    battleSystem->unk247C = ov12_0226BEC4(battleSystem);
+    battleSystem->playbackTask = ov12_0226BEC4(battleSystem);
 }
 
 u8 BattleSystem_GetChatotVoiceParam(BattleSystem *battleSystem, int battlerId) {

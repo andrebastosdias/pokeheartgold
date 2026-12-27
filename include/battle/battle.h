@@ -483,8 +483,19 @@ typedef struct BattleHpBar {
 
 typedef struct UnkBallData UnkBallData;
 
+enum BattlerControllerType {
+    BATTLER_CONTROLLER_LOCAL,
+    BATTLER_CONTROLLER_AI,
+    BATTLER_CONTROLLER_REMOTE,
+};
+
 typedef struct OpponentData {
-    u32 unk0[6];
+    SysTaskFunc selectCommand;
+    SysTaskFunc selectMove;
+    SysTaskFunc selectTarget;
+    SysTaskFunc selectItem;
+    SysTaskFunc selectPartyMon;
+    SysTaskFunc selectYesNo;
     ManagedSprite *managedSprite;
     u32 *unk1C;
     Pokepic *pokepic;
@@ -497,7 +508,7 @@ typedef struct OpponentData {
     u8 unk94[0x100];
     u8 battlerId;
     u8 battlerType;
-    u8 unk196;
+    u8 controllerType;
     u8 unk197;
     SysTask *unk198;
     u16 unk19C;
@@ -540,9 +551,9 @@ struct BattleSystem {
     u32 *unk10;
     MessageFormat *msgFormat;
     String *msgBuffer;
-    u32 unk1C;
-    u32 unk20;
-    u32 unk24;
+    SysTask *unk1C;
+    SysTask *unk20;
+    SysTask *unk24;
     PaletteData *palette;
     u32 battleType;
     BattleContext *ctx;
@@ -595,8 +606,8 @@ struct BattleSystem {
     u8 *unk23F4;
     u8 *unk23F8;
     u8 isBattleController;
-    u8 unk23FD;
-    u8 unk23FE;
+    u8 renderMode;
+    u8 battleEnded;
     u8 unk240F_0 : 1;
     u8 unk240F_1 : 1;
     u8 unk240E_F : 1;
@@ -622,7 +633,7 @@ struct BattleSystem {
     int unk243C;
     int unk2440;
     u8 unk2442;
-    u8 unk2445;
+    u8 trainerAIOverlayLoaded;
     u16 localLinkId;
     u32 rand;
     u32 randTemp;
@@ -635,8 +646,8 @@ struct BattleSystem {
     u32 unk2474_2 : 1;
     u32 isFishing : 1;
     u32 unk2474_4 : 28;
-    u32 unk2478;
-    SysTask *unk247C;
+    u32 mixedVersions;
+    SysTask *playbackTask;
     u8 chatotVoiceParam[4];
     Pokemon *bugContestCaughtMon;
     u8 unk248C[4];

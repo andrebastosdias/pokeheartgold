@@ -2,6 +2,7 @@
 
 #include "global.h"
 
+#include "battle/battle_controller_opponent.h"
 #include "battle/battle_controller_player.h"
 #include "battle/battle_system.h"
 #include "battle/overlay_12_0224E4FC.h"
@@ -23,7 +24,6 @@ extern const u8 sLinkMultiTypes[BATTLER_MAX][BATTLER_MAX];
 extern const u8 sDoubleTypes[BATTLER_MAX];
 
 OpponentData *ov12_02258D74(BattleSystem *battleSystem, BattlerInit *init);
-void ov12_02260EA4(BattleSystem *battleSystem, OpponentData *opponentData);
 
 enum { CTX_SELECTED_MON_INDEX = 2 };
 
@@ -273,7 +273,7 @@ void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
     }
 
     BOOL mixedVersions = FALSE;
-    battleSystem->unk2478 = 0;
+    battleSystem->mixedVersions = 0;
     battleSystem->unk2474_2 = 0;
     for (i = 0; i < battleSystem->maxBattlers; i++) {
         int version = PlayerProfile_GetVersion(BattleSystem_GetPlayerProfile(battleSystem, i));
@@ -285,8 +285,8 @@ void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
         }
     }
     if (battleSystem->isBattleController) {
-        battleSystem->unk2478 = mixedVersions;
+        battleSystem->mixedVersions = mixedVersions;
     } else {
-        battleSystem->unk2478 = 0;
+        battleSystem->mixedVersions = 0;
     }
 }
