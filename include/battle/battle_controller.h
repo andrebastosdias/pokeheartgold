@@ -21,7 +21,7 @@ void BattleController_EmitTrainerSlideIn(BattleSystem *battleSystem, int battler
 void BattleController_EmitSlideInBackground(BattleSystem *battleSystem, int battlerId);
 void BattleController_EmitSlideHealthBoxIn(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int delay);
 void BattleController_EmitSlideHealthBoxOut(BattleSystem *battleSystem, int battlerId);
-void BattleController_EmitShowPartyMenu(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int a3, int a4, int a5);
+void BattleController_EmitShowPartyMenu(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int listMode, int switchBlocked, int doublesSelection);
 void BattleController_EmitShowYesNoMenu(BattleSystem *battleSystem, BattleContext *ctx, int a2, int a3, int a4, int a5, int a6);
 void BattleController_EmitPrintLinkWaitMessage(BattleSystem *battleSystem, int battlerId);
 void BattleController_EmitPrintAttackMessage(BattleSystem *battleSystem, BattleContext *ctx);

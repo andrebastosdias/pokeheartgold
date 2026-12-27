@@ -107,7 +107,7 @@ void ov12_0225A7AC(BattleSystem *battleSystem, OpponentData *opponent, PartyMenu
     data->command = message->command;
     data->battler = message->battler;
     data->listMode = message->listMode;
-    data->canSwitch = message->canSwitch;
+    data->switchBlocked = message->switchBlocked;
     data->doublesSelection = message->doublesSelection;
     data->unk14 = 0;
     data->battlersSwitchingMask = message->battlersSwitchingMask;

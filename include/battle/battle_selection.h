@@ -68,7 +68,7 @@ typedef struct BattlePartyMenu {
     u8 partnerSlot;
     u8 unk16[0xC];
     u16 unk22;
-    u16 canSwitch;
+    u16 switchBlocked; // Also used as a move ID
     int battler;
     u8 partyOrder[PARTY_SIZE];
     u8 keyPressed;
@@ -110,7 +110,7 @@ typedef struct BattlePartyTask {
     u8 state;
     u8 listMode;
     u8 selectedPartySlot[BATTLER_MAX];
-    int canSwitch;
+    int switchBlocked;
     u16 unk14;
     u8 doublesSelection;
     u8 keyPressed;

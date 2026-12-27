@@ -158,7 +158,7 @@ typedef struct PartyMenuMessage {
     u8 doublesSelection;
     u8 selectedPartySlot[BATTLER_MAX];
     u8 partyOrder[BATTLER_MAX][PARTY_SIZE];
-    int canSwitch;
+    int switchBlocked;
     u8 battlersSwitchingMask;
     u8 padding_25[3];
 } PartyMenuMessage;

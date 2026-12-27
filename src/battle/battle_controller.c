@@ -729,7 +729,7 @@ void BattleController_EmitSelectedBagItem(BattleSystem *battleSystem, int battle
     SendMessage(battleSystem, 0, battler, &message, sizeof(BattleItemUse));
 }
 
-void BattleController_EmitShowPartyMenu(BattleSystem *battleSystem, BattleContext *ctx, int battler, int listMode, int canSwitch, int doublesSelection) {
+void BattleController_EmitShowPartyMenu(BattleSystem *battleSystem, BattleContext *ctx, int battler, int listMode, int switchBlocked, int doublesSelection) {
     PartyMenuMessage message;
     int i, j;
 
@@ -738,7 +738,7 @@ void BattleController_EmitShowPartyMenu(BattleSystem *battleSystem, BattleContex
     message.command = BATTLE_COMMAND_SHOW_PARTY_MENU;
     message.battler = battler;
     message.listMode = listMode;
-    message.canSwitch = canSwitch;
+    message.switchBlocked = switchBlocked;
     message.doublesSelection = doublesSelection;
     message.battlersSwitchingMask = ctx->switchInFlag;
 

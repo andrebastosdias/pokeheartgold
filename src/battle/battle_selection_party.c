@@ -3,13 +3,11 @@
 #include "battle/battle_022378C0.h"
 #include "battle/battle_controller.h"
 #include "battle/battle_input.h"
+#include "battle/battle_party_menu.h"
 #include "battle/battle_selection.h"
 #include "battle/battle_system.h"
 
 #include "unk_020163E0.h"
-
-// The party menu runs in overlay 8
-void ov08_0221BE20(BattlePartyMenu *menu);
 
 void ov12_0225F3FC(SysTask *task, void *taskData) {
     BattleBagTask *data = taskData;
@@ -125,7 +123,7 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
         data->menu->battleSystem = data->battleSystem;
         data->menu->heapId = HEAP_ID_BATTLE;
         data->menu->done = FALSE;
-        data->menu->canSwitch = data->canSwitch;
+        data->menu->switchBlocked = data->switchBlocked;
         data->menu->doublesSelection = data->doublesSelection;
         data->menu->listMode = data->listMode;
         data->menu->unk22 = data->unk14;

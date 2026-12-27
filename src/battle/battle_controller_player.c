@@ -506,23 +506,23 @@ static void BattleControllerPlayer_SelectionScreenInput(BattleSystem *battleSyst
                 ctx->unk_0[battlerId] = SSI_STATE_13;
             }
             break;
-        case SSI_STATE_9: // switching..?
+        case SSI_STATE_9: // Choose a party member
         {
-            int v8;
-            int v9 = 6;
+            BOOL switchBlocked;
+            int doublesSelection = PARTY_SIZE;
             int partnerId;
 
-            v8 = BattlerCanSwitch(battleSystem, ctx, battlerId);
+            switchBlocked = Battler_IsTrapped(battleSystem, ctx, battlerId);
 
             if (((BattleSystem_GetBattlerType(battleSystem, battlerId) == 4) || (BattleSystem_GetBattlerType(battleSystem, battlerId) == 5)) && ((battleType == (BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLES)) || (battleType == (BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLES | BATTLE_TYPE_LINK)) || (battleType == (BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLES | BATTLE_TYPE_FRONTIER)) || ((battleType == (BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLES | BATTLE_TYPE_TAG)) && (BattleSystem_GetBattlerType(battleSystem, battlerId) == 4)))) {
                 partnerId = BattleSystem_GetBattlerIdPartner(battleSystem, battlerId);
 
                 if (ctx->playerActions[partnerId].command == CONTROLLER_COMMAND_POKEMON_INPUT) {
-                    v9 = ctx->playerActions[partnerId].unk8;
+                    doublesSelection = ctx->playerActions[partnerId].unk8;
                 }
             }
 
-            BattleController_EmitShowPartyMenu(battleSystem, ctx, battlerId, 0, v8, v9);
+            BattleController_EmitShowPartyMenu(battleSystem, ctx, battlerId, 0, switchBlocked, doublesSelection);
             ctx->unk_0[battlerId] = SSI_STATE_10;
         }
         // fallthrough
