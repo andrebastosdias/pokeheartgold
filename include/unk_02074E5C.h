@@ -3,6 +3,7 @@
 
 #include "battle/battle.h"
 
+void sub_02074E5C(BattleSystem *battleSystem);
 void sub_02074F9C(BattleSystem *battleSystem, int recipient, int battler, void *message, u32 size);
 
 #endif

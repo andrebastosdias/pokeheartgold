@@ -251,6 +251,16 @@
 .public OpponentData_GetHpBar
 .public ov12_02261280
 .public ov12_02261294
+.public ov12_02261AD4
+.public ov12_02261B2C
+.public ov12_02261B80
+.public ov12_02261CA8
+.public ov12_02261D30
+.public ov12_02261DC8
+.public ov12_02261EB8
+.public ov12_02261ED4
+.public ov12_02261EF0
+.public ov12_02261F38
 .public ov12_02261FD4
 .public ov12_02262014
 .public BattleController_EmitSelectedCommand

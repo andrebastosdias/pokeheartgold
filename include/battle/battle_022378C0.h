@@ -11,8 +11,11 @@ void ov12_02237B6C(BattleSystem *battleSystem);
 void ov12_02237BB8(BattleSystem *battleSystem);
 void ov12_02237CC4(BattleSystem *battleSystem);
 void ov12_02237D00(BattleSystem *battleSystem);
+void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup);
+void ov12_0223A664(BattleSystem *battleSystem, BattleSetup *setup);
 
 // the following functions are static and have yet to be decompiled
+BOOL ov12_022395BC(int trainerClass);
 void ov12_022399D4(OverlayManager *man, BattleSetup *setup);
 BOOL ov12_02239C28(OverlayManager *man);
 void ov12_0223A088(OverlayManager *man);

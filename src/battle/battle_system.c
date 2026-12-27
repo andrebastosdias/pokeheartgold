@@ -725,7 +725,7 @@ u16 BattleSystem_CheckEvolution(BattleSetup *setup, int *selectedMonIndex, int *
 }
 
 u8 BattleSystem_IsInitialized(BattleSystem *battleSystem) {
-    return battleSystem->unk23FC;
+    return battleSystem->isBattleController;
 }
 
 u8 ov12_0223B694(BattleSystem *battleSystem) {
@@ -1173,7 +1173,7 @@ void ov12_0223BF14(BattleSystem *battleSystem, u16 size, u8 *buffer) {
         return;
     }
 
-    if (battleSystem->unk23FC) {
+    if (battleSystem->isBattleController) {
         return;
     }
 
@@ -1193,11 +1193,11 @@ static u8 ov12_0223BFB0(u8 *buffer, u8 *index, u16 *size) {
 }
 
 u16 ov12_0223BFC0(BattleSystem *battleSystem) {
-    return battleSystem->unk2446;
+    return battleSystem->localLinkId;
 }
 
 int ov12_0223BFCC(BattleSystem *battleSystem, u16 battlerId) {
-    return battleSystem->unk2464[battlerId];
+    return battleSystem->linkSeats[battlerId];
 }
 
 u16 BattleSystem_GetTrainerItem(BattleSystem *battleSystem, int battlerId, int index) {

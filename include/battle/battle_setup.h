@@ -56,14 +56,14 @@ struct BattleSetup {                     // declared in trainer_data.h
     u32 unk_170;
     u32 weatherType; // 174
     int levelUpFlag; // 178
-    u8 filler_17C[0x10];
+    int linkPriority[BATTLER_MAX];
     u32 battleSpecial; // 18C
     int safariBalls;   // 190
     BOOL fixedDamaageMovesBanned;
     EvolutionTaskData *evolutionTaskData;
-    int unk_19C;
-    int unk_1A0[4];
-    u16 unk1B0;
+    int battleSeed;
+    int linkSeats[BATTLER_MAX];
+    u16 localLinkId;
     u8 unk1B2;
     u8 unk1B3;
     int unk1B4;
