@@ -1,5 +1,4 @@
 #include "battle/battle_022378C0.h"
-
 #include "battle/battle_controller.h"
 #include "battle/battle_controller_player.h"
 #include "battle/battle_io_command.h"
@@ -125,11 +124,9 @@ void ov12_0223843C(OverlayManager *man) {
 
     // The counters use raw battler IDs 0 and 2 even when Link roles are reversed.
     setup->unk138.totalTurns += ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TURNS, 0);
-    setup->unk138.totalTimesFainted +=
-        ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TIMES_FAINTED, BATTLER_PLAYER)
+    setup->unk138.totalTimesFainted += ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TIMES_FAINTED, BATTLER_PLAYER)
         + ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TIMES_FAINTED, BATTLER_PLAYER2);
-    setup->unk138.totalDamage +=
-        ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_DAMAGE, BATTLER_PLAYER)
+    setup->unk138.totalDamage += ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_DAMAGE, BATTLER_PLAYER)
         + ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_DAMAGE, BATTLER_PLAYER2);
     setup->unk1B4 = ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TURNS, 0);
     setup->recordingPaused = battleSystem->isRecordingPaused;

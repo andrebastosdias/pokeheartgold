@@ -1,7 +1,6 @@
-#include "battle/battle_022378C0.h"
-
 #include "global.h"
 
+#include "battle/battle_022378C0.h"
 #include "battle/battle_controller_opponent.h"
 #include "battle/battle_controller_player.h"
 #include "battle/battle_link.h"
@@ -25,7 +24,9 @@ extern const u8 sDoubleTypes[BATTLER_MAX];
 
 OpponentData *ov12_02258D74(BattleSystem *battleSystem, BattlerInit *init);
 
-enum { CTX_SELECTED_MON_INDEX = 2 };
+enum {
+    CTX_SELECTED_MON_INDEX = 2
+};
 
 static inline BOOL CanLead(Pokemon *mon) {
     return GetMonData(mon, MON_DATA_SPECIES, NULL)

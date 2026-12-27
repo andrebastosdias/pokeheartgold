@@ -1,5 +1,4 @@
 #include "battle/battle_controller_opponent.h"
-
 #include "battle/battle_selection.h"
 #include "battle/battle_system.h"
 
