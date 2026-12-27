@@ -12,5 +12,6 @@ void sub_0202FBF0(SaveData *save, enum HeapID heapID, u32 *out);
 BOOL sub_0202FC48(void);
 void sub_02030260(int battlerId, u32 a1, u8 data);
 u8 sub_0203027C(int battlerId, u32 a1);
+void sub_0203049C(int netId, int priority);
 
 #endif // POKEHEARTGOLD_UNK_0202FBCC_H

@@ -1,38 +1,7 @@
 #include "battle/battle_controller_opponent.h"
 
+#include "battle/battle_selection.h"
 #include "battle/battle_system.h"
-
-// Each group lists handlers for command, move, target, item, party and yes/no input.
-void ov12_0225DAD4(SysTask *task, void *data);
-void ov12_0225E250(SysTask *task, void *data);
-void ov12_0225E568(SysTask *task, void *data);
-void ov12_0225E830(SysTask *task, void *data);
-void ov12_0225F4E0(SysTask *task, void *data);
-void ov12_0225FA44(SysTask *task, void *data);
-
-void ov12_0225E104(SysTask *task, void *data);
-void ov12_0225E404(SysTask *task, void *data);
-void ov12_0225E6FC(SysTask *task, void *data);
-void ov12_0225F3A4(SysTask *task, void *data);
-void ov12_0225F8AC(SysTask *task, void *data);
-void ov12_0225FC80(SysTask *task, void *data);
-
-void ov12_0225E134(SysTask *task, void *data);
-void ov12_0225E4CC(SysTask *task, void *data);
-void ov12_0225E740(SysTask *task, void *data);
-void ov12_0225F3FC(SysTask *task, void *data);
-void ov12_0225F960(SysTask *task, void *data);
-void ov12_0225FCA0(SysTask *task, void *data);
-
-void ov12_0225E1FC(SysTask *task, void *data);
-void ov12_0225E4EC(SysTask *task, void *data);
-void ov12_0225E760(SysTask *task, void *data);
-void ov12_0225F434(SysTask *task, void *data);
-void ov12_0225F980(SysTask *task, void *data);
-void ov12_0225FCC0(SysTask *task, void *data);
-
-void ov12_0225E1D4(SysTask *task, void *data);
-void ov12_0225E154(SysTask *task, void *data);
 
 static inline void SetLocalController(OpponentData *opponentData) {
     opponentData->selectCommand = ov12_0225DAD4;

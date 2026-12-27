@@ -160,7 +160,7 @@ static const BattleCommandPtr sBattleCommands[] = {
 
 void BattleSystem_ExecuteBattlerCommand(BattleSystem *battleSystem, OpponentData *OpponentData) {
     if (OpponentData->unk94[0]) {
-        OpponentData->unk1A8 = 0;
+        OpponentData->linkCommandPending = 0;
         sBattleCommands[OpponentData->unk94[0]](battleSystem, OpponentData);
     }
 }

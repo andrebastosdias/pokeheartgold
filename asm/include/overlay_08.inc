@@ -163,6 +163,7 @@
 .public _s32_div_f
 .public _u32_div_f
 .public gSystem
+.public ov08_0221BE20
 .public ov08_022225D4
 .public BattleSystem_GetBgConfig
 .public BattleSystem_GetBattleType

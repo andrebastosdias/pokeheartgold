@@ -274,7 +274,7 @@ Static main
     Object src/party.c
     Object src/pokedex_util.c
     Object src/battle_regulation.c
-    Object asm/unk_02074E5C.s
+    Object src/battle/battle_link.c
     Object asm/unk_020755E8.s
     Object asm/unk_020773AC.s
     Object asm/unk_02077678.s
@@ -594,6 +594,8 @@ Overlay OVY_12
     Object asm/overlay_12_022387AC.s
     Object src/battle/battle_init.c
     Object asm/overlay_12_022395BC.s
+    Object src/battle/battle_link_exchange.c
+    Object asm/overlay_12_0223A0D4.s
     Object src/battle/battle_link_setup.c
     Object asm/overlay_12_0223A7A0.s
     Object src/battle/battle_system.c
@@ -605,6 +607,18 @@ Overlay OVY_12
     Object asm/overlay_12_02258800.s
     Object src/battle/battle_io_command.c
     Object asm/overlay_12_battle_controller_opponent.s
+    Object src/battle/battle_selection.c
+    Object asm/overlay_12_0225A85C.s
+    Object src/battle/battle_selection_command.c
+    Object asm/overlay_12_0225E154.s
+    Object src/battle/battle_selection_move.c
+    Object asm/overlay_12_0225E404.s
+    Object src/battle/battle_selection_target.c
+    Object asm/overlay_12_0225E830.s
+    Object src/battle/battle_selection_party.c
+    Object asm/overlay_12_0225F8AC.s
+    Object src/battle/battle_selection_yes_no.c
+    Object asm/overlay_12_0225FD14.s
     Object src/battle/battle_controller_init.c
     Object asm/overlay_12_02261270.s
     Object src/battle/battle_controller_opponent.c

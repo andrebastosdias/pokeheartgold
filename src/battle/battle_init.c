@@ -4,12 +4,12 @@
 
 #include "battle/battle_controller_opponent.h"
 #include "battle/battle_controller_player.h"
+#include "battle/battle_link.h"
 #include "battle/battle_system.h"
 #include "battle/overlay_12_0224E4FC.h"
 
 #include "math_util.h"
 #include "pokemon_mood.h"
-#include "unk_02074E5C.h"
 
 typedef struct BattlerInit {
     u8 id;

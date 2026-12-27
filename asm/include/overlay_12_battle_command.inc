@@ -391,7 +391,7 @@
 .public UpdateFriendshipFainted
 .public BattlerSetAbility
 .public BattleSystem_ReloadMonData
-.public Link_QueueNotEmpty
+.public Link_IsQueueEmpty
 .public BattleMon_Get
 .public ov12_022567D4
 .public BattleBuffer_GetNext

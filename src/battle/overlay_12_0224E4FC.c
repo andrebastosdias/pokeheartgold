@@ -209,7 +209,7 @@ BOOL ov12_0224EC74(BattleContext *ctx) {
     return TRUE;
 }
 
-// Link_QueueAdd..?
+// Track the command until this peer acknowledges it.
 void ov12_0224ECC4(BattleContext *ctx, int id, int battlerId, int index) {
     int i;
 
@@ -223,7 +223,7 @@ void ov12_0224ECC4(BattleContext *ctx, int id, int battlerId, int index) {
     GF_ASSERT(i < 16);
 }
 
-// Link_QueueReset..?
+// Clear one matching command for this peer and battler.
 void ov12_0224ED00(BattleContext *ctx, int id, int battlerId, int index) {
     int i;
 
@@ -239,7 +239,7 @@ void ov12_0224ED00(BattleContext *ctx, int id, int battlerId, int index) {
     GF_ASSERT(i < 16);
 }
 
-BOOL Link_QueueNotEmpty(BattleContext *ctx) {
+BOOL Link_IsQueueEmpty(BattleContext *ctx) {
     int i;
     int battlerId;
     int j;

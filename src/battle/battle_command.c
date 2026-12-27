@@ -733,7 +733,7 @@ BOOL BtlCmd_HealthbarSlideOut(BattleSystem *battleSystem, BattleContext *ctx) {
 }
 
 BOOL BtlCmd_Wait(BattleSystem *battleSystem, BattleContext *ctx) {
-    if (Link_QueueNotEmpty(ctx)) {
+    if (Link_IsQueueEmpty(ctx)) {
         BattleScriptIncrementPointer(ctx, 1);
     } else {
         Link_CheckTimeout(ctx);
@@ -6125,7 +6125,7 @@ static void Task_GetExp(SysTask *task, void *inData) {
         break;
 
     case STATE_GET_EXP_WAIT_GAUGE:
-        if (Link_QueueNotEmpty(data->ctx)) {
+        if (Link_IsQueueEmpty(data->ctx)) {
             data->state++;
         }
         break;
@@ -6145,7 +6145,7 @@ static void Task_GetExp(SysTask *task, void *inData) {
         break;
 
     case STATE_GET_EXP_WAIT_LEVEL_UP_EFFECT:
-        if (Link_QueueNotEmpty(data->ctx)) {
+        if (Link_IsQueueEmpty(data->ctx)) {
             TempStatsStruct stats = ov12_0226C354;
             int level = GetMonData(mon, MON_DATA_LEVEL, NULL);
             // Cache the stats from the previous level for later.
@@ -6722,7 +6722,7 @@ static void Task_GetPokemon(SysTask *task, void *inData) {
         }
         break;
     case STATE_GET_POKEMON_BALL_FALL:
-        if (!ov07_02232F60(data->ballData, BALL_ANIM_OPEN) && Link_QueueNotEmpty(data->ctx)) {
+        if (!ov07_02232F60(data->ballData, BALL_ANIM_OPEN) && Link_IsQueueEmpty(data->ctx)) {
             UnkBallData_SetBallAnimation(data->ballData, BALL_ANIM_FALL);
             data->state = STATE_GET_POKEMON_WAIT_FOR_BALL_FALL;
         }
@@ -7103,7 +7103,7 @@ static void Task_GetPokemon(SysTask *task, void *inData) {
         }
         break;
     case STATE_GET_POKEMON_BREAK_OUT_MESSAGE:
-        if (Link_QueueNotEmpty(data->ctx)) {
+        if (Link_IsQueueEmpty(data->ctx)) {
             BattleMessage msg;
             // Break-out messages, including ball shake offsets.
             msg.id = data->tempData[DATA_GET_POKEMON_BALL_SHAKES_TOTAL] + msg_0197_00863;

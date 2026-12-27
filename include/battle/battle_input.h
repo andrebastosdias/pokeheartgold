@@ -225,7 +225,7 @@ void BgConfig_CleanupBattleMenuBackgrounds(BgConfig *config);
 void *BattleInput_NewInit(NARC *a0, NARC *a1, BattleSystem *battleSystem, u32 gender, u8 *a4);
 void BattleInput_Free(BattleInput *battleInput);
 void BattleInput_LoadDefaultResources(BattleInput *battleInput);
-void BattleInput_ChangeMenu(NARC *narc0, NARC *narc1, BattleInput *battleInput, int menuId, int a4, int *a5);
+void BattleInput_ChangeMenu(NARC *narc0, NARC *narc1, BattleInput *battleInput, int menuId, int a4, const void *menu);
 void BattleInput_LoadBallGaugeResources(NARC *narc, BattleInput *battleInput);
 void BattleInput_SetPartyExpPercents(BattleInput *battleInput, u8 *a1);
 void BattleInput_UpdateBallGaugeAnimation(BattleInput *battleInput, u8 *a1, u8 *a2);

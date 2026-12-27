@@ -509,12 +509,12 @@ typedef struct OpponentData {
     u8 battlerId;
     u8 battlerType;
     u8 controllerType;
-    u8 unk197;
+    u8 commandMenuShown;
     SysTask *unk198;
     u16 unk19C;
     int unk1A0;
     NARC *narc;
-    u8 unk1A8;
+    u8 linkCommandPending;
     u8 unk1A9[3];
 } OpponentData;
 
@@ -597,14 +597,14 @@ struct BattleSystem {
     u8 recvBuffer[0x1000];
     u16 unk2228[0x70];
     u16 unk2308[0x70];
-    u16 unk23E8;
-    u16 unk23EA;
-    u16 unk23EC;
-    u16 unk23EE;
-    u16 unk23F0;
-    u16 unk23F2;
-    u8 *unk23F4;
-    u8 *unk23F8;
+    u16 sendReadIndex;
+    u16 sendWriteIndex;
+    u16 sendEndIndex;
+    u16 recvReadIndex;
+    u16 recvWriteIndex;
+    u16 recvEndIndex;
+    u8 *linkSendState;
+    u8 *linkRecvState;
     u8 isBattleController;
     u8 renderMode;
     u8 battleEnded;

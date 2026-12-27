@@ -1452,11 +1452,11 @@ static void BattleInput_FreeDefaultResources(BattleInput *battleInput) {
     }
 }
 
-void BattleInput_ChangeMenu(NARC *narc0, NARC *narc1, BattleInput *battleInput, int menuId, int a4, int *a5) {
+void BattleInput_ChangeMenu(NARC *narc0, NARC *narc1, BattleInput *battleInput, int menuId, int a4, const void *menu) {
     const BattleMenuTemplate *menuTemplate, *prevMenuTemplate;
 
-    if (a5 != NULL) {
-        MI_CpuCopy8(a5, &battleInput->menu, sizeof(BattleInputMenu));
+    if (menu != NULL) {
+        MI_CpuCopy8(menu, &battleInput->menu, sizeof(BattleInputMenu));
     }
 
     battleInput->isTouchDisabled = FALSE;

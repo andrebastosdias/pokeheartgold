@@ -6,6 +6,8 @@
 #include "save_wifi_history.h"
 #include "unk_0202C034.h"
 
+struct BgConfig;
+
 s32 sub_02037C94(void);
 void sub_02037C98(SaveData *saveData, s8 arg1);
 void sub_02037D2C(void);
@@ -146,7 +148,7 @@ void sub_020399A4(s8 arg0);
 u8 sub_020399B8(void);
 void sub_020399DC(u32 errorCode);
 void sub_020399EC(void);
-void sub_020399FC(void);
+void sub_020399FC(enum HeapID heapID, struct BgConfig *bgConfig);
 void sub_02039A00(void);
 BOOL sub_02039AA4(void);
 BOOL sub_02039AD8(int arg0);

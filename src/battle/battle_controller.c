@@ -2,6 +2,7 @@
 
 #include "constants/abilities.h"
 
+#include "battle/battle_link.h"
 #include "battle/battle_message_structs.h"
 #include "battle/battle_system.h"
 #include "battle/overlay_12_0224E4FC.h"
@@ -10,7 +11,6 @@
 #include "pokemon.h"
 #include "unk_0202FBCC.h"
 #include "unk_02035900.h"
-#include "unk_02074E5C.h"
 
 static void PartyGaugeData_New(BattleSystem *battleSystem, BattleContext *ctx, PartyGaugeData *partyGauge, int command, int battler);
 
@@ -134,7 +134,7 @@ void BattleSystem_TryRecvMessage(BattleSystem *battleSystem, int recipient) {
 static void SendMessage(BattleSystem *battleSystem, int recipient, int battler, void *message, u8 size) {
     u8 *data = message;
 
-    if (battleSystem->battleType & BATTLE_TYPE_LINK && (battleSystem->battleSpecial & BATTLE_TYPE_TAG) == FALSE) {
+    if (battleSystem->battleType & BATTLE_TYPE_LINK && (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) == FALSE) {
         if (recipient == 1) {
             for (int i = 0; i < sub_02037454(); i++) {
                 ov12_0224ECC4(battleSystem->ctx, i, battler, *data);
@@ -1215,7 +1215,7 @@ void BattleController_EmitPrintLinkWaitMessage(BattleSystem *battleSystem, int b
     message.command = BATTLE_COMMAND_PRINT_LINK_WAIT_MESSAGE;
     message.recordedInputCount = 0;
 
-    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_STATUS_HIT_DIVE) == FALSE) {
+    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) == FALSE) {
         message.recordedInputCount = ov12_0223BE68(battleSystem, &message.recordedInputs[0]);
         GF_ASSERT(message.recordedInputCount < 28);
         SendMessage(battleSystem, 1, battler, &message, sizeof(LinkWaitMsgMessage));
@@ -1275,7 +1275,7 @@ void BattleController_EmitPrintEscapeMessage(BattleSystem *battleSystem, BattleC
         }
     }
 
-    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_STATUS_HIT_DIVE) == FALSE) {
+    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) == FALSE) {
         message.recordedInputCount = ov12_0223BE68(battleSystem, &message.recordedInputs[0]);
         GF_ASSERT(message.recordedInputCount < 28);
     }
@@ -1290,7 +1290,7 @@ void BattleController_EmitPrintForefitMessage(BattleSystem *battleSystem) {
     message.command = BATTLE_COMMAND_PRINT_FORFEIT_MESSAGE;
     message.recordedInputCount = 0;
 
-    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_STATUS_HIT_DIVE) == FALSE) {
+    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) == FALSE) {
         message.recordedInputCount = ov12_0223BE68(battleSystem, &message.recordedInputs[0]);
         GF_ASSERT(message.recordedInputCount < 28);
     }
@@ -1354,7 +1354,7 @@ void BattleController_EmitSetBattleResults(BattleSystem *battleSystem) {
     message.resultMask = BattleSystem_GetBattleOutcomeFlags(battleSystem);
     message.recordedInputCount = 0;
 
-    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_STATUS_HIT_DIVE) == FALSE) {
+    if ((battleType & BATTLE_TYPE_LINK) && sub_0202FC48() == TRUE && (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) == FALSE) {
         message.recordedInputCount = ov12_0223BE68(battleSystem, &message.recordedInputs[0]);
         GF_ASSERT(message.recordedInputCount <= 28);
     }
@@ -1395,8 +1395,8 @@ BOOL BattleController_RecvCommMessage(BattleSystem *battleSystem, void *data) {
             battleSystem->ctx->battleBuffer[battler][i] = src[i];
         }
     } else if (recipient == 1) {
-        if (battleSystem->opponentData[battler]->unk1A8 == 0) {
-            battleSystem->opponentData[battler]->unk1A8 = 1;
+        if (battleSystem->opponentData[battler]->linkCommandPending == 0) {
+            battleSystem->opponentData[battler]->linkCommandPending = 1;
 
             for (i = 0; i < size; i++) {
                 battleSystem->opponentData[battler]->unk94[i] = src[i];

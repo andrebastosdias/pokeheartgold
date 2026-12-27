@@ -12,7 +12,7 @@ void ov12_0224EBDC(BattleContext *ctx, NarcId narcId, int fileId);
 BOOL ov12_0224EC74(BattleContext *ctx);
 void ov12_0224ECC4(BattleContext *ctx, int id, int battlerId, int index);
 void ov12_0224ED00(BattleContext *ctx, int id, int battlerId, int index);
-BOOL Link_QueueNotEmpty(BattleContext *ctx);
+BOOL Link_IsQueueEmpty(BattleContext *ctx);
 void BattleBuffer_Clear(BattleContext *ctx, int battlerId);
 int BattleMon_Get(BattleContext *ctx, int battlerId, u32 varId, void *data);
 void SetBattlerVar(BattleContext *ctx, int battlerId, u32 varId, void *data);

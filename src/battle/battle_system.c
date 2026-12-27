@@ -164,27 +164,27 @@ u8 *BattleSystem_GetClientMessage(BattleSystem *battleSystem) {
 }
 
 u16 *BattleSystem_GetServerReadIndex(BattleSystem *battleSystem) {
-    return &battleSystem->unk23E8;
+    return &battleSystem->sendReadIndex;
 }
 
 u16 *BattleSystem_GetServerWriteIndex(BattleSystem *battleSystem) {
-    return &battleSystem->unk23EA;
+    return &battleSystem->sendWriteIndex;
 }
 
 u16 *BattleSystem_GetServerEndIndex(BattleSystem *battleSystem) {
-    return &battleSystem->unk23EC;
+    return &battleSystem->sendEndIndex;
 }
 
 u16 *BattleSystem_GetClientReadIndex(BattleSystem *battleSystem) {
-    return &battleSystem->unk23EE;
+    return &battleSystem->recvReadIndex;
 }
 
 u16 *BattleSystem_GetClientWriteIndex(BattleSystem *battleSystem) {
-    return &battleSystem->unk23F0;
+    return &battleSystem->recvWriteIndex;
 }
 
 u16 *BattleSystem_GetClientEndIndex(BattleSystem *battleSystem) {
-    return &battleSystem->unk23F2;
+    return &battleSystem->recvEndIndex;
 }
 
 UnkBattleSystemSub1D0 *ov12_0223A99C(BattleSystem *battleSystem) {
@@ -1012,19 +1012,19 @@ void ov12_0223BBF0(BattleSystem *battleSystem, u8 a1) {
 }
 
 void ov12_0223BBFC(BattleSystem *battleSystem, u8 *a1) {
-    battleSystem->unk23F4 = a1;
+    battleSystem->linkSendState = a1;
 }
 
 void ov12_0223BC08(BattleSystem *battleSystem, u8 *a1) {
-    battleSystem->unk23F8 = a1;
+    battleSystem->linkRecvState = a1;
 }
 
 void ov12_0223BC14(BattleSystem *battleSystem, u8 a1) {
-    *battleSystem->unk23F4 = a1;
+    *battleSystem->linkSendState = a1;
 }
 
 void ov12_0223BC20(BattleSystem *battleSystem, u8 a1) {
-    *battleSystem->unk23F8 = a1;
+    *battleSystem->linkRecvState = a1;
 }
 
 void ov12_0223BC2C(BattleSystem *battleSystem, u8 a1) {
