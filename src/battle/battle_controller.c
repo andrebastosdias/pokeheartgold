@@ -1395,8 +1395,8 @@ BOOL BattleController_RecvCommMessage(BattleSystem *battleSystem, void *data) {
             battleSystem->ctx->battleBuffer[battler][i] = src[i];
         }
     } else if (recipient == 1) {
-        if (battleSystem->opponentData[battler]->linkCommandPending == 0) {
-            battleSystem->opponentData[battler]->linkCommandPending = 1;
+        if (battleSystem->opponentData[battler]->linkCommandPending == FALSE) {
+            battleSystem->opponentData[battler]->linkCommandPending = TRUE;
 
             for (i = 0; i < size; i++) {
                 battleSystem->opponentData[battler]->unk94[i] = src[i];

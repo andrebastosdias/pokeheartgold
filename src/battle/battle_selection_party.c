@@ -8,7 +8,7 @@
 
 #include "unk_020163E0.h"
 
-// Overlay 8 replaces the animation or AI overlay while the party menu is open.
+// The party menu runs in overlay 8
 void ov08_0221BE20(BattlePartyMenu *menu);
 
 void ov12_0225F3FC(SysTask *task, void *taskData) {
@@ -49,7 +49,6 @@ void ov12_0225F434(SysTask *task, void *taskData) {
 }
 
 void ov12_0225F4E0(SysTask *task, void *taskData) {
-    int i;
     BattlePartyTask *data = taskData;
     PaletteData *palette = BattleSystem_GetPaletteData(data->battleSystem);
 
@@ -65,7 +64,7 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
         data->state++;
         break;
     }
-    case 1:
+    case 1: {
         if (PaletteData_GetSelectedBuffersBitmask(palette) != 0) {
             break;
         }
@@ -73,6 +72,7 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
         data->menu = Heap_Alloc(HEAP_ID_BATTLE, sizeof(BattlePartyMenu));
         data->menu->party = SaveArray_Party_Alloc(HEAP_ID_BATTLE);
 
+        int i;
         if ((BattleSystem_GetBattleType(data->battleSystem) & (BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI)) == (BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI)
             || BattleSystem_GetBattleType(data->battleSystem) == BATTLE_TYPE_FRONTIER_WITH_AI_PARTNER) {
             int first, second;
@@ -84,7 +84,7 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
                 second = data->battler;
             }
 
-            // The multi battle menu alternates the two trainers' party slots.
+            // The first trainer uses even slots and the second uses odd slots
             Pokemon *empty = AllocMonZeroed(HEAP_ID_BATTLE);
             for (i = 0; i < PARTY_SIZE; i++) {
                 Party_AddMon(data->menu->party, empty);
@@ -144,6 +144,7 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
         ov08_0221BE20(data->menu);
         data->state++;
         break;
+    }
     case 2:
         if (data->menu->done) {
             ov12_02237BB8(data->battleSystem);

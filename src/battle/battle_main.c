@@ -27,13 +27,6 @@ void sub_020302A4(BattleSetup *setup);
 BOOL ov07_0221BFE0(u32 *data);
 void ov12_022396E8(u32 *data);
 
-enum {
-    CTX_TOTAL_TURNS = 3,
-    CTX_LEVEL_UP_MONS = 4,
-    CTX_TOTAL_TIMES_FAINTED = 6,
-    CTX_TOTAL_DAMAGE = 7,
-};
-
 static inline void RunLocalBattleStep(BattleSystem *battleSystem) {
     if (battleSystem->isBattleController) {
         battleSystem->battleEnded = BattleContext_Main(battleSystem, battleSystem->ctx);
@@ -49,7 +42,7 @@ BOOL ov12_02238358(OverlayManager *man) {
     BattleSystem *battleSystem = OverlayManager_GetData(man);
 
     if ((battleSystem->battleType & BATTLE_TYPE_LINK) && !(battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING)) {
-        // The Link callback sub_02075534 sets battleEnded on every peer.
+        // The end-of-battle packet sets battleEnded on each peer
         if (battleSystem->isBattleController) {
             BattleContext_Main(battleSystem, battleSystem->ctx);
         }
@@ -57,7 +50,7 @@ BOOL ov12_02238358(OverlayManager *man) {
             BattleSystem_ExecuteBattlerCommand(battleSystem, battleSystem->opponentData[i]);
         }
     } else {
-        // Local battles and playback can advance twice in a frame.
+        // Local battles and playback run up to two steps per frame
         RunLocalBattleStep(battleSystem);
         if (!battleSystem->battleEnded) {
             RunLocalBattleStep(battleSystem);
@@ -70,8 +63,6 @@ BOOL ov12_02238358(OverlayManager *man) {
 void ov12_0223843C(OverlayManager *man) {
     BattleSystem *battleSystem = OverlayManager_GetData(man);
     BattleSetup *setup = OverlayManager_GetArgs(man);
-    int i;
-    u16 color;
 
     setup->battleSeed = battleSystem->randTemp;
     setup->battleSpecial = battleSystem->battleSpecial;
@@ -83,6 +74,7 @@ void ov12_0223843C(OverlayManager *man) {
         ov12_02237ED0(battleSystem, 0);
     }
 
+    u16 color;
     if (setup->battleType & (BATTLE_TYPE_NO_EXP | BATTLE_TYPE_CAN_LOSE)) {
         color = RGB_BLACK;
     } else if (battleSystem->battleOutcomeFlag == BATTLE_RESULT_LOSE || battleSystem->battleOutcomeFlag == BATTLE_RESULT_DRAW) {
@@ -97,7 +89,7 @@ void ov12_0223843C(OverlayManager *man) {
         ov12_0223B870(battleSystem, Party_GetMonByIndex(battleSystem->trainerParty[BATTLER_ENEMY], 0));
     }
 
-    for (i = 0; i < BATTLER_MAX; i++) {
+    for (int i = 0; i < BATTLER_MAX; i++) {
         Party_Copy(battleSystem->trainerParty[i], setup->party[i]);
         Heap_Free(battleSystem->trainerParty[i]);
         PlayerProfile_Copy(battleSystem->playerProfile[i], setup->profile[i]);
@@ -117,12 +109,11 @@ void ov12_0223843C(OverlayManager *man) {
     setup->unk_134 = (struct UnkStruct_02067A60 *)battleSystem->unk9C;
     setup->safariBalls = battleSystem->safariBallCnt;
 
-    // Strip the two transient escape flags before returning the result.
-    setup->winFlag = battleSystem->battleOutcomeFlag & 0x3F;
+    setup->winFlag = battleSystem->battleOutcomeFlag & (u8) ~(BATTLE_RESULT_TRY_FLEE | BATTLE_RESULT_TRY_FLEE_WAIT);
     setup->unk_170 = battleSystem->unk243C;
     setup->levelUpFlag = ov12_022581D4(battleSystem, battleSystem->ctx, CTX_LEVEL_UP_MONS, 0);
 
-    // The counters use raw battler IDs 0 and 2 even when Link roles are reversed.
+    // Count battlers 0 and 2 even when Link roles are reversed
     setup->unk138.totalTurns += ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TURNS, 0);
     setup->unk138.totalTimesFainted += ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TIMES_FAINTED, BATTLER_PLAYER)
         + ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TIMES_FAINTED, BATTLER_PLAYER2);
@@ -131,7 +122,7 @@ void ov12_0223843C(OverlayManager *man) {
     setup->unk1B4 = ov12_022581D4(battleSystem, battleSystem->ctx, CTX_TOTAL_TURNS, 0);
     setup->recordingPaused = battleSystem->isRecordingPaused;
 
-    for (i = 0; i < BATTLER_MAX; i++) {
+    for (int i = 0; i < BATTLER_MAX; i++) {
         Heap_Free(battleSystem->unk1D0[i].unk0);
     }
     Heap_Free(battleSystem->msgBuffer);
@@ -147,7 +138,7 @@ void ov12_0223843C(OverlayManager *man) {
     ParticleSystem_FreeAll();
     ov07_0221BFE0(battleSystem->unk8C);
     BattleContext_Delete(battleSystem->ctx);
-    for (i = 0; i < battleSystem->maxBattlers; i++) {
+    for (int i = 0; i < battleSystem->maxBattlers; i++) {
         OpponentData_Delete(battleSystem, battleSystem->opponentData[i], battleSystem->renderMode);
     }
     PokepicManager_Delete(battleSystem->pokepicManager);

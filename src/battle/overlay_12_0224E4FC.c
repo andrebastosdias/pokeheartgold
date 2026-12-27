@@ -209,7 +209,7 @@ BOOL ov12_0224EC74(BattleContext *ctx) {
     return TRUE;
 }
 
-// Track the command until this peer acknowledges it.
+// Track the command until this peer acknowledges it
 void ov12_0224ECC4(BattleContext *ctx, int id, int battlerId, int index) {
     int i;
 
@@ -223,7 +223,7 @@ void ov12_0224ECC4(BattleContext *ctx, int id, int battlerId, int index) {
     GF_ASSERT(i < 16);
 }
 
-// Clear one matching command for this peer and battler.
+// Clear only the first matching command
 void ov12_0224ED00(BattleContext *ctx, int id, int battlerId, int index) {
     int i;
 

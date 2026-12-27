@@ -68,7 +68,7 @@ static void sub_02075554(PlayerProfile *profile, SavePalPad *entries, SavePalPad
 static void sub_020755B4(int netId, int size, void *message, void *data);
 static u32 sub_020755E4(void);
 
-// The exchange uses BattleLinkSetup until the live battle installs its BattleSystem.
+// Handlers receive BattleLinkSetup during setup and BattleSystem during battle
 static const BattleLinkHandler sBattleLinkHandlers[] = {
     { sub_02075534, sub_020342B8, NULL         }, // End battle
     { sub_02075028, sub_020342B8, NULL         }, // Controller message
@@ -121,7 +121,7 @@ static u32 sub_02074EE4(void) {
 }
 
 static u32 sub_02074EEC(void) {
-    // The packet starts at the validity flag and carries 1000 bytes in total.
+    // The validity flag counts toward the 1000 bytes
     return LINK_VOICE_SIZE;
 }
 
@@ -187,14 +187,12 @@ static void *sub_02074F94(int netId, void *data) {
 }
 
 void sub_02074F9C(BattleSystem *battleSystem, int recipient, int battler, void *message, u8 size) {
-    int i;
-    u8 *src;
     BattleMessageInfo *info = Heap_Alloc(HEAP_ID_BATTLE, sizeof(BattleMessageInfo));
     u8 *dest = BattleSystem_GetServerMessage(battleSystem);
     u16 *writeIndex = BattleSystem_GetServerWriteIndex(battleSystem);
     u16 *endIndex = BattleSystem_GetServerEndIndex(battleSystem);
 
-    // Keep each packet contiguous and leave one byte free at the end.
+    // Wrap before the header so the packet stays together
     if (*writeIndex + sizeof(BattleMessageInfo) + size + 1 > sizeof(battleSystem->sendBuffer)) {
         *endIndex = *writeIndex;
         *writeIndex = 0;
@@ -204,14 +202,14 @@ void sub_02074F9C(BattleSystem *battleSystem, int recipient, int battler, void *
     info->battler = battler;
     info->size = size;
 
-    src = (u8 *)info;
-    for (i = 0; i < sizeof(BattleMessageInfo); i++) {
+    u8 *src = (u8 *)info;
+    for (int i = 0; i < sizeof(BattleMessageInfo); i++) {
         dest[*writeIndex] = src[i];
         (*writeIndex)++;
     }
 
     src = message;
-    for (i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++) {
         dest[*writeIndex] = src[i];
         (*writeIndex)++;
     }
@@ -371,8 +369,8 @@ BOOL sub_020752D8(BattleLinkSetup *link) {
     if (sub_02037B38(LINK_SYNC_PAL_PAD) == FALSE) {
         return FALSE;
     }
-    // The original passes the same length as the Chatot packet here.
-    return sub_02036FD8(LINK_BATTLE_PAL_PAD, &link->send, 1000);
+    // Pal Pad uses the Chatot send size despite registering sizeof(SavePalPad)
+    return sub_02036FD8(LINK_BATTLE_PAL_PAD, &link->send, LINK_VOICE_SIZE);
 }
 
 static void sub_0207530C(int netId, int size, void *message, void *data) {
@@ -442,10 +440,9 @@ static void sub_02075434(SysTask *task, void *data) {
     u16 *readIndex = BattleSystem_GetServerReadIndex(send->battleSystem);
     u16 *writeIndex = BattleSystem_GetServerWriteIndex(send->battleSystem);
     u16 *endIndex = BattleSystem_GetServerEndIndex(send->battleSystem);
-    int size;
 
     switch (send->state) {
-    case 0:
+    case 0: {
         if (sub_02037190() != LINK_SEND_CAPACITY || *readIndex == *writeIndex) {
             break;
         }
@@ -454,11 +451,12 @@ static void sub_02075434(SysTask *task, void *data) {
             *endIndex = 0;
         }
 
-        size = sizeof(BattleMessageInfo) + (src[*readIndex + 2] | (src[*readIndex + 3] << 8));
+        int size = sizeof(BattleMessageInfo) + (src[*readIndex + 2] | (src[*readIndex + 3] << 8));
         if (sub_02037030(LINK_BATTLE_COMMAND, &src[*readIndex], size) == TRUE) {
             *readIndex += size;
         }
         break;
+    }
     case LINK_TASK_STOP:
     default:
         Heap_Free(send);
@@ -473,7 +471,6 @@ static void sub_020754C0(SysTask *task, void *data) {
     u16 *readIndex = BattleSystem_GetClientReadIndex(receive->battleSystem);
     u16 *writeIndex = BattleSystem_GetClientWriteIndex(receive->battleSystem);
     u16 *endIndex = BattleSystem_GetClientEndIndex(receive->battleSystem);
-    int size;
 
     switch (receive->state) {
     case 0:
@@ -486,7 +483,7 @@ static void sub_020754C0(SysTask *task, void *data) {
         }
 
         if (BattleController_RecvCommMessage(receive->battleSystem, &src[*readIndex]) == TRUE) {
-            size = sizeof(BattleMessageInfo) + (src[*readIndex + 2] | (src[*readIndex + 3] << 8));
+            int size = sizeof(BattleMessageInfo) + (src[*readIndex + 2] | (src[*readIndex + 3] << 8));
             *readIndex += size;
         }
         break;

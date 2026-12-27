@@ -57,7 +57,7 @@ typedef struct BattleTargetTask {
 
 typedef struct BattlePartyMenu {
     Party *party;
-    void *unk4;
+    void *unk04;
     BattleSystem *battleSystem;
     enum HeapID heapId;
     u8 unk10;
@@ -78,16 +78,16 @@ typedef struct BattlePartyMenu {
 } BattlePartyMenu;
 
 typedef struct BattleBagMenu {
-    void *unk0;
+    void *unk00;
     BattlePartyMenu *partyMenu;
-    u32 unk8;
+    u32 unk08;
     u8 partySlots[BATTLER_MAX];
     u8 unk10[0x24];
 } BattleBagMenu;
 
 typedef struct BattleBagTask {
     BattleSystem *battleSystem;
-    void *unk4;
+    void *unk04;
     BattleBagMenu *menu;
     u8 command;
     u8 battler;
@@ -133,7 +133,7 @@ typedef struct BattleYesNoTask {
     u16 printer;
 } BattleYesNoTask;
 
-// Each group lists handlers for command, move, target, item, party and yes/no input.
+// Local input
 void ov12_0225DAD4(SysTask *task, void *data);
 void ov12_0225E250(SysTask *task, void *data);
 void ov12_0225E568(SysTask *task, void *data);
@@ -141,6 +141,7 @@ void ov12_0225E830(SysTask *task, void *data);
 void ov12_0225F4E0(SysTask *task, void *data);
 void ov12_0225FA44(SysTask *task, void *data);
 
+// AI input
 void ov12_0225E104(SysTask *task, void *data);
 void ov12_0225E404(SysTask *task, void *data);
 void ov12_0225E6FC(SysTask *task, void *data);
@@ -148,6 +149,7 @@ void ov12_0225F3A4(SysTask *task, void *data);
 void ov12_0225F8AC(SysTask *task, void *data);
 void ov12_0225FC80(SysTask *task, void *data);
 
+// Remote input
 void ov12_0225E134(SysTask *task, void *data);
 void ov12_0225E4CC(SysTask *task, void *data);
 void ov12_0225E740(SysTask *task, void *data);
@@ -155,6 +157,7 @@ void ov12_0225F3FC(SysTask *task, void *data);
 void ov12_0225F960(SysTask *task, void *data);
 void ov12_0225FCA0(SysTask *task, void *data);
 
+// Recorded input
 void ov12_0225E1FC(SysTask *task, void *data);
 void ov12_0225E4EC(SysTask *task, void *data);
 void ov12_0225E760(SysTask *task, void *data);
@@ -162,6 +165,7 @@ void ov12_0225F434(SysTask *task, void *data);
 void ov12_0225F980(SysTask *task, void *data);
 void ov12_0225FCC0(SysTask *task, void *data);
 
+// Pal Park and Safari Zone
 void ov12_0225E1D4(SysTask *task, void *data);
 void ov12_0225E154(SysTask *task, void *data);
 

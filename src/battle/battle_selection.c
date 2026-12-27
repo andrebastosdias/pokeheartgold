@@ -18,7 +18,7 @@ void ov12_0225A524(BattleSystem *battleSystem, OpponentData *opponent, CommandSe
     data->ballStatusBattler = message->ballStatusBattler;
     data->switchingOrCanPickCommandMask = message->switchingOrCanPickCommandMask;
 
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < (int)NELEMS(data->ballStatus); i++) {
         for (int j = 0; j < PARTY_SIZE; j++) {
             data->ballStatus[i][j] = message->ballStatus[i][j];
         }

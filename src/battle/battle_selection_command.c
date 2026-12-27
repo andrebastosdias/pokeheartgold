@@ -23,14 +23,12 @@ void ov12_0225DAD4(SysTask *task, void *taskData) {
     u32 type = BattleSystem_GetBattleType(data->battleSystem);
     int partner = BattleSystem_GetBattlerIdPartner(data->battleSystem, data->battler);
     BattleHpBar *partnerBar = partner != data->battler ? BattleSystem_GetHpBar(data->battleSystem, partner) : NULL;
-    BattleInputMove moves;
-    BattleMessage msg;
-    BattleInputMainMenu menu;
     NARC *bgNarc;
     NARC *objNarc;
 
     switch (data->state) {
-    case 0:
+    case 0: {
+        BattleInputMove moves;
         for (int i = 0; i < MAX_MON_MOVES; i++) {
             moves.moveNo[i] = data->moves[i];
             moves.pp[i] = data->curPP[i];
@@ -39,7 +37,9 @@ void ov12_0225DAD4(SysTask *task, void *taskData) {
         BattleInput_LoadFightMenuText(BattleSystem_GetBattleInput(data->battleSystem), data->battlerType, &moves);
         data->state++;
         // fallthrough
+    }
     case 1: {
+        BattleMessage msg;
         MsgData *messages = BattleSystem_GetMessageLoader(data->battleSystem);
         if (type & BATTLE_TYPE_TUTORIAL) {
             switch (ov12_0223BB04(data->battleSystem)) {
@@ -86,12 +86,13 @@ void ov12_0225DAD4(SysTask *task, void *taskData) {
         ov12_02261FD4(opponent, data->battleSystem);
         data->state = 4;
         // fallthrough
-    case 4:
+    case 4: {
         if (BattleInput_CheckFeedbackDone(input) == FALSE) {
             break;
         }
         bgNarc = NARC_New(NARC_a_0_0_7, HEAP_ID_BATTLE);
         objNarc = NARC_New(NARC_a_0_0_8, HEAP_ID_BATTLE);
+        BattleInputMainMenu menu;
         menu.battlerId = data->battler;
         menu.battlerType = data->battlerType;
         menu.selectedMon = data->partySlot;
@@ -142,6 +143,7 @@ void ov12_0225DAD4(SysTask *task, void *taskData) {
         }
         data->state = 5;
         break;
+    }
     case 5:
         if (gSystem.newKeys & PAD_BUTTON_START) {
             for (int i = 0; i < BattleSystem_GetMaxBattlers(data->battleSystem); i++) {
@@ -165,7 +167,7 @@ void ov12_0225DAD4(SysTask *task, void *taskData) {
                 data->state = 7;
             }
             break;
-        // The original emits separate copies of the bag and party transitions.
+        // Keep the Bag and Pokemon cases separate for matching
         case BATTLE_INPUT_BAG:
             bgNarc = NARC_New(NARC_a_0_0_7, HEAP_ID_BATTLE);
             objNarc = NARC_New(NARC_a_0_0_8, HEAP_ID_BATTLE);
@@ -203,7 +205,7 @@ void ov12_0225DAD4(SysTask *task, void *taskData) {
             GF_ASSERT(FALSE);
             break;
         }
-        // The original also overwrites state 7 on the no-moves path.
+        // Overwrites state 7 for BATTLE_TYPE_NO_MOVES
         data->state = 8;
         break;
     case 7:

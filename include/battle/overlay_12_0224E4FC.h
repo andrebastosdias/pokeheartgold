@@ -5,6 +5,15 @@
 
 #include "battle/battle.h"
 
+enum BattleContextVar {
+    CTX_SELECTED_MON_INDEX = 2,
+    CTX_TOTAL_TURNS = 3,
+    CTX_LEVEL_UP_MONS = 4,
+    CTX_TOTAL_TIMES_FAINTED = 6,
+    CTX_TOTAL_DAMAGE = 7,
+    CTX_AI_SELECTED_TARGET = 11,
+};
+
 void BattleSystem_GetBattleMon(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, u8 monIndex);
 void BattleSystem_ReloadMonData(BattleSystem *battleSystem, BattleContext *ctx, int battlerId, int monIndex);
 void ReadBattleScriptFromNarc(BattleContext *ctx, NarcId narcId, int fileId);

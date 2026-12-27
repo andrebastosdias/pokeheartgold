@@ -1,4 +1,5 @@
 #include "constants/battle_menu.h"
+#include "constants/battle_subscript.h"
 #include "constants/message_tags.h"
 #include "constants/sndseq.h"
 #include "constants/species.h"
@@ -70,7 +71,7 @@ void ov12_0225FA44(SysTask *task, void *taskData) {
         if (data->promptMsg != 0) {
             MsgData *messages = BattleSystem_GetMessageLoader(data->battleSystem);
             BattleMessage msg;
-            if (data->yesNoType == 5) {
+            if (data->yesNoType == YES_NO_GIVE_NICKNAME) {
                 msg.tag = TAG_NICKNAME | 0x80;
                 msg.param[0] = data->nickname;
             } else {
@@ -91,20 +92,20 @@ void ov12_0225FA44(SysTask *task, void *taskData) {
         BattleInputTwoOptionMenu menu;
         menu.moveNo = data->move;
         switch (data->yesNoType) {
-        case 0:
-        case 5:
+        case YES_NO_BASIC:
+        case YES_NO_GIVE_NICKNAME:
             BattleInput_ChangeMenu(bgNarc, objNarc, input, BATTLE_MENU_YES_NO, FALSE, &menu);
             break;
-        case 1:
+        case YES_NO_FORGET_MOVE:
             BattleInput_ChangeMenu(bgNarc, objNarc, input, BATTLE_MENU_KEEP_FORGET_MOVE, FALSE, &menu);
             break;
-        case 2:
+        case YES_NO_GIVE_UP_ON_MOVE:
             BattleInput_ChangeMenu(bgNarc, objNarc, input, BATTLE_MENU_GIVE_UP_ON_MOVE, FALSE, &menu);
             break;
-        case 3:
+        case YES_NO_NEXT_MON:
             BattleInput_ChangeMenu(bgNarc, objNarc, input, BATTLE_MENU_SWITCH_OR_FLEE, FALSE, &menu);
             break;
-        case 4:
+        case YES_NO_CHANGE_MON:
             BattleInput_ChangeMenu(bgNarc, objNarc, input, BATTLE_MENU_SWITCH_OR_KEEP, FALSE, &menu);
             break;
         default:

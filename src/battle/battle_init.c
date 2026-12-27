@@ -15,7 +15,7 @@ typedef struct BattlerInit {
     u8 type;
 } BattlerInit;
 
-// Role tables in overlay_12_022378C0.s. Multi indexes both axes by seat.
+// Link multi indexes battler types by the local seat and the battler's seat
 extern const u8 sSoloTypes[2];
 extern const u8 sLinkSoloTypes[2][2];
 extern const u8 sLinkDoubleTypes[2][BATTLER_MAX];
@@ -24,17 +24,13 @@ extern const u8 sDoubleTypes[BATTLER_MAX];
 
 OpponentData *ov12_02258D74(BattleSystem *battleSystem, BattlerInit *init);
 
-enum {
-    CTX_SELECTED_MON_INDEX = 2
-};
-
 static inline BOOL CanLead(Pokemon *mon) {
     return GetMonData(mon, MON_DATA_SPECIES, NULL)
         && !GetMonData(mon, MON_DATA_IS_EGG, NULL)
         && GetMonData(mon, MON_DATA_HP, NULL);
 }
 
-// An exhausted scan stores the party count, even when it is less than six.
+// If no mon can battle, the selected slot is the party count
 static inline void SelectLead(BattleSystem *battleSystem, int battler) {
     int slot;
 
@@ -47,7 +43,7 @@ static inline void SelectLead(BattleSystem *battleSystem, int battler) {
     ov12_022582B8(battleSystem, battleSystem->ctx, CTX_SELECTED_MON_INDEX, battler, slot);
 }
 
-// The second battler sharing a party must skip its partner's lead.
+// Skip the partner's lead when both battlers share a party
 static inline void SelectDoubleLead(BattleSystem *battleSystem, int battler, int owner) {
     int slot;
 
@@ -90,10 +86,7 @@ static inline void InitLinkParties(BattleSystem *battleSystem, BattleSetup *setu
 }
 
 void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
-    int i, j;
-    Pokemon *mon;
-    int gender;
-    BattlerInit init;
+    int i;
 
     battleSystem->battleType = setup->battleType;
     for (i = 0; i < BATTLER_MAX; i++) {
@@ -143,25 +136,24 @@ void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
         battleSystem->trainers[i] = setup->trainer[i];
     }
 
-    // The context consumes the first four battle RNG draws before maxBattlers is set.
+    // BattleContext_New rolls for all four battlers even in singles
     battleSystem->ctx = BattleContext_New(battleSystem);
     for (i = 0; i < BATTLER_MAX; i++) {
         battleSystem->trainerParty[i] = SaveArray_Party_Alloc(HEAP_ID_BATTLE);
         battleSystem->unk248C[i] = setup->unk1CC[i];
     }
     for (i = 0; i < BATTLER_MAX; i++) {
-        for (j = 0; j < Party_GetCount(setup->party[i]); j++) {
-            mon = Party_GetMonByIndex(setup->party[i], j);
-            gender = GetMonGender(mon);
+        for (int j = 0; j < Party_GetCount(setup->party[i]); j++) {
+            Pokemon *mon = Party_GetMonByIndex(setup->party[i], j);
+            int gender = GetMonGender(mon);
             SetMonData(mon, MON_DATA_GENDER, &gender);
         }
     }
 
+    BattlerInit init;
     if (battleSystem->battleType & BATTLE_TYPE_LINK) {
-        u8 localId;
-
         sub_02074E5C(battleSystem);
-        localId = ov12_0223BFC0(battleSystem);
+        u8 localId = ov12_0223BFC0(battleSystem);
         ov12_0223A664(battleSystem, setup);
 
         if (battleSystem->battleType & BATTLE_TYPE_FRONTIER) {
@@ -195,23 +187,24 @@ void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
                 SelectDoubleLead(battleSystem, i, i & 1);
             }
         } else {
-            InitBattlers(battleSystem, &init, sLinkSoloTypes[localId], 2);
+            InitBattlers(battleSystem, &init, sLinkSoloTypes[localId], NELEMS(sLinkSoloTypes[localId]));
             for (i = 0; i < BATTLER_MAX; i++) {
                 Party_Copy(setup->party[i], battleSystem->trainerParty[i]);
                 SelectLead(battleSystem, i);
             }
         }
-        // Link Frontier and multi also initialize the party order inside their branches.
+        // Link Frontier and multi battles set the party order twice
         ov12_02256F28(battleSystem, battleSystem->ctx);
     } else if (battleSystem->battleType & BATTLE_TYPE_TAG) {
-        // Only the player side shares a party in tag battles.
+        // Only the player side shares a party
         int firstSlot;
 
         InitBattlers(battleSystem, &init, sDoubleTypes, BATTLER_MAX);
         CopyParties(battleSystem, setup);
         for (i = 0; i < battleSystem->maxBattlers; i++) {
+            int j;
             for (j = 0; j < BattleSystem_GetPartySize(battleSystem, i); j++) {
-                mon = BattleSystem_GetPartyMon(battleSystem, i, j);
+                Pokemon *mon = BattleSystem_GetPartyMon(battleSystem, i, j);
                 if (i == BATTLER_PLAYER2) {
                     if (CanLead(mon) && firstSlot != j) {
                         break;
@@ -244,7 +237,7 @@ void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
         ov12_02256F28(battleSystem, battleSystem->ctx);
         battleSystem->isBattleController = TRUE;
     } else {
-        InitBattlers(battleSystem, &init, sSoloTypes, 2);
+        InitBattlers(battleSystem, &init, sSoloTypes, NELEMS(sSoloTypes));
         for (i = 0; i < BATTLER_MAX; i++) {
             Party_Copy(setup->party[i], battleSystem->trainerParty[i]);
             SelectLead(battleSystem, i);
@@ -254,7 +247,7 @@ void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
     }
 
     if (battleSystem->battleType & BATTLE_TYPE_PAL_PARK) {
-        mon = Party_GetMonByIndex(battleSystem->trainerParty[BATTLER_ENEMY], 0);
+        Pokemon *mon = Party_GetMonByIndex(battleSystem->trainerParty[BATTLER_ENEMY], 0);
         GetMonData(mon, MON_DATA_OT_NAME, battleSystem->trainers[BATTLER_ENEMY].name);
     }
 
@@ -262,32 +255,32 @@ void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup) {
         && (ov12_022395BC(battleSystem->trainers[BATTLER_ENEMY].data.trainerClass) == TRUE
             || ov12_022395BC(battleSystem->trainers[BATTLER_ENEMY2].data.trainerClass) == TRUE)) {
         for (i = 0; i < Party_GetCount(battleSystem->trainerParty[BATTLER_PLAYER]); i++) {
-            mon = Party_GetMonByIndex(battleSystem->trainerParty[BATTLER_PLAYER], i);
+            Pokemon *mon = Party_GetMonByIndex(battleSystem->trainerParty[BATTLER_PLAYER], i);
             MonApplyFriendshipMod(mon, FRIENDSHIP_EVENT_LEAGUE_BATTLE, battleSystem->location);
             ApplyMonMoodModifier(mon, MON_MOOD_MODIFIER_2);
         }
         for (i = 0; i < Party_GetCount(battleSystem->trainerParty[BATTLER_PLAYER2]); i++) {
-            mon = Party_GetMonByIndex(battleSystem->trainerParty[BATTLER_PLAYER2], i);
+            Pokemon *mon = Party_GetMonByIndex(battleSystem->trainerParty[BATTLER_PLAYER2], i);
             MonApplyFriendshipMod(mon, FRIENDSHIP_EVENT_LEAGUE_BATTLE, battleSystem->location);
             ApplyMonMoodModifier(mon, MON_MOOD_MODIFIER_2);
         }
     }
 
     BOOL mixedVersions = FALSE;
-    battleSystem->mixedVersions = 0;
-    battleSystem->unk2474_2 = 0;
+    battleSystem->mixedVersions = FALSE;
+    battleSystem->unk2474_2 = FALSE;
     for (i = 0; i < battleSystem->maxBattlers; i++) {
         int version = PlayerProfile_GetVersion(BattleSystem_GetPlayerProfile(battleSystem, i));
         if (version != GAME_VERSION) {
             mixedVersions = TRUE;
         }
         if (version != VERSION_HEARTGOLD && version != VERSION_SOULSILVER) {
-            battleSystem->unk2474_2 = 1;
+            battleSystem->unk2474_2 = TRUE;
         }
     }
     if (battleSystem->isBattleController) {
         battleSystem->mixedVersions = mixedVersions;
     } else {
-        battleSystem->mixedVersions = 0;
+        battleSystem->mixedVersions = FALSE;
     }
 }

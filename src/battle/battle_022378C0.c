@@ -175,7 +175,7 @@ void ov12_02237B0C(BattleSystem *battleSystem) {
     FontID_Release(FONT_UNK_4);
     ov12_0223BBF0(battleSystem, 3);
 
-    if (battleSystem->trainerAIOverlayLoaded == 0) {
+    if (battleSystem->trainerAIOverlayLoaded == FALSE) {
         UnloadOverlayByID(FS_OVERLAY_ID(OVY_7));
     } else {
         UnloadOverlayByID(FS_OVERLAY_ID(trainer_ai));
@@ -198,7 +198,7 @@ void ov12_02237B6C(BattleSystem *battleSystem) {
 void ov12_02237BB8(BattleSystem *battleSystem) {
     UnloadOverlayByID(FS_OVERLAY_ID(OVY_8));
 
-    if (battleSystem->trainerAIOverlayLoaded == 0) {
+    if (battleSystem->trainerAIOverlayLoaded == FALSE) {
         HandleLoadOverlay(FS_OVERLAY_ID(OVY_7), OVY_LOAD_ASYNC);
     } else {
         HandleLoadOverlay(FS_OVERLAY_ID(trainer_ai), OVY_LOAD_ASYNC);

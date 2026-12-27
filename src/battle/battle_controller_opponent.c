@@ -5,13 +5,12 @@
 #include "battle/battle_system.h"
 #include "msgdata/msg/msg_0197.h"
 
-// Ordinary Link battles count all runners by side, including simultaneous escapes.
+// If both sides flee on the same turn, the battle ends in a draw
 void ov12_022619E4(BattleSystem *battleSystem, OpponentData *opponentData, EscapeMsgMessage *escape, BattleMessage *msg) {
-    int i;
     int player = 0;
     int enemy = 0;
 
-    for (i = 0; i < BattleSystem_GetMaxBattlers(battleSystem); i++) {
+    for (int i = 0; i < BattleSystem_GetMaxBattlers(battleSystem); i++) {
         if (escape->escaperBitmask & MaskOfFlagNo(i)) {
             if (BattleSystem_GetBattlerSide(battleSystem, i)) {
                 enemy++;
@@ -48,7 +47,7 @@ void ov12_022619E4(BattleSystem *battleSystem, OpponentData *opponentData, Escap
     }
 }
 
-// Frontier battles, including Link Frontier, use the separate forfeit command.
+// Link Frontier uses the Frontier forfeit message
 void ov12_02261AD4(BattleSystem *battleSystem, OpponentData *opponentData, BattleMessage *msg) {
     msg->id = msg_0197_00956;
     msg->tag = TAG_TRNAME;

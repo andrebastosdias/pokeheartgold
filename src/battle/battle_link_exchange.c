@@ -9,6 +9,8 @@
 #include "unk_020379A0.h"
 #include "unk_02037C94.h"
 
+#define LINK_EXCHANGE_TIMEOUT 1800
+
 enum BattleExchangeState {
     EXCHANGE_INIT,
     EXCHANGE_WAIT_FADE_IN,
@@ -71,7 +73,7 @@ BOOL ov12_02239C28(OverlayManager *man) {
             sub_02037AC0(LINK_SYNC_PRIORITY);
             link->timeout = 0;
             link->state++;
-        } else if (++link->timeout > 1800) {
+        } else if (++link->timeout > LINK_EXCHANGE_TIMEOUT) {
             sub_02039AD8(1);
         }
         break;
@@ -136,7 +138,7 @@ BOOL ov12_02239C28(OverlayManager *man) {
         }
         break;
     case EXCHANGE_PREPARE_TRAINER_1:
-        // Peer 0 supplies the two opposing trainers and parties in Link Frontier.
+        // Peer 0 sends both opposing trainers and their parties in Link Frontier
         if (!(link->setup->battleType & BATTLE_TYPE_FRONTIER)) {
             link->state = EXCHANGE_FINISH;
             break;
@@ -238,7 +240,7 @@ BOOL ov12_02239C28(OverlayManager *man) {
             if (link->state == EXCHANGE_FINISH) {
                 PaletteData_BeginPaletteFade(link->palette, PLTTBUF_MAIN_BG_F | PLTTBUF_MAIN_OBJ_F, 0xFFFF, 0, 0, 16, RGB_BLACK);
             }
-        } else if (++link->timeout > 1800) {
+        } else if (++link->timeout > LINK_EXCHANGE_TIMEOUT) {
             sub_02039AD8(1);
         }
         break;

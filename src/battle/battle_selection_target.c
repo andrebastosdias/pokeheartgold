@@ -94,7 +94,7 @@ void ov12_0225E568(SysTask *task, void *taskData) {
             int target = data->selection;
             u32 type = BattleSystem_GetBattleType(data->battleSystem);
             if (target != BATTLE_INPUT_CANCEL) {
-                // The menu and result are one-based. Doubles roles start at 2.
+                // Convert the one-based menu choice to a battler type
                 u8 battlerIds[BATTLER_TYPE_ENEMY_SIDE_SLOT_2 + 1];
                 ov12_0223C1A0(data->battleSystem, battlerIds);
                 if (type & BATTLE_TYPE_DOUBLES) {
@@ -114,8 +114,7 @@ void ov12_0225E568(SysTask *task, void *taskData) {
 
 void ov12_0225E6FC(SysTask *task, void *taskData) {
     BattleTargetTask *data = taskData;
-    // Battle context variable 11 holds the target selected for this battler.
-    int target = ov12_022581D4(data->battleSystem, BattleSystem_GetBattleContext(data->battleSystem), 11, data->battler) + 1;
+    int target = ov12_022581D4(data->battleSystem, BattleSystem_GetBattleContext(data->battleSystem), CTX_AI_SELECTED_TARGET, data->battler) + 1;
     GF_ASSERT(target < BATTLER_MAX + 1);
     BattleController_EmitSelectedTarget(data->battleSystem, data->battler, target);
     BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);

@@ -32,7 +32,7 @@ static inline void SetRemoteController(OpponentData *opponentData) {
     opponentData->controllerType = BATTLER_CONTROLLER_REMOTE;
 }
 
-// Playback supplies recorded choices through the local controller.
+// Playback uses the local controller type
 static inline void SetPlaybackController(OpponentData *opponentData) {
     opponentData->selectCommand = ov12_0225E1FC;
     opponentData->selectMove = ov12_0225E4EC;
@@ -66,7 +66,7 @@ void ov12_02260EA4(BattleSystem *battleSystem, OpponentData *opponentData) {
             SetLocalController(opponentData);
         }
     } else if ((battleType & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_MULTI)) == (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_MULTI)) {
-        // In Link Frontier the controller runs both opponents. The players occupy IDs 0 and 2.
+        // Link Frontier assigns the players to battlers 0 and 2
         if (opponentData->battlerType & BATTLER_TYPE_IS_ENEMY) {
             if (BattleSystem_IsInitialized(battleSystem)) {
                 SetAIController(opponentData);
@@ -81,7 +81,7 @@ void ov12_02260EA4(BattleSystem *battleSystem, OpponentData *opponentData) {
             SetLocalController(opponentData);
         }
     } else if (battleType & BATTLE_TYPE_MULTI) {
-        // Each peer controls only its own battler, even on the same side.
+        // In multi battles the partner also uses remote input
         if (battleSpecial & BATTLE_SPECIAL_RECORDING) {
             SetPlaybackController(opponentData);
         } else if (opponentData->battlerType != BattleSystem_GetBattlerType(battleSystem, ov12_0223BFC0(battleSystem))) {
@@ -109,14 +109,12 @@ void ov12_02260EA4(BattleSystem *battleSystem, OpponentData *opponentData) {
         } else {
             SetSpecialController(opponentData, ov12_0225DAD4, ov12_0225FA44, BATTLER_CONTROLLER_LOCAL);
         }
+    } else if (opponentData->battlerType & BATTLER_TYPE_IS_ENEMY) {
+        SetAIController(opponentData);
+    } else if (battleSpecial & BATTLE_SPECIAL_RECORDING) {
+        SetPlaybackController(opponentData);
     } else {
-        if (opponentData->battlerType & BATTLER_TYPE_IS_ENEMY) {
-            SetAIController(opponentData);
-        } else if (battleSpecial & BATTLE_SPECIAL_RECORDING) {
-            SetPlaybackController(opponentData);
-        } else {
-            SetLocalController(opponentData);
-        }
+        SetLocalController(opponentData);
     }
 }
 

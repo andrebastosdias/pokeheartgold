@@ -3,29 +3,27 @@
 #include "unk_02035900.h"
 
 void ov12_0223A664(BattleSystem *battleSystem, BattleSetup *setup) {
-    int peers[BATTLER_MAX];
-    int priority[BATTLER_MAX];
-    int i, j, temp;
-    int localId, count;
-
     if (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING) {
         battleSystem->isBattleController = TRUE;
         return;
     }
 
+    int i;
+    int peers[BATTLER_MAX];
+    int priority[BATTLER_MAX];
     for (i = 0; i < BATTLER_MAX; i++) {
         peers[i] = i;
         priority[i] = setup->linkPriority[i];
     }
 
-    localId = sub_0203769C();
-    count = sub_02037454();
+    int localId = sub_0203769C();
+    int count = sub_02037454();
 
-    // Only a strictly higher priority can displace the first peer.
+    // The lowest peer ID wins a tie for highest priority
     for (i = 0; i < count - 1; i++) {
-        for (j = i + 1; j < count; j++) {
+        for (int j = i + 1; j < count; j++) {
             if (priority[i] < priority[j]) {
-                temp = peers[i];
+                int temp = peers[i];
                 peers[i] = peers[j];
                 peers[j] = temp;
                 temp = priority[i];
@@ -35,7 +33,7 @@ void ov12_0223A664(BattleSystem *battleSystem, BattleSetup *setup) {
         }
     }
 
-    // The opposite side reverses the send-out sequence in StartEncounter.
+    // StartEncounter reverses the send-out order on the other side
     if (peers[0] == localId) {
         battleSystem->isBattleController = TRUE;
     } else if (!(battleSystem->battleType & BATTLE_TYPE_FRONTIER)) {
