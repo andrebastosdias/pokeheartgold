@@ -146,7 +146,12 @@ Static main
     Object src/unk_0202F370.c
     Object src/safari_zone.c
     Object src/photo_album.c
+    Object src/unk_0202FBCC.c
     Object asm/unk_0202FBCC.s
+    Object src/unk_02030260.c
+    Object asm/unk_020302A4.s
+    Object src/unk_0203049C.c
+    Object asm/unk_020304B4.s
     Object asm/unk_02030A98.s
     Object src/unk_0203170C.c
     Object asm/unk_020318C8.s
@@ -155,10 +160,20 @@ Static main
     Object src/pokewalker.c
     Object src/save_trainer_house.c
     Object asm/unk_02032844.s
+    Object src/unk_02033AE0.c
     Object asm/unk_02033AE0.s
+    Object src/unk_0203410C.c
     Object asm/unk_02034354.s
     Object asm/unk_02034B0C.s
     Object asm/unk_02035900.s
+    Object src/unk_02036FD8.c
+    Object asm/unk_02037498.s
+    Object src/unk_0203769C.c
+    Object asm/unk_020376F8.s
+    Object src/unk_0203786C.c
+    Object asm/unk_020378CC.s
+    Object src/unk_02037974.c
+    Object src/unk_020379A0.c
     Object asm/unk_020379A0.s
     Object src/unk_02037C94.c
     Object asm/unk_0203A3B0.s

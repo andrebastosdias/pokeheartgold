@@ -13,13 +13,13 @@ u32 sub_0205A35C(struct UnkStruct_02059E1C *fieldSystem_unk80);
 void sub_0205A3B0(struct UnkStruct_02059E1C *fieldSystem_unk80, int a1, int a2);
 int sub_0205A39C(struct UnkStruct_02059E1C *fieldSystem_unk80);
 int sub_0205A47C(struct UnkStruct_02059E1C *fieldSystem_unk80, int a1);
-void sub_0205A408(void);
-void sub_0205A430(void);
-void sub_0205A40C(void);
-void sub_0205A410(void);
-void sub_02059AE4(void);
+void sub_0205A408(int netId, int size, void *data, void *context);
+void sub_0205A430(int netId, int size, void *data, void *context);
+void sub_0205A40C(int netId, int size, void *data, void *context);
+void sub_0205A410(int netId, int size, void *data, void *context);
+void sub_02059AE4(int netId, int size, void *data, void *context);
 u32 sub_02059B08(void);
-void sub_02059B18(void);
-void sub_02059B34(void);
+void *sub_02059B18(int netId, void *context, int size);
+void sub_02059B34(int netId, int size, void *data, void *context);
 
 #endif // POKEHEARTGOLD_UNK_02058AEC_H

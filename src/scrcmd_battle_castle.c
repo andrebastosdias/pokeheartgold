@@ -279,10 +279,13 @@ static u32 sub_0204FE30(UnkStruct_0204FBDC *a0, FieldSystem *fieldSystem) {
     return 0;
 }
 
-void sub_0204FE58(u32 a0, u32 unused, UnkStruct_0204FB20 *a2, UnkStruct_0204FB20 *a3) {
-    a3->unk01++;
-    if (sub_0203769C() != a0) {
-        a3->partnerTeam[0] = a2->playerTeam[0];
-        a3->partnerTeam[1] = a2->playerTeam[1];
+void sub_0204FE58(int netId, int size, void *data, void *context) {
+    UnkStruct_0204FB20 *sender = data;
+    UnkStruct_0204FB20 *local = context;
+
+    local->unk01++;
+    if (sub_0203769C() != netId) {
+        local->partnerTeam[0] = sender->playerTeam[0];
+        local->partnerTeam[1] = sender->playerTeam[1];
     }
 }

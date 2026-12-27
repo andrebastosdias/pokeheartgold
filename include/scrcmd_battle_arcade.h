@@ -12,6 +12,6 @@ typedef struct UnkStruct_02050060 {
     u16 *result;
 } UnkStruct_02050060;
 
-void sub_02050398(u32, u32, UnkStruct_02050060 *, UnkStruct_02050060 *);
+void sub_02050398(int netId, int size, void *data, void *context);
 
 #endif // POKEHEARTGOLD_SCRCMD_BATTLE_HALL_H

@@ -3,6 +3,7 @@
 
 #include "overlay_44_02232E9C.h"
 
+int ov00_021E6964(void);
 s32 ov00_021E6A70(u32 arg0, u32 arg1);
 int ov00_021E6EBC(void);
 void ov00_021E7220(s32 arg0);

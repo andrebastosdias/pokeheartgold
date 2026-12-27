@@ -23,11 +23,6 @@
 .public Pokedex_Copy
 .public Save_Pokedex_Get
 .public Options_Copy
-.public sub_0202FBCC
-.public sub_0202FBD4
-.public sub_0202FBF0
-.public sub_0202FC24
-.public sub_0202FC48
 .public sub_0202FC5C
 .public sub_0202FC74
 .public sub_0202FC90
@@ -36,12 +31,11 @@
 .public sub_0202FE14
 .public sub_0202FEB8
 .public sub_02030250
-.public sub_02030260
-.public sub_0203027C
+.public sub_02030258
 .public sub_020302A4
-.public sub_0203049C
 .public sub_020304B4
 .public sub_020304F0
+.public sub_020306DC
 .public sub_0203077C
 .public sub_020307AC
 .public sub_020307DC
@@ -66,7 +60,6 @@
 .public Party_GetMaxCount
 .public Party_GetCount
 .public Party_GetMonByIndex
-.public MIi_CpuClear32
 .public MIi_CpuCopy32
 .public MI_CpuFill8
 .public MI_CpuCopy8

@@ -61,7 +61,7 @@ static u8 _0210F904[] = " GAME";
 static u8 _0210F90C[] = "FREAK";
 static u8 _0210F914[] = " FULL";
 
-s32 sub_02037C94(void) {
+u32 sub_02037C94(void) {
     return 70;
 }
 
@@ -753,50 +753,52 @@ void sub_02038A94(void) {
     sub_020381C0(sub_020389BC, 0);
 }
 
-void sub_02038B3C(u8 arg0, u8 arg1, u8 *arg2) {
+void sub_02038B3C(int netId, int size, void *data, void *context) {
+    u8 *message = data;
     u32 i;
     if (!sub_0203769C()) {
         BOOL var_r3 = TRUE;
         for (i = 0; i < 6; i++) {
-            if (_0210F90C[i] != arg2[i]) {
+            if (_0210F90C[i] != message[i]) {
                 var_r3 = FALSE;
                 break;
             }
         }
         if (var_r3 && !_021D4150->unk57) {
-            _0210F904[0] = arg0;
+            _0210F904[0] = netId;
             sub_02037184(7, _0210F904);
         } else {
-            _0210F914[0] = arg0;
+            _0210F914[0] = netId;
             sub_02037184(7, _0210F914);
         }
     }
 }
 
-void sub_02038B9C(u32 arg0, u32 arg1, u8 *arg2) {
+void sub_02038B9C(int netId, int size, void *data, void *context) {
+    u8 *message = data;
     u32 i;
     BOOL var_r4 = TRUE;
     for (i = 1; i < 6; i++) {
-        if (_0210F904[i] != arg2[i]) {
+        if (_0210F904[i] != message[i]) {
             var_r4 = FALSE;
             break;
         }
     }
     if (var_r4) {
-        u8 temp_r4 = *arg2;
+        u8 temp_r4 = *message;
         if (temp_r4 == sub_0203769C()) {
             _021D4150->unk4C = 1;
         }
     } else {
         var_r4 = TRUE;
         for (i = 1; i < 6; i++) {
-            if (_0210F914[i] != arg2[i]) {
+            if (_0210F914[i] != message[i]) {
                 var_r4 = FALSE;
                 break;
             }
         }
         if (var_r4) {
-            u8 temp_r4_2 = *arg2;
+            u8 temp_r4_2 = *message;
             u8 r0 = sub_0203769C();
             if (temp_r4_2 == r0) {
                 _021D4150->unk4C = 2;
@@ -805,7 +807,7 @@ void sub_02038B9C(u32 arg0, u32 arg1, u8 *arg2) {
     }
 }
 
-s32 sub_02038C18(void) {
+u32 sub_02038C18(void) {
     return 6;
 }
 
@@ -1078,7 +1080,7 @@ void sub_020391D0(void) {
     }
 }
 
-void sub_02039220(void) {
+void sub_02039220(int netId, int size, void *data, void *context) {
     if (!sub_0203769C()) {
         _021D4150->unk50 = 0;
         sub_020381C0(sub_020391D0, 0);
@@ -1417,7 +1419,7 @@ BOOL sub_02039918(void) {
     return FALSE;
 }
 
-u8 sub_0203993C(void) {
+int sub_0203993C(void) {
     if (_021D4150) {
         return _021D4150->unk4E;
     }
@@ -1440,8 +1442,7 @@ void sub_02039980(void *arg0) {
 }
 
 int sub_02039998(void) {
-    sub_0203993C();
-    return sub_02034044();
+    return sub_02034044(sub_0203993C());
 }
 
 void sub_020399A4(s8 arg0) {

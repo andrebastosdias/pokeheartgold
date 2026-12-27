@@ -9,7 +9,6 @@
 #include "battle/battle_setup.h"
 #include "field/encounter_check.h"
 #include "fielddata/script/scr_seq/event_D10R0101.h"
-#include "frontier/overlay_80.h"
 
 #include "blackout.h"
 #include "catching_show.h"
@@ -770,7 +769,7 @@ void CallTask_02050960(TaskManager *taskManager, s32 target, s32 maxLevel, u32 f
     FieldSystem *fieldSystem = TaskManager_GetFieldSystem(taskManager);
     Encounter *encounter;
     BattleSetup *setup;
-    u32 result;
+    int result;
     u32 mode;
 
     if (flag == 0) {
@@ -825,7 +824,7 @@ static BOOL sub_02051540(TaskManager *taskManager) {
 void sub_02051598(FieldSystem *fieldSystem, void *param1, s32 battleType) {
     Encounter *encounter;
     BattleSetup *setup = BattleSetup_New(HEAP_ID_FIELD2, battleType);
-    u32 var;
+    int var;
 
     sub_020522F0(setup, fieldSystem, param1);
     sub_0202FBF0(fieldSystem->saveData, HEAP_ID_FIELD2, &var);
@@ -840,7 +839,7 @@ void sub_02051598(FieldSystem *fieldSystem, void *param1, s32 battleType) {
 void sub_020515FC(FieldSystem *fieldSystem, Party *party, s32 battleType) {
     Encounter *encounter;
     BattleSetup *setup = BattleSetup_New(HEAP_ID_FIELD2, battleType);
-    u32 var;
+    int var;
 
     sub_020520B0(setup, fieldSystem, party, NULL);
     sub_0202FBF0(fieldSystem->saveData, HEAP_ID_FIELD2, &var);

@@ -12,10 +12,10 @@ void sub_02058180();
 void sub_02058190(FieldSystem *fieldSystem);
 void sub_02058284(void);
 void sub_020582A8(void);
-void sub_02058720(void);
+void sub_02058720(int netId, int size, void *data, void *context);
 BOOL sub_02058740(void);
-void sub_020588CC(void);
-void sub_020588DC(void);
+void sub_020588CC(int netId, int size, void *data, void *context);
+void *sub_020588DC(int netId, void *context, int size);
 int AdjustQuantityUsingDPad(s16 *quantity, u16 a1);
 
 #endif // POKEHEARTGOLD_UNK_02058034_H

@@ -12,7 +12,7 @@ typedef struct UnkStruct_0204F1E4 {
     u16 *result;
 } UnkStruct_0204F1E4;
 
-void sub_0204F85C(u32, u32, UnkStruct_0204F1E4 *, UnkStruct_0204F1E4 *);
+void sub_0204F85C(int netId, int size, void *data, void *context);
 void sub_0204F878(SaveData *, u32, u8);
 
 #endif // POKEHEARTGOLD_SCRCMD_20_H

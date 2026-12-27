@@ -33,26 +33,20 @@ typedef struct BattleLinkTask {
     u8 state;
 } BattleLinkTask;
 
-typedef struct BattleLinkHandler {
-    void (*receive)(int, int, void *, void *);
-    u32 (*size)(void);
-    void *(*destination)(int, void *);
-} BattleLinkHandler;
-
 static u32 sub_02074ED8(void);
 static u32 sub_02074EDC(void);
 static u32 sub_02074EE4(void);
 static u32 sub_02074EEC(void);
 static u32 sub_02074EF4(void);
-static void *sub_02074EF8(int netId, void *data);
-static void *sub_02074F18(int netId, void *data);
-static void *sub_02074F38(int netId, void *data);
-static void *sub_02074F54(int netId, void *data);
-static void *sub_02074F74(int netId, void *data);
-static void *sub_02074F7C(int netId, void *data);
-static void *sub_02074F84(int netId, void *data);
-static void *sub_02074F8C(int netId, void *data);
-static void *sub_02074F94(int netId, void *data);
+static void *sub_02074EF8(int netId, void *data, int size);
+static void *sub_02074F18(int netId, void *data, int size);
+static void *sub_02074F38(int netId, void *data, int size);
+static void *sub_02074F54(int netId, void *data, int size);
+static void *sub_02074F74(int netId, void *data, int size);
+static void *sub_02074F7C(int netId, void *data, int size);
+static void *sub_02074F84(int netId, void *data, int size);
+static void *sub_02074F8C(int netId, void *data, int size);
+static void *sub_02074F94(int netId, void *data, int size);
 static void sub_02075028(int netId, int size, void *message, void *data);
 static void sub_020750B4(int netId, int size, void *message, void *data);
 static void sub_0207513C(int netId, int size, void *message, void *data);
@@ -69,7 +63,7 @@ static void sub_020755B4(int netId, int size, void *message, void *data);
 static u32 sub_020755E4(void);
 
 // Handlers receive BattleLinkSetup during setup and BattleSystem during battle
-static const BattleLinkHandler sBattleLinkHandlers[] = {
+static const LinkPacketHandler sBattleLinkHandlers[] = {
     { sub_02075534, sub_020342B8, NULL         }, // End battle
     { sub_02075028, sub_020342B8, NULL         }, // Controller message
     { sub_020750B4, sub_02074ED8, NULL         }, // Controller priority
@@ -129,7 +123,7 @@ static u32 sub_02074EF4(void) {
     return sizeof(Trainer);
 }
 
-static void *sub_02074EF8(int netId, void *data) {
+static void *sub_02074EF8(int netId, void *data, int size) {
     BattleSetup *setup = ((BattleLinkSetup *)data)->setup;
     if (setup->battleType & BATTLE_TYPE_FRONTIER) {
         return setup->profile[netId * 2];
@@ -137,7 +131,7 @@ static void *sub_02074EF8(int netId, void *data) {
     return setup->profile[netId];
 }
 
-static void *sub_02074F18(int netId, void *data) {
+static void *sub_02074F18(int netId, void *data, int size) {
     BattleSetup *setup = ((BattleLinkSetup *)data)->setup;
     if (setup->battleType & BATTLE_TYPE_FRONTIER) {
         return &setup->trainer[netId * 2];
@@ -145,7 +139,7 @@ static void *sub_02074F18(int netId, void *data) {
     return &setup->trainer[netId];
 }
 
-static void *sub_02074F38(int netId, void *data) {
+static void *sub_02074F38(int netId, void *data, int size) {
     BattleSetup *setup = ((BattleLinkSetup *)data)->setup;
     if (setup->battleType & BATTLE_TYPE_FRONTIER) {
         return setup->party[netId * 2];
@@ -153,7 +147,7 @@ static void *sub_02074F38(int netId, void *data) {
     return setup->party[netId];
 }
 
-static void *sub_02074F54(int netId, void *data) {
+static void *sub_02074F54(int netId, void *data, int size) {
     BattleSetup *setup = ((BattleLinkSetup *)data)->setup;
     if (setup->battleType & BATTLE_TYPE_FRONTIER) {
         return setup->chatot[netId * 2];
@@ -161,27 +155,27 @@ static void *sub_02074F54(int netId, void *data) {
     return setup->chatot[netId];
 }
 
-static void *sub_02074F74(int netId, void *data) {
+static void *sub_02074F74(int netId, void *data, int size) {
     BattleLinkSetup *link = data;
     return &link->setup->trainer[BATTLER_ENEMY];
 }
 
-static void *sub_02074F7C(int netId, void *data) {
+static void *sub_02074F7C(int netId, void *data, int size) {
     BattleLinkSetup *link = data;
     return &link->setup->trainer[BATTLER_ENEMY2];
 }
 
-static void *sub_02074F84(int netId, void *data) {
+static void *sub_02074F84(int netId, void *data, int size) {
     BattleLinkSetup *link = data;
     return link->setup->party[BATTLER_ENEMY];
 }
 
-static void *sub_02074F8C(int netId, void *data) {
+static void *sub_02074F8C(int netId, void *data, int size) {
     BattleLinkSetup *link = data;
     return link->setup->party[BATTLER_ENEMY2];
 }
 
-static void *sub_02074F94(int netId, void *data) {
+static void *sub_02074F94(int netId, void *data, int size) {
     BattleLinkSetup *link = data;
     return link->palPad[netId];
 }

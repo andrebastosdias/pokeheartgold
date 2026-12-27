@@ -15,21 +15,15 @@ typedef struct UnkCommStruct {
     u8 unk8[0x5D0];
 } UnkCommStruct; // Size: 0x5D8
 
-typedef struct UnkFuncs {
-    void (*unk0)(BOOL, u32, SafariZoneAreaSet *, UnkCommStruct *);
-    u32 (*unk4)();
-    u32 (*unk8)(int, int);
-} UnkFuncs;
-
-static u32 ov03_02258828();
-static u32 ov03_02258830(int mult, int arg1);
-static void ov03_0225884C(BOOL unkBool, u32 arg1_unused, SafariZoneAreaSet *areaSetSrc, UnkCommStruct *unkCommStruct);
+static u32 ov03_02258828(void);
+static void *ov03_02258830(int netId, void *context, int size);
+static void ov03_0225884C(int netId, int size, void *data, void *context);
 
 static void ov03_02258810(void *ptr, UnkCommStruct *unkCommStruct) {
     unkCommStruct->func = ptr;
 }
 
-static const UnkFuncs ov03_022597FC = {
+static const LinkPacketHandler ov03_022597FC = {
     ov03_0225884C,
     ov03_02258828,
     ov03_02258830
@@ -39,19 +33,21 @@ static void ov03_02258814(UnkCommStruct *unkCommStruct) {
     sub_0203410C(&ov03_022597FC, 1, unkCommStruct);
 }
 
-static u32 ov03_02258828() {
+static u32 ov03_02258828(void) {
     return 744;
 }
 
-static u32 ov03_02258830(int mult, int arg1) {
-    GF_ASSERT(mult < 2);
-    return arg1 + 8 + (744 * mult);
+static void *ov03_02258830(int netId, void *context, int size) {
+    UnkCommStruct *comm = context;
+    GF_ASSERT(netId < 2);
+    return comm->unk8 + (744 * netId);
 }
 
-static void ov03_0225884C(BOOL unkBool, u32 arg1_unused, SafariZoneAreaSet *areaSetSrc, UnkCommStruct *unkCommStruct) {
-    if (unkBool != sub_0203769C()) {
-        SafariZone_SetAreaSet(unkCommStruct->safariZone, 1, areaSetSrc);
-        SafariZone_SetLinkLeaderFromProfile(unkCommStruct->safariZone, sub_02034818(unkBool), HEAP_ID_FIELD2);
+static void ov03_0225884C(int netId, int size, void *data, void *context) {
+    UnkCommStruct *unkCommStruct = context;
+    if (netId != sub_0203769C()) {
+        SafariZone_SetAreaSet(unkCommStruct->safariZone, 1, data);
+        SafariZone_SetLinkLeaderFromProfile(unkCommStruct->safariZone, sub_02034818(netId), HEAP_ID_FIELD2);
     }
 }
 

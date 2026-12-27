@@ -528,10 +528,13 @@ BOOL ScrCmd_697(ScriptContext *ctx) {
     return FALSE;
 }
 
-void sub_0204F85C(u32 a0, u32 unused, UnkStruct_0204F1E4 *a2, UnkStruct_0204F1E4 *a3) {
-    a3->unk01++;
-    if (sub_0203769C() != a0) {
-        a3->partnerTeam = a2->playerTeam;
+void sub_0204F85C(int netId, int size, void *data, void *context) {
+    UnkStruct_0204F1E4 *sender = data;
+    UnkStruct_0204F1E4 *local = context;
+
+    local->unk01++;
+    if (sub_0203769C() != netId) {
+        local->partnerTeam = sender->playerTeam;
     }
 }
 

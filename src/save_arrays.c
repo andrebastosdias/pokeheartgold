@@ -32,6 +32,7 @@
 #include "save_vars_flags.h"
 #include "save_wifi_history.h"
 #include "unk_0202E41C.h"
+#include "unk_0202FBCC.h"
 #include "unk_02030A98.h"
 
 // These macros are temporary. As the respective sources
@@ -329,7 +330,6 @@ MigratedPokemon *Save_MigratedPokemon_Get(SaveData *saveData) {
 }
 
 DECL_CHUNK_EX(sub_020312A4, sub_020312AC)
-DECL_CHUNK_EX(sub_0202FBCC, sub_0202FBD4)
 
 const struct ExtraSaveChunkHeader gExtraSaveChunkHeaders[] = {
     {

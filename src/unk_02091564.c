@@ -14,7 +14,7 @@
 FS_EXTERN_OVERLAY(OVY_53);
 const OverlayManagerTemplate gApplication_OakSpeech = { OakSpeech_Init, OakSpeech_Main, OakSpeech_Exit, FS_OVERLAY_ID(OVY_53) };
 
-static const UnkStruct_02091564 sUnkTable_02106078[] = {
+static const LinkPacketHandler sUnkTable_02106078[] = {
     { sub_020576C0, sub_02057798,         NULL         },
     { sub_0205779C, sub_02057A08,         NULL         },
     { sub_02091570, sub_020342C4,         NULL         },
@@ -138,11 +138,11 @@ u32 sub_02091568() {
     return 0x590;
 }
 
-void sub_02091570() {
+void sub_02091570(int netId, int size, void *data, void *context) {
 }
 
 void sub_02091574(void *arg0) {
-    sub_0203410C(&sUnkTable_02106078, NELEMS(sUnkTable_02106078), arg0);
+    sub_0203410C(sUnkTable_02106078, NELEMS(sUnkTable_02106078), arg0);
 }
 
 u32 sub_02091588() {

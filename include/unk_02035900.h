@@ -3,14 +3,59 @@
 
 #include "global.h"
 
-#include "safari_zone.h"
+#include "unk_02033AE0.h"
 #include "unk_02037C94.h"
 
+typedef struct LinkReceiveState {
+    int received;
+    u8 *destination;
+    u16 size;
+    u8 command;
+} LinkReceiveState;
+
+typedef struct LinkCommState {
+    u8 filler_000[0x494];
+    u8 *receiveData;
+    LinkBuffer sendBuffer;
+    LinkBuffer hostBuffer;
+    u8 filler_4B0[0x6C];
+    LinkBuffer peerBuffers[8];
+    u8 filler_57C[4];
+    LinkPacketQueue sendQueue;
+    LinkPacketQueue hostQueue;
+    LinkReceiveState peerReceive[8];
+    LinkReceiveState hostReceive;
+    u8 filler_62C[0x68];
+    u16 connectedMask;
+    u8 filler_696[0x10];
+    u8 seats[4];
+    u8 filler_6AA[0xC];
+    u8 wifiReady;
+    u8 unk6B7;
+    u8 error;
+    u8 skipUpdate;
+    u8 skipReceive;
+    u8 filler_6BB[5];
+} LinkCommState;
+
+typedef struct LinkComm {
+    u8 filler_0[4];
+    void *allocation;
+    LinkCommState *state;
+} LinkComm;
+
+extern LinkComm _021D4140;
+
 BOOL sub_02036144(void);
-BOOL sub_020373B4(u16 arg0);
+BOOL sub_020373B4(u16 netId);
 BOOL sub_02036FD8(int command, void *data, int size);
-BOOL sub_02037030(int arg0, void *arg1, int arg2);
+BOOL sub_02037030(int command, void *data, int size);
+BOOL sub_02037088(int command, void *data, int size);
+BOOL sub_02037108(int command, void *data, int size);
+BOOL sub_02037184(int command, void *data);
 int sub_02037190(void);
+void sub_020372E4(void);
+void sub_02037334(void);
 int sub_02037454(void);
 BOOL sub_02037474(void);
 void sub_020374E4(void);
@@ -18,11 +63,13 @@ void sub_02037504(void);
 u16 sub_0203769C(void);
 void sub_020378E4(int a0);
 void sub_02037930(BOOL enabled);
-void sub_020376D4(s32 arg0, SafariZoneAreaSet *areaSet);
-void sub_020376EC(int arg0);
+BOOL sub_020376D4(int command, void *data);
+BOOL sub_020376E0(int command, void *data);
+BOOL sub_020376EC(int command);
 int sub_0203774C(u32 arg0);
 int sub_0203775C(u32 arg0);
-int sub_020378AC(int arg0);
+void sub_02037894(int seat, int netId);
+int sub_020378AC(int netId);
 void sub_020380F4(void);
 void sub_02038104(void);
 int sub_02037824(int arg0);
@@ -31,13 +78,13 @@ void sub_020369CC(void);
 void sub_02036904(void);
 void sub_020367A8(void);
 void sub_0203622C(void);
-void sub_0203786C(int);
+void sub_0203786C(int ready);
 void sub_02035FD8(void);
 int sub_02035ED8(int arg0, int arg1, int arg2, int arg3);
+void sub_02037974(void);
 void sub_02037988(void);
 BOOL sub_02037700(void);
-void sub_020376E0(int, u8 *);
-void sub_02037184(int arg0, u8 *arg1);
+int sub_02035FF0(void);
 void sub_02035FE4(void);
 int sub_02035F14(int arg0, int arg1, int arg2);
 int sub_020360E4(int arg0);

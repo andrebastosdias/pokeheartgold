@@ -4,6 +4,8 @@
 #include "global.h"
 
 u16 sub_02033250(void);
+int sub_02033298(void);
+u16 sub_020338F4(void);
 int sub_02033974(void);
 void sub_02033A7C(void *arg0);
 void sub_02033ACC(int arg0);
