@@ -60,7 +60,10 @@ struct BattleSetup {                     // declared in trainer_data.h
     u32 battleSpecial; // 18C
     int safariBalls;   // 190
     BOOL fixedDamaageMovesBanned;
-    EvolutionTaskData *evolutionTaskData;
+    union {
+        EvolutionTaskData *evolutionTaskData;
+        struct BattleLinkScreen *linkScreen;
+    };
     int battleSeed;
     int linkSeats[BATTLER_MAX];
     u16 localLinkId;

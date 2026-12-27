@@ -21,6 +21,8 @@ BOOL ov12_0223A0D4(OverlayManager *man);
 BOOL ov12_0223A218(OverlayManager *man);
 BOOL ov12_0223A260(OverlayManager *man);
 BOOL ov12_0223A3A8(OverlayManager *man);
+BOOL ov12_0223A3F0(OverlayManager *man);
+BOOL ov12_0223A5E4(OverlayManager *man);
 void ov12_0223A664(BattleSystem *battleSystem, BattleSetup *setup);
 
 // the following functions are static and have yet to be decompiled
@@ -28,8 +30,6 @@ BOOL ov12_022395BC(int trainerClass);
 void ov12_022397E4(void *data);
 void ov12_0223A7A0(void);
 void ov12_02237F18(OverlayManager *man);
-BOOL ov12_0223A3F0(OverlayManager *man);
-BOOL ov12_0223A5E4(OverlayManager *man);
 void BgConfig_CleanupBattleMenuBackgrounds(BgConfig *bgConfig);
 void ov12_0223A620(BattleSystem *battleSystem);
 

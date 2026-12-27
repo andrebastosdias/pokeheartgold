@@ -1,3 +1,5 @@
+#include "constants/game_stats.h"
+
 #include "battle/battle_022378C0.h"
 #include "battle/battle_link.h"
 #include "battle/battle_system.h"
@@ -446,4 +448,90 @@ BOOL ov12_0223A260(OverlayManager *man) {
 
 BOOL ov12_0223A3A8(OverlayManager *man) {
     return FinishLinkScreen(OverlayManager_GetData(man));
+}
+
+static inline void InitLinkResultScreen(BattleLinkScreen *screen, BattleSetup *setup, int layout) {
+    screen->heapId = HEAP_ID_BATTLE;
+    screen->type = LINK_SCREEN_RESULT;
+    screen->layout = layout;
+    if (setup->winFlag != BATTLE_OUTCOME_PLAYER_FLED) {
+        screen->result = setup->winFlag;
+    } else {
+        screen->result = BATTLE_OUTCOME_DRAW;
+    }
+}
+
+BOOL ov12_0223A3F0(OverlayManager *man) {
+    BattleSetup *setup = OverlayManager_GetArgs(man);
+    if (!(setup->battleType & BATTLE_TYPE_LINK)
+        || (setup->battleSpecial & BATTLE_SPECIAL_RECORDING)
+        || (setup->battleType & BATTLE_TYPE_FRONTIER)) {
+        return FALSE;
+    }
+
+    u8 localId = sub_0203769C();
+    HandleLoadOverlay(FS_OVERLAY_ID(OVY_5), OVY_LOAD_ASYNC);
+    BattleLinkScreen *screen = Heap_Alloc(HEAP_ID_BATTLE, sizeof(BattleLinkScreen));
+    setup->linkScreen = screen;
+    MI_CpuClearFast(screen, sizeof(BattleLinkScreen));
+    screen->setup = setup;
+
+    switch (setup->winFlag) {
+    case BATTLE_OUTCOME_WIN:
+        if (!sub_02039998()) {
+            GameStats_Inc(setup->gameStats, GAME_STAT_LOCAL_LINK_BATTLE_WINS);
+        } else {
+            GameStats_Inc(setup->gameStats, GAME_STAT_WIFI_BATTLE_WINS);
+        }
+        break;
+    case BATTLE_OUTCOME_LOSE:
+        if (!sub_02039998()) {
+            GameStats_Inc(setup->gameStats, GAME_STAT_LOCAL_LINK_BATTLE_LOSSES);
+        } else {
+            GameStats_Inc(setup->gameStats, GAME_STAT_WIFI_BATTLE_LOSSES);
+        }
+        break;
+    case BATTLE_OUTCOME_DRAW:
+    case BATTLE_OUTCOME_PLAYER_FLED:
+        if (!sub_02039998()) {
+            GameStats_Inc(setup->gameStats, GAME_STAT_LOCAL_LINK_BATTLE_DRAWS);
+        } else {
+            GameStats_Inc(setup->gameStats, GAME_STAT_WIFI_BATTLE_DRAWS);
+        }
+        break;
+    }
+
+    if (setup->battleType & BATTLE_TYPE_MULTI) {
+        for (int i = 0; i < BATTLER_MAX; i++) {
+            screen->party[sub_020378AC(i)] = setup->party[i];
+            screen->name[sub_020378AC(i)] = PlayerProfile_GetPlayerName_NewString(setup->profile[i], HEAP_ID_BATTLE);
+        }
+        InitLinkResultScreen(screen, setup, 1);
+    } else {
+        screen->party[sub_020378AC(localId)] = setup->party[localId];
+        screen->party[sub_020378AC(localId ^ 1)] = setup->party[localId ^ 1];
+        screen->name[sub_020378AC(localId)] = PlayerProfile_GetPlayerName_NewString(setup->profile[localId], HEAP_ID_BATTLE);
+        screen->name[sub_020378AC(localId ^ 1)] = PlayerProfile_GetPlayerName_NewString(setup->profile[localId ^ 1], HEAP_ID_BATTLE);
+        InitLinkResultScreen(screen, setup, 0);
+    }
+    screen->unk2C = setup->unk1B2;
+
+    ov05_0221BA00(screen);
+    return TRUE;
+}
+
+BOOL ov12_0223A5E4(OverlayManager *man) {
+    BattleSetup *setup = OverlayManager_GetArgs(man);
+    BattleLinkScreen *screen = setup->linkScreen;
+
+    if (screen->done) {
+        for (int i = 0; i < BATTLER_MAX; i++) {
+            if (screen->name[i] != NULL) {
+                Heap_Free(screen->name[i]);
+            }
+        }
+        Heap_Free(screen);
+        return TRUE;
+    }
+    return FALSE;
 }

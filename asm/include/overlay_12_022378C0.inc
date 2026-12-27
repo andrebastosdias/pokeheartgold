@@ -76,7 +76,6 @@
 .public Heap_Create
 .public Heap_Destroy
 .public Heap_Alloc
-.public Heap_Free
 .public BgConfig_Alloc
 .public SetBothScreensModesAndDisable
 .public InitBgFromTemplate
@@ -115,16 +114,12 @@
 .public GF_3DVramMan_Delete
 .public PlayerProfile_New
 .public PlayerProfile_Copy
-.public PlayerProfile_GetPlayerName_NewString
 .public PlayerProfile_GetVersion
 .public Pokedex_New
 .public Pokedex_Copy
-.public GameStats_Inc
 .public sub_020302A4
 .public sub_02035650
 .public sub_02037454
-.public sub_0203769C
-.public sub_020378AC
 .public sub_02037930
 .public sub_02037AC0
 .public sub_02037B38
@@ -172,12 +167,10 @@
 .public MIi_CpuClear16
 .public MIi_CpuCopy16
 .public MIi_CpuClear32
-.public MIi_CpuClearFast
 .public WM_GetLinkLevel
 .public NNS_GfdDefaultFuncAllocTexVram
 .public NNS_GfdDefaultFuncAllocPlttVram
 .public DWC_GetLinkLevel
-.public ov05_0221BA00
 .public ov06_0221BAF0
 .public ov07_0221BEDC
 .public ov07_0221BFE0
