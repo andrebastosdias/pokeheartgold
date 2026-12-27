@@ -585,7 +585,7 @@ struct BattleSystem {
     u32 *unk1B8;
     void *unk1BC;
     u8 *unk1C0;
-    u32 *unk1C4;
+    struct BattleLinkScreen *linkScreen;
     void *unk1C8; // related to animations
     u32 *unk1CC;
     UnkBattleSystemSub1D0 unk1D0[4];

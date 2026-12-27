@@ -4,7 +4,13 @@
 #include "battle/battle.h"
 #include "battle/battle_message_structs.h"
 
+typedef struct BattlerInit {
+    u8 id;
+    u8 type;
+} BattlerInit;
+
 int Move_CalcVariableDamageType(BattleSystem *battleSystem, BattleContext *ctx, Pokemon *mon, int move);
+OpponentData *ov12_02258D74(BattleSystem *battleSystem, BattlerInit *init);
 int BattleAI_PostKOSwitchIn(BattleSystem *battleSystem, int battler);
 void ov12_02260EA4(BattleSystem *battleSystem, OpponentData *opponentData);
 u8 ov12_02261258(OpponentData *opponentData);

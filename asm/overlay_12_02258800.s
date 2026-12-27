@@ -6,37 +6,6 @@
 
     .text
 
-	thumb_func_start ov12_02258D74
-ov12_02258D74: ; 0x02258D74
-	push {r3, r4, r5, lr}
-	add r5, r1, #0
-	mov r1, #0x6b
-	mov r0, #5
-	lsl r1, r1, #2
-	bl Heap_Alloc
-	add r4, r0, #0
-	mov r2, #0x6b
-	mov r0, #0
-	add r1, r4, #0
-	lsl r2, r2, #2
-	bl MIi_CpuClearFast
-	mov r0, #0x65
-	ldrb r1, [r5]
-	lsl r0, r0, #2
-	strb r1, [r4, r0]
-	ldrb r1, [r5, #1]
-	add r0, r0, #1
-	strb r1, [r4, r0]
-	mov r0, #0xb4
-	mov r1, #5
-	bl NARC_New
-	mov r1, #0x69
-	lsl r1, r1, #2
-	str r0, [r4, r1]
-	add r0, r4, #0
-	pop {r3, r4, r5, pc}
-	thumb_func_end ov12_02258D74
-
 	thumb_func_start ov12_02258DB0
 ov12_02258DB0: ; 0x02258DB0
 	push {r4, r5, r6, lr}

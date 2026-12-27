@@ -240,7 +240,6 @@
 .public ov12_022582B8
 .public BattleAI_PostKOSwitchIn
 .public Move_CalcVariableDamageType
-.public ov12_02258D74
 .public ov12_02258DB0
 .public BattleSystem_ExecuteBattlerCommand
 .public OpponentData_Delete

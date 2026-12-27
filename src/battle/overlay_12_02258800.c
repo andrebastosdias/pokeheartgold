@@ -8,6 +8,8 @@
 #include "battle/overlay_12_0224E4FC.h"
 #include "battle/trainer_ai.h"
 
+#include "filesystem_files_def.h"
+
 int BattleAI_PostKOSwitchIn(BattleSystem *battleSystem, int battler) {
     // Must keep C89-style declaration to match
     int i, j;
@@ -265,4 +267,13 @@ int Move_CalcVariableDamageType(BattleSystem *battleSystem, BattleContext *ctx, 
     }
 
     return type;
+}
+
+OpponentData *ov12_02258D74(BattleSystem *battleSystem, BattlerInit *init) {
+    OpponentData *opponentData = Heap_Alloc(HEAP_ID_BATTLE, sizeof(OpponentData));
+    MI_CpuClearFast(opponentData, sizeof(OpponentData));
+    opponentData->battlerId = init->id;
+    opponentData->battlerType = init->type;
+    opponentData->narc = NARC_New(NARC_a_1_8_0, HEAP_ID_BATTLE);
+    return opponentData;
 }

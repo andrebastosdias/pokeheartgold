@@ -27,10 +27,10 @@ typedef enum BattleState {
     BSTATE_INIT,
     BSTATE_LINK_INIT,
     BSTATE_LINK_MAIN,
-    BSTATE_UNK_A_INIT,
-    BSTATE_UNK_A_MAIN,
-    BSTATE_UNK_B_INIT,
-    BSTATE_UNK_B_MAIN,
+    BSTATE_LINK_PARTNER_INIT,
+    BSTATE_LINK_PARTNER_MAIN,
+    BSTATE_LINK_VERSUS_INIT,
+    BSTATE_LINK_VERSUS_MAIN,
     BSTATE_SYNC,
     BSTATE_BATTLE_INIT,
     BSTATE_BATTLE_MAIN,
@@ -51,7 +51,7 @@ BOOL Battle_Run(OverlayManager *man, int *state) {
         if ((setup->battleType & BATTLE_TYPE_LINK) && !(setup->battleSpecial & BATTLE_SPECIAL_RECORDING)) {
             *state = BSTATE_LINK_INIT;
         } else {
-            *state = BSTATE_UNK_A_INIT;
+            *state = BSTATE_LINK_PARTNER_INIT;
         }
         break;
     case BSTATE_LINK_INIT:
@@ -70,29 +70,29 @@ BOOL Battle_Run(OverlayManager *man, int *state) {
     case BSTATE_LINK_MAIN:
         if (ov12_02239C28(man) == TRUE) {
             ov12_0223A088(man);
-            *state = BSTATE_UNK_A_INIT;
+            *state = BSTATE_LINK_PARTNER_INIT;
         }
         break;
-    case BSTATE_UNK_A_INIT:
+    case BSTATE_LINK_PARTNER_INIT:
         if (ov12_0223A0D4(man) == TRUE) {
-            *state = BSTATE_UNK_A_MAIN;
+            *state = BSTATE_LINK_PARTNER_MAIN;
         } else {
-            *state = BSTATE_UNK_B_INIT;
+            *state = BSTATE_LINK_VERSUS_INIT;
         }
         break;
-    case BSTATE_UNK_A_MAIN:
+    case BSTATE_LINK_PARTNER_MAIN:
         if (ov12_0223A218(man) == TRUE) {
-            *state = BSTATE_UNK_B_INIT;
+            *state = BSTATE_LINK_VERSUS_INIT;
         }
         break;
-    case BSTATE_UNK_B_INIT:
+    case BSTATE_LINK_VERSUS_INIT:
         if (ov12_0223A260(man) == TRUE) {
-            *state = BSTATE_UNK_B_MAIN;
+            *state = BSTATE_LINK_VERSUS_MAIN;
         } else {
             *state = BSTATE_BATTLE_INIT;
         }
         break;
-    case BSTATE_UNK_B_MAIN:
+    case BSTATE_LINK_VERSUS_MAIN:
         if (ov12_0223A3A8(man) == TRUE) {
             UnloadOverlayByID(FS_OVERLAY_ID(OVY_5));
             *state = BSTATE_SYNC;

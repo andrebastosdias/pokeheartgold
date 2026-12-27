@@ -24,7 +24,6 @@
 .public IsSEPlaying
 .public UnloadOverlayByID
 .public HandleLoadOverlay
-.public OverlayManager_CreateAndGetData
 .public OverlayManager_GetData
 .public OverlayManager_GetArgs
 .public NARC_New
@@ -40,8 +39,6 @@
 .public G2dRenderer_SetObjCharTransferReservedRegion
 .public G2dRenderer_SetPlttTransferReservedRegion
 .public NewMsgDataFromNarc
-.public DestroyMsgData
-.public ReadMsgDataIntoString
 .public MessageFormat_New
 .public MessageFormat_Delete
 .public MessagePrinter_New
@@ -94,7 +91,6 @@
 .public DoScheduledBgGpuUpdates
 .public GetLCRNGSeed
 .public SetLCRNGSeed
-.public AddTextPrinterParameterized
 .public GF_CreateVramTransferManager
 .public GF_DestroyVramTransferManager
 .public GF_RunVramTransferTasks
@@ -110,7 +106,6 @@
 .public GfGfx_BothDispOn
 .public GF_AssertFail
 .public String_New
-.public String_Delete
 .public RequestSwap3DBuffers
 .public GetMainBgPlttAddr
 .public sub_02026E8C
@@ -124,7 +119,6 @@
 .public PlayerProfile_GetVersion
 .public Pokedex_New
 .public Pokedex_Copy
-.public Options_GetFrame
 .public GameStats_Inc
 .public sub_020302A4
 .public sub_02035650
@@ -139,7 +133,6 @@
 .public sub_02039AD8
 .public sub_02039F68
 .public sub_0203A880
-.public sub_0203A914
 .public sub_0203A930
 .public GetMonData
 .public SetMonData
@@ -151,7 +144,6 @@
 .public Party_GetMonByIndex
 .public Party_Copy
 .public sub_02074E5C
-.public sub_02074EC4
 .public sub_02075074
 .public sub_020750E0
 .public sub_02075108
@@ -198,7 +190,6 @@
 .public ov12_02237ED0
 .public ov12_022387AC
 .public ov12_022389B8
-.public ov12_02238A68
 .public ov12_022395BC
 .public ov12_02239644
 .public ov12_022396E8
@@ -246,7 +237,6 @@
 .public ov12_02256F28
 .public ov12_022581D4
 .public ov12_022582B8
-.public ov12_02258D74
 .public ov12_02258DB0
 .public BattleSystem_ExecuteBattlerCommand
 .public OpponentData_Delete
@@ -269,9 +259,9 @@
 .public sLinkMultiTypes
 .public sDoubleTypes
 .public ov12_0226BFE8
-.public ov12_0226BFF8
-.public ov12_0226C044
-.public ov12_0226C080
+.public sLinkExchangeModes
+.public sLinkExchangeBg
+.public sLinkExchangeBanks
 .public ov12_0226C0A8
 .public ov12_0226C0D0
 .public ov12_0226C0F8

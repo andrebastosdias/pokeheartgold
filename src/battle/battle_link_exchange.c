@@ -1,13 +1,22 @@
 #include "battle/battle_022378C0.h"
 #include "battle/battle_link.h"
+#include "battle/battle_system.h"
+#include "msgdata/msg.naix"
+#include "msgdata/msg/msg_0197.h"
 
 #include "gf_gfx_planes.h"
+#include "overlay_05.h"
+#include "poke_overlay.h"
 #include "render_window.h"
 #include "screen_fade.h"
 #include "system.h"
+#include "text.h"
 #include "unk_02035900.h"
 #include "unk_020379A0.h"
 #include "unk_02037C94.h"
+#include "unk_0203A3B0.h"
+
+FS_EXTERN_OVERLAY(OVY_5);
 
 #define LINK_EXCHANGE_TIMEOUT 1800
 
@@ -47,6 +56,65 @@ enum BattleExchangeState {
     EXCHANGE_WAIT_PARTY_3,
     EXCHANGE_FINISH,
 };
+
+extern const GraphicsBanks sLinkExchangeBanks;
+extern const GraphicsModes sLinkExchangeModes;
+extern const BgTemplate sLinkExchangeBg;
+
+void ov12_022399D4(OverlayManager *man, BattleSetup *setup) {
+    BattleLinkSetup *link = OverlayManager_CreateAndGetData(man, sizeof(BattleLinkSetup), HEAP_ID_BATTLE);
+    link->setup = setup;
+    link->received = 0;
+    link->state = EXCHANGE_INIT;
+    link->timeout = 0;
+
+    link->palette = PaletteData_Init(HEAP_ID_BATTLE);
+    PaletteData_SetAutoTransparent(link->palette, TRUE);
+    PaletteData_AllocBuffers(link->palette, PLTTBUF_MAIN_BG, HW_BG_PLTT_SIZE, HEAP_ID_BATTLE);
+    PaletteData_FillPaletteInBuffer(link->palette, PLTTBUF_MAIN_BG, PLTTSEL_BOTH, RGB_BLACK, 0, 256);
+    link->bgConfig = BgConfig_Alloc(HEAP_ID_BATTLE);
+    link->windows = AllocWindows(HEAP_ID_BATTLE, 1);
+    sub_02074EC4(link);
+
+    GfGfx_DisableEngineAPlanes();
+    GraphicsBanks banks = sLinkExchangeBanks;
+    GfGfx_SetBanks(&banks);
+    MI_CpuClear32((void *)HW_BG_VRAM, HW_BG_VRAM_SIZE);
+    MI_CpuClear32((void *)HW_DB_BG_VRAM, HW_DB_BG_VRAM_SIZE);
+    MI_CpuClear32((void *)HW_OBJ_VRAM, HW_OBJ_VRAM_SIZE);
+    MI_CpuClear32((void *)HW_DB_OBJ_VRAM, HW_DB_OBJ_VRAM_SIZE);
+    MI_CpuClear16((void *)HW_BG_PLTT, HW_BG_PLTT_SIZE);
+
+    GraphicsModes modes = sLinkExchangeModes;
+    SetBothScreensModesAndDisable(&modes);
+    BgTemplate bg = sLinkExchangeBg;
+    InitBgFromTemplate(link->bgConfig, GF_BG_LYR_MAIN_1, &bg, GF_BG_TYPE_TEXT);
+    BgClearTilemapBufferAndCommit(link->bgConfig, GF_BG_LYR_MAIN_1);
+
+    int frame = Options_GetFrame(setup->options);
+    ReplaceTransparentTiles(link->bgConfig, GF_BG_LYR_MAIN_1, 1, 10, frame, HEAP_ID_BATTLE);
+    PaletteData_LoadNarc(link->palette, NARC_graphic_font, 8, HEAP_ID_BATTLE, PLTTBUF_MAIN_BG, 0x20, 0xB0);
+    PaletteData_LoadNarc(link->palette, NARC_graphic_gs_winframe, GetMessageBoxPaletteNARCMember(frame), HEAP_ID_BATTLE, PLTTBUF_MAIN_BG, 0x20, 0xA0);
+    PaletteData_FillPaletteInBuffer(link->palette, PLTTBUF_MAIN_BG, PLTTSEL_TRANSPARENT, RGB_BLACK, 0, 256);
+    GfGfx_BothDispOn();
+    GfGfx_EngineATogglePlanes(GX_PLANEMASK_OBJ, GF_PLANE_TOGGLE_ON);
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
+
+    AddWindowParameterized(link->bgConfig, link->windows, GF_BG_LYR_MAIN_1, 2, 19, 27, 4, 11, 31);
+    FillWindowPixelBuffer(link->windows, 0xFF);
+    Window_DrawMessageBoxWithScrollCursor(link->windows, FALSE, 1, 10);
+    MsgData *msgData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0197, HEAP_ID_BATTLE);
+    String *message = String_New(256, HEAP_ID_BATTLE);
+    ReadMsgDataIntoString(msgData, msg_0197_00923, message);
+    AddTextPrinterParameterized(link->windows, FONT_MESSAGE, message, 0, 0, 0, NULL);
+    String_Delete(message);
+    DestroyMsgData(msgData);
+
+    Main_SetVBlankIntrCB(ov12_022397E4, link);
+    PaletteData_BeginPaletteFade(link->palette, PLTTBUF_MAIN_BG_F | PLTTBUF_MAIN_OBJ_F, 0xFFFF, 0, 16, 0, RGB_BLACK);
+    link->waitingIcon = WaitingIcon_New(link->windows, 1);
+    ov12_0223A7A0();
+}
 
 BOOL ov12_02239C28(OverlayManager *man) {
     BattleLinkSetup *link = OverlayManager_GetData(man);
@@ -267,4 +335,115 @@ void ov12_0223A088(OverlayManager *man) {
     FreeBgTilemapBuffer(link->bgConfig, GF_BG_LYR_MAIN_1);
     Heap_Free(link->bgConfig);
     Heap_Free(link);
+}
+
+static inline void AllocLinkScreen(BattleSystem *battleSystem) {
+    battleSystem->linkScreen = Heap_Alloc(HEAP_ID_BATTLE, sizeof(BattleLinkScreen));
+    MI_CpuClearFast(battleSystem->linkScreen, sizeof(BattleLinkScreen));
+}
+
+BOOL ov12_0223A0D4(OverlayManager *man) {
+    BattleSystem *battleSystem = OverlayManager_CreateAndGetData(man, sizeof(BattleSystem), HEAP_ID_BATTLE);
+    BattleSetup *setup = OverlayManager_GetArgs(man);
+
+    MI_CpuClearFast(battleSystem, sizeof(BattleSystem));
+    ov12_02238A68(battleSystem, setup);
+    if (!(battleSystem->battleType & BATTLE_TYPE_LINK)
+        || (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING)
+        || (battleSystem->battleType & BATTLE_TYPE_FRONTIER)) {
+        sub_0203A914();
+        return FALSE;
+    }
+
+    HandleLoadOverlay(FS_OVERLAY_ID(OVY_5), OVY_LOAD_ASYNC);
+    if (!(battleSystem->battleType & BATTLE_TYPE_MULTI)) {
+        return FALSE;
+    }
+
+    AllocLinkScreen(battleSystem);
+    u8 localId = sub_0203769C();
+    // The partner screen puts the two parties in slots 0 and 2
+    switch (sub_020378AC(localId)) {
+    case 0:
+    case 3:
+        battleSystem->linkScreen->party[0] = battleSystem->trainerParty[localId];
+        battleSystem->linkScreen->party[2] = battleSystem->trainerParty[BattleSystem_GetBattlerIdPartner(battleSystem, localId)];
+        break;
+    case 1:
+    case 2:
+        battleSystem->linkScreen->party[0] = battleSystem->trainerParty[BattleSystem_GetBattlerIdPartner(battleSystem, localId)];
+        battleSystem->linkScreen->party[2] = battleSystem->trainerParty[localId];
+        break;
+    }
+    battleSystem->linkScreen->heapId = HEAP_ID_BATTLE;
+    battleSystem->linkScreen->type = LINK_SCREEN_PARTNER;
+    switch (sub_020378AC(localId)) {
+    case 0:
+    case 3:
+        battleSystem->linkScreen->layout = 0;
+        break;
+    case 1:
+    case 2:
+        battleSystem->linkScreen->layout = 1;
+        break;
+    }
+
+    ov05_0221BA00(battleSystem->linkScreen);
+    return TRUE;
+}
+
+static inline BOOL FinishLinkScreen(BattleSystem *battleSystem) {
+    if (battleSystem->linkScreen->done) {
+        for (int i = 0; i < BATTLER_MAX; i++) {
+            if (battleSystem->linkScreen->name[i] != NULL) {
+                Heap_Free(battleSystem->linkScreen->name[i]);
+            }
+        }
+        Heap_Free(battleSystem->linkScreen);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL ov12_0223A218(OverlayManager *man) {
+    return FinishLinkScreen(OverlayManager_GetData(man));
+}
+
+BOOL ov12_0223A260(OverlayManager *man) {
+    BattleSystem *battleSystem = OverlayManager_GetData(man);
+    OverlayManager_GetArgs(man);
+
+    if (!(battleSystem->battleType & BATTLE_TYPE_LINK)
+        || (battleSystem->battleSpecial & BATTLE_SPECIAL_RECORDING)
+        || (battleSystem->battleType & BATTLE_TYPE_FRONTIER)) {
+        sub_0203A914();
+        return FALSE;
+    }
+
+    u8 localId = sub_0203769C();
+    AllocLinkScreen(battleSystem);
+    if (battleSystem->battleType & BATTLE_TYPE_MULTI) {
+        for (int i = 0; i < BATTLER_MAX; i++) {
+            battleSystem->linkScreen->party[sub_020378AC(i)] = battleSystem->trainerParty[i];
+            battleSystem->linkScreen->name[sub_020378AC(i)] = PlayerProfile_GetPlayerName_NewString(battleSystem->playerProfile[i], HEAP_ID_BATTLE);
+        }
+        battleSystem->linkScreen->heapId = HEAP_ID_BATTLE;
+        battleSystem->linkScreen->type = LINK_SCREEN_VERSUS;
+        battleSystem->linkScreen->layout = 1;
+    } else {
+        battleSystem->linkScreen->party[sub_020378AC(localId)] = battleSystem->trainerParty[localId];
+        battleSystem->linkScreen->party[sub_020378AC(localId ^ 1)] = battleSystem->trainerParty[localId ^ 1];
+        battleSystem->linkScreen->name[sub_020378AC(localId)] = PlayerProfile_GetPlayerName_NewString(battleSystem->playerProfile[localId], HEAP_ID_BATTLE);
+        battleSystem->linkScreen->name[sub_020378AC(localId ^ 1)] = PlayerProfile_GetPlayerName_NewString(battleSystem->playerProfile[localId ^ 1], HEAP_ID_BATTLE);
+        battleSystem->linkScreen->heapId = HEAP_ID_BATTLE;
+        battleSystem->linkScreen->type = LINK_SCREEN_VERSUS;
+        battleSystem->linkScreen->layout = 0;
+    }
+
+    ov05_0221BA00(battleSystem->linkScreen);
+    return TRUE;
+}
+
+BOOL ov12_0223A3A8(OverlayManager *man) {
+    return FinishLinkScreen(OverlayManager_GetData(man));
 }

@@ -10,19 +10,12 @@
 #include "math_util.h"
 #include "pokemon_mood.h"
 
-typedef struct BattlerInit {
-    u8 id;
-    u8 type;
-} BattlerInit;
-
 // Link multi indexes battler types by the local seat and the battler's seat
 extern const u8 sSoloTypes[2];
 extern const u8 sLinkSoloTypes[2][2];
 extern const u8 sLinkDoubleTypes[2][BATTLER_MAX];
 extern const u8 sLinkMultiTypes[BATTLER_MAX][BATTLER_MAX];
 extern const u8 sDoubleTypes[BATTLER_MAX];
-
-OpponentData *ov12_02258D74(BattleSystem *battleSystem, BattlerInit *init);
 
 static inline BOOL CanLead(Pokemon *mon) {
     return GetMonData(mon, MON_DATA_SPECIES, NULL)
