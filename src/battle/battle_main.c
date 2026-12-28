@@ -69,8 +69,8 @@ void ov12_0223843C(OverlayManager *man) {
         sub_020302A4(setup);
     }
 
-    if (battleSystem->trainerAIOverlayLoaded) {
-        ov12_02237ED0(battleSystem, 0);
+    if (battleSystem->useTrainerAIOverlay) {
+        ov12_02237ED0(battleSystem, FALSE);
     }
 
     u16 color;

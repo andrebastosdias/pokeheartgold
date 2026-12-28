@@ -18,8 +18,6 @@
 .public PaletteData_FillPaletteInBuffer
 .public Sound_SetMasterVolume
 .public sub_02005BEC
-.public UnloadOverlayByID
-.public HandleLoadOverlay
 .public OverlayManager_GetData
 .public OverlayManager_GetArgs
 .public NARC_New
@@ -89,7 +87,6 @@
 .public GfGfx_EngineATogglePlanes
 .public GfGfx_EngineBTogglePlanes
 .public GfGfx_BothDispOn
-.public GF_AssertFail
 .public String_New
 .public GetMainBgPlttAddr
 .public sub_02026E8C
@@ -155,7 +152,6 @@
 .public ov12_02237BB8
 .public ov12_02237CC4
 .public ov12_02237D00
-.public ov12_02237ED0
 .public ov12_022387AC
 .public ov12_022389B8
 .public ov12_02239644
@@ -220,4 +216,5 @@
 .public ov12_0226C0A8
 .public ov12_0226C0D0
 .public ov12_0226C0F8
+.public ov12_0226C120
 .public ov12_0226C174

@@ -11,6 +11,7 @@ void ov12_02237B6C(BattleSystem *battleSystem);
 void ov12_02237BB8(BattleSystem *battleSystem);
 void ov12_02237CC4(BattleSystem *battleSystem);
 void ov12_02237D00(BattleSystem *battleSystem);
+void ov12_02237ED0(BattleSystem *battleSystem, BOOL useTrainerAIOverlay);
 BOOL ov12_02238358(OverlayManager *man);
 void ov12_0223843C(OverlayManager *man);
 void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup);
@@ -44,6 +45,5 @@ void ov12_0223A620(BattleSystem *battleSystem);
 // the following functions aren't static/haven't been checked to their status and are yet to be decompiled
 void ov12_02238A30(BgConfig *config);
 void ov12_02238A64(BattleSystem *battleSystem);
-void ov12_02237ED0(BattleSystem *battleSystem, int a1);
 
 #endif

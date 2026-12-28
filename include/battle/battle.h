@@ -634,7 +634,7 @@ struct BattleSystem {
     int unk243C;
     int unk2440;
     u8 unk2442;
-    u8 trainerAIOverlayLoaded;
+    u8 useTrainerAIOverlay;
     u16 localLinkId;
     u32 rand;
     u32 randTemp;
