@@ -25,7 +25,6 @@ FS_EXTERN_OVERLAY(OVY_18);
 
 void sub_020302A4(BattleSetup *setup);
 BOOL ov07_0221BFE0(u32 *data);
-void ov12_022396E8(u32 *data);
 
 static inline void RunLocalBattleStep(BattleSystem *battleSystem) {
     if (battleSystem->isBattleController) {
@@ -157,7 +156,7 @@ void ov12_0223843C(OverlayManager *man) {
     SysTask_Destroy(battleSystem->unk1C);
     SysTask_Destroy(battleSystem->unk20);
     DisableTouchPad();
-    ov12_022396E8(battleSystem->unk0);
+    ov12_022396E8(battleSystem->vramMan);
     SetLCRNGSeed(battleSystem->savedLCRNGSeed);
 
     if (BattleSystem_GetCriticalHpMusicFlag(battleSystem)) {

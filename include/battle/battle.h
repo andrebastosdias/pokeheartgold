@@ -11,6 +11,7 @@
 #include "filesystem.h"
 #include "font.h"
 #include "game_stats.h"
+#include "gf_3d_vramman.h"
 #include "item.h"
 #include "move.h"
 #include "msgdata.h"
@@ -544,7 +545,7 @@ typedef struct UnkBattleSystemSub220 {
 typedef struct BattleInput BattleInput;
 
 struct BattleSystem {
-    u32 *unk0;
+    GF3DVramMan *vramMan;
     BgConfig *bgConfig;
     Window *window;
     MsgData *msgData;

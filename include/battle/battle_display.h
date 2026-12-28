@@ -15,7 +15,7 @@ void ov12_02259BA8(BattleSystem *, OpponentData *, MonShowMessage *);
 void ov12_02259D48(BattleSystem *, OpponentData *, MonShowMessage *);
 void ov12_02259F30(BattleSystem *, OpponentData *, MonReturnMessage *);
 void ov12_0225A018(BattleSystem *, OpponentData *, OpenCaptureBallMessage *);
-void ov12_0225A07C(BattleSystem *, OpponentData *, TrainerEncounterMessage *);
+void ov12_0225A07C(BattleSystem *battleSystem, OpponentData *opponentData, TrainerEncounterMessage *message);
 void ov12_0225A2A0(BattleSystem *, OpponentData *, TrainerThrowBallMessage *);
 void ov12_0225A334(BattleSystem *, OpponentData *);
 void ov12_0225A414(BattleSystem *, OpponentData *, HealthBoxData *);

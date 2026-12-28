@@ -15,7 +15,6 @@
 .public NARC_Delete
 .public Pokepic_StartAnim
 .public Pokepic_IsAnimActive
-.public PokepicManager_CreatePokepic
 .public PokepicManager_CreatePokepicAt
 .public Pokepic_Delete
 .public Pokepic_SetAttr
@@ -29,17 +28,13 @@
 .public Pokepic_GetTemplate
 .public PokepicManager_SetG3UpdateFlagsMask
 .public PokepicManager_ResetG3UpdateFlagsMask
-.public StartBrightnessTransition
-.public IsBrightnessTransitionActive
 .public SpriteManager_UnloadCharObjById
 .public SpriteManager_UnloadPlttObjById
 .public SpriteManager_UnloadCellObjById
 .public SpriteManager_UnloadAnimObjById
 .public Sprite_DeleteAndFreeResources
-.public ManagedSprite_GetNumFrames
 .public ManagedSprite_SetAnim
 .public ManagedSprite_SetAnimateFlag
-.public ManagedSprite_IsAnimated
 .public ManagedSprite_SetAnimationFrame
 .public ManagedSprite_GetAnimationFrame
 .public ManagedSprite_SetDrawFlag
@@ -47,7 +42,6 @@
 .public ManagedSprite_SetPositionXY
 .public ManagedSprite_GetPositionXY
 .public ManagedSprite_OffsetPositionXY
-.public ManagedSprite_GetUserAttrForCurrentAnimFrame
 .public SysTask_CreateOnMainQueue
 .public SysTask_Destroy
 .public sub_02014540
@@ -56,12 +50,10 @@
 .public Heap_Alloc
 .public Heap_Free
 .public ToggleBgLayer
-.public BgSetPosTextAndCommit
 .public CopyWindowPixelsToVram_TextMode
 .public FillWindowPixelBuffer
 .public TextPrinterCheckActive
 .public GF_AssertFail
-.public PlayerProfile_GetVersion
 .public AllocMonZeroed
 .public CalcMonLevelAndStats
 .public GetMonData
@@ -70,8 +62,6 @@
 .public GetNatureFromPersonality
 .public GetMonSpriteCharAndPlttNarcIdsEx
 .public GetMonPicHeightBySpeciesGenderForm
-.public sub_02070C24
-.public sub_02070D84
 .public CopyPokemonToPokemon
 .public sub_0207204C
 .public MaskOfFlagNo
@@ -278,7 +268,6 @@
 .public ov12_02261B80
 .public ov12_02261CA8
 .public ov12_02261D30
-.public ov12_02261DC8
 .public ov12_02261EB8
 .public ov12_02261ED4
 .public ov12_02261EF0
@@ -341,7 +330,6 @@
 .public ov12_02259D48
 .public ov12_02259F30
 .public ov12_0225A018
-.public ov12_0225A07C
 .public ov12_0225A2A0
 .public ov12_0225A334
 .public ov12_0225A37C
@@ -389,7 +377,6 @@
 .public ov12_0225C9BC
 .public ov12_0225CC58
 .public ov12_0225CDB8
-.public ov12_0225CE28
 .public ov12_0225D138
 .public ov12_0225D644
 .public ov12_0225D890
