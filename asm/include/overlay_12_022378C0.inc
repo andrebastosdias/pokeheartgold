@@ -183,7 +183,6 @@
 .public ov12_02237ED0
 .public ov12_022387AC
 .public ov12_022389B8
-.public ov12_022395BC
 .public ov12_02239644
 .public ov12_022396E8
 .public ov12_022396F0

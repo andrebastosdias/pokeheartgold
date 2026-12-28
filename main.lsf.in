@@ -612,7 +612,7 @@ Overlay OVY_12
     Object src/battle/battle_main.c
     Object asm/overlay_12_022387AC.s
     Object src/battle/battle_init.c
-    Object asm/overlay_12_022395BC.s
+    Object asm/overlay_12_02239644.s
     Object src/battle/battle_link_exchange.c
     Object asm/overlay_12_0223A0D4.s
     Object src/battle/battle_link_setup.c
