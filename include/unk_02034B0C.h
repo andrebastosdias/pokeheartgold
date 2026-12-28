@@ -3,6 +3,13 @@
 
 #include "player_data.h"
 
+typedef struct LinkLocalDriver {
+    u8 filler_0[8];
+    void *state;
+} LinkLocalDriver;
+
+extern LinkLocalDriver _021D4134;
+
 void sub_02034D8C(void);
 BOOL sub_02034DB8(void);
 BOOL sub_02034BE4(void);

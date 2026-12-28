@@ -160,11 +160,21 @@ Static main
     Object src/pokewalker.c
     Object src/save_trainer_house.c
     Object asm/unk_02032844.s
+    Object src/unk_02033250.c
+    Object asm/unk_02033264.s
+    Object src/unk_02033298.c
+    Object asm/unk_020332AC.s
+    Object src/unk_020338F4.c
+    Object asm/unk_02033908.s
     Object src/unk_02033AE0.c
     Object asm/unk_02033AE0.s
+    Object src/unk_02034044.c
+    Object asm/unk_02034084.s
     Object src/unk_0203410C.c
     Object asm/unk_02034354.s
     Object asm/unk_02034B0C.s
+    Object src/unk_02035650.c
+    Object asm/unk_02035664.s
     Object asm/unk_02035900.s
     Object src/unk_02036FD8.c
     Object asm/unk_02037498.s
@@ -426,6 +436,8 @@ Overlay OVY_0
 {
     After main
     Object asm/overlay_00_thumb.s
+    Object src/overlay_00_021E6964.c
+    Object asm/overlay_00_021E6994.s
     Library libdwcauth.a
     Library libdwcbase.a
     Library libdwcac.a

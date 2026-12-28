@@ -3,6 +3,21 @@
 
 #include "global.h"
 
+typedef struct LinkWirelessState {
+    u8 filler_000[0x1310];
+    int status;
+    u8 filler_1314[0x18];
+    u16 localId;
+    u16 connectedMask;
+} LinkWirelessState;
+
+typedef struct LinkWireless {
+    u8 filler_0[4];
+    LinkWirelessState *state;
+} LinkWireless;
+
+extern LinkWireless _021D4124;
+
 u16 sub_02033250(void);
 int sub_02033298(void);
 u16 sub_020338F4(void);

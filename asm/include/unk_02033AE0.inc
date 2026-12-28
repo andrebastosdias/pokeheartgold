@@ -6,7 +6,6 @@
 .public sub_02033FC4
 .public sub_02033FF0
 .public sub_0203401C
-.public sub_02034044
 .public sub_02034084
 .public sub_02034098
 .public sub_020340C4

@@ -1,12 +1,23 @@
 
 #pragma once
+.public _021D4124
+.public sub_02032844
+.public sub_02032858
+.public sub_02032874
+.public sub_02032B0C
 .public sub_02032B84
 .public sub_02032C1C
 .public sub_02032E24
+.public sub_02032E9C
+.public sub_02033080
+.public sub_02033108
+.public sub_0203314C
+.public sub_020331CC
+.public sub_02033214
 .public sub_02033234
 .public sub_02033240
 .public sub_02033250
-.public sub_02033298
+.public sub_02033264
 .public sub_020332AC
 .public sub_020332C0
 .public sub_02033468
@@ -16,6 +27,7 @@
 .public sub_0203373C
 .public sub_020337D0
 .public sub_02033800
+.public sub_02033830
 .public sub_02033858
 .public sub_020338D0
 .public sub_020338F4

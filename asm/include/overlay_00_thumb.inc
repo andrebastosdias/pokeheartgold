@@ -1,5 +1,6 @@
 
 #pragma once
+.public _0221A680
 .public Heap_Alloc
 .public Heap_Free
 .public Heap_FreeExplicit
@@ -74,6 +75,7 @@
 .public _s32_div_f
 .public _u32_div_f
 .public ov00_021E5900
+.public ov00_021E5AE8
 .public ov00_021E5B6C
 .public ov00_021E5C84
 .public ov00_021E5CA0
@@ -84,6 +86,13 @@
 .public ov00_021E5F84
 .public ov00_021E602C
 .public ov00_021E60E8
+.public ov00_021E6240
+.public ov00_021E6388
+.public ov00_021E6428
+.public ov00_021E6484
+.public ov00_021E6554
+.public ov00_021E65D4
+.public ov00_021E6638
 .public ov00_021E6690
 .public ov00_021E6964
 .public ov00_021E69A8
@@ -94,10 +103,12 @@
 .public ov00_021E6CA4
 .public ov00_021E6CB8
 .public ov00_021E6CCC
+.public ov00_021E6CE8
 .public ov00_021E6D60
 .public ov00_021E6D68
 .public ov00_021E6D7C
 .public ov00_021E6EBC
+.public ov00_021E700C
 .public ov00_021E7078
 .public ov00_021E7080
 .public ov00_021E709C
@@ -108,8 +119,15 @@
 .public ov00_021E7144
 .public ov00_021E714C
 .public ov00_021E7220
+.public ov00_021E727C
+.public ov00_021E7300
 .public ov00_021E7314
 .public ov00_021E7328
+.public ov00_021E765C
+.public ov00_021E77A4
+.public ov00_021E7ACC
+.public ov00_021E7AE0
+.public ov00_021E7AF4
 .public DWC_GetLastErrorEx
 .public DWC_ClearError
 .public DWC_SetMemFunc

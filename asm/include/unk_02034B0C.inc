@@ -1,5 +1,6 @@
 
 #pragma once
+.public _021D4134
 .public MailMsg_Init
 .public Sys_SetSleepDisableFlag
 .public Sys_ClearSleepDisableFlag
@@ -59,14 +60,15 @@
 .public sub_020351DC
 .public sub_02035218
 .public sub_0203528C
+.public sub_020352D8
 .public sub_020355C8
 .public sub_02035630
-.public sub_02035650
 .public sub_02035664
 .public sub_0203567C
 .public sub_0203569C
 .public sub_020356C0
 .public sub_020356EC
+.public sub_02035724
 .public sub_02035754
 .public sub_02035784
 .public sub_02035798
