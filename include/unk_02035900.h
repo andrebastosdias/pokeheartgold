@@ -29,13 +29,20 @@ typedef struct LinkCommState {
     u16 connectedMask;
     u8 filler_696[0x10];
     u8 seats[4];
-    u8 filler_6AA[0xC];
+    u8 sendSequence;
+    u8 filler_6AB[2];
+    u8 route;
+    u8 filler_6AE[6];
+    u8 sendContinuation;
+    u8 hostContinuation;
     u8 wifiReady;
     u8 unk6B7;
     u8 error;
     u8 skipUpdate;
     u8 skipReceive;
-    u8 filler_6BB[5];
+    u8 sendSkipInterval;
+    u8 updateCounter;
+    u8 filler_6BD[3];
 } LinkCommState;
 
 typedef struct LinkComm {
@@ -48,6 +55,10 @@ extern LinkComm _021D4140;
 
 BOOL sub_02036144(void);
 BOOL sub_020373B4(u16 netId);
+int sub_02036DA0(u8 *data);
+BOOL sub_02036E60(u8 *data);
+void sub_02036F30(u8 *data);
+BOOL sub_02036FA8(void);
 BOOL sub_02036FD8(int command, void *data, int size);
 BOOL sub_02037030(int command, void *data, int size);
 BOOL sub_02037088(int command, void *data, int size);
@@ -66,6 +77,7 @@ void sub_02037930(BOOL enabled);
 BOOL sub_020376D4(int command, void *data);
 BOOL sub_020376E0(int command, void *data);
 BOOL sub_020376EC(int command);
+int sub_0203772C(u16 mode);
 int sub_0203774C(u32 arg0);
 int sub_0203775C(u32 arg0);
 void sub_02037894(int seat, int netId);

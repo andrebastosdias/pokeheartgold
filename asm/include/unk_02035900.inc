@@ -16,7 +16,6 @@
 .public sub_02033C28
 .public sub_02033C50
 .public sub_02033DF0
-.public sub_02033ECC
 .public sub_02033F44
 .public sub_02033F70
 .public sub_02033F90
@@ -36,8 +35,11 @@
 .public sub_0203569C
 .public sub_020357FC
 .public sub_0203581C
+.public sub_02035DA4
+.public sub_02035E9C
 .public sub_02035ED8
 .public sub_02035F14
+.public sub_02035F4C
 .public sub_02035FA8
 .public sub_02035FD8
 .public sub_02035FE4
@@ -45,6 +47,7 @@
 .public sub_02036010
 .public sub_02036024
 .public sub_020360E4
+.public sub_020360EC
 .public sub_02036144
 .public sub_0203622C
 .public sub_0203624C
@@ -52,6 +55,10 @@
 .public sub_020367A8
 .public sub_02036904
 .public sub_020369CC
+.public sub_02036DA0
+.public sub_02036E60
+.public sub_02036F30
+.public sub_02036FA8
 .public sub_02037108
 .public sub_02037184
 .public sub_020372E4
@@ -101,4 +108,5 @@
 .public ov00_021E6CB8
 .public ov00_021E7080
 .public ov00_021E70CC
+.public _0210F900
 .public _021D4140
