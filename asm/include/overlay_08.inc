@@ -162,10 +162,7 @@
 .public _s32_div_f
 .public _u32_div_f
 .public gSystem
-.public ov08_0221BE20
-.public BattlePartyMenu_Init
-.public ov08_0221C14C
-.public BattlePartyMenu_HandleAction
+.public ov08_0221C1C8
 .public ov08_0221C3C8
 .public ov08_0221C488
 .public ov08_0221C58C
@@ -194,8 +191,10 @@
 .public ov08_0221CF38
 .public ov08_0221D0F4
 .public ov08_0221D184
-.public ov08_0221D438
-.public ov08_0221D4B0
+.public ov08_0221D4F8
+.public ov08_0221D540
+.public ov08_0221D588
+.public ov08_0221D5D0
 .public BattlePartyMenu_GetSlotType
 .public BattlePartyMenu_FindNextSlot
 .public ov08_0221D6CC
@@ -262,7 +261,6 @@
 .public BattleSystem_GetPaletteData
 .public BattleSystem_GetBag
 .public BattleSystem_GetBagCursor
-.public BattleSystem_GetBattlerType
 .public BattleSystem_GetPcStorage
 .public BattleSystem_RecoverStatus
 .public BattleSystem_GetFrame

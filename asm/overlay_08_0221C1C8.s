@@ -4,67 +4,6 @@
 
 	.text
 
-	thumb_func_start ov08_0221C14C
-ov08_0221C14C: ; 0x0221C14C
-	push {r4, lr}
-	add r4, r0, #0
-	mov r0, #0x7a
-	lsl r0, r0, #2
-	ldr r0, [r4, r0]
-	bl PaletteData_GetSelectedBuffersBitmask
-	cmp r0, #0
-	beq _0221C162
-	mov r0, #1
-	pop {r4, pc}
-_0221C162:
-	add r0, r4, #0
-	bl ov08_0221D438
-	cmp r0, #1
-	bne _0221C1BA
-	ldr r1, [r4]
-	ldrb r0, [r1, #0x11]
-	cmp r0, #6
-	bne _0221C18E
-	add r1, #0x35
-	ldrb r0, [r1]
-	cmp r0, #1
-	beq _0221C1BA
-	ldr r0, _0221C1C0 ; =0x000005DD
-	bl PlaySE
-	add r0, r4, #0
-	mov r1, #6
-	bl ov08_022220AC
-	mov r0, #0x19
-	pop {r4, pc}
-_0221C18E:
-	ldr r0, _0221C1C0 ; =0x000005DD
-	bl PlaySE
-	ldr r1, [r4]
-	add r0, r4, #0
-	ldrb r1, [r1, #0x11]
-	bl ov08_022220AC
-	ldr r0, [r4]
-	add r0, #0x35
-	ldrb r0, [r0]
-	cmp r0, #2
-	bne _0221C1B0
-	add r0, r4, #0
-	bl ov08_0221C1C8
-	pop {r4, pc}
-_0221C1B0:
-	ldr r0, _0221C1C4 ; =0x00002079
-	mov r1, #7
-	strb r1, [r4, r0]
-	mov r0, #0x16
-	pop {r4, pc}
-_0221C1BA:
-	mov r0, #1
-	pop {r4, pc}
-	nop
-_0221C1C0: .word 0x000005DD
-_0221C1C4: .word 0x00002079
-	thumb_func_end ov08_0221C14C
-
 	thumb_func_start ov08_0221C1C8
 ov08_0221C1C8: ; 0x0221C1C8
 	push {r3, r4, r5, lr}

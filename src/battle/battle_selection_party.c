@@ -139,7 +139,7 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
             data->menu->partnerSlot = PARTY_SIZE;
         }
 
-        ov08_0221BE20(data->menu);
+        BattlePartyMenu_Start(data->menu);
         data->state++;
         break;
     }

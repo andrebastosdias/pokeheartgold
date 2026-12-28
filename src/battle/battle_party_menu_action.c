@@ -4,20 +4,13 @@
 
 #include "unk_02005D10.h"
 
-enum {
-    PARTY_ACTION_SWITCH,
-    PARTY_ACTION_SUMMARY,
-    PARTY_ACTION_CHECK_MOVES,
-    PARTY_ACTION_CANCEL,
-};
-
 static inline void PressButton(BattlePartyMenuData *data, int button) {
     PlaySE(SEQ_SE_DP_DECIDE);
     ov08_022220AC(data, button);
 }
 
 u8 BattlePartyMenu_HandleAction(BattlePartyMenuData *data) {
-    switch (ov08_0221D4B0(data)) {
+    switch (BattlePartyMenu_ReadAction(data)) {
     case PARTY_ACTION_SWITCH:
         PressButton(data, 7);
         if (BattlePartyMenu_CheckSwitch(data) == TRUE) {

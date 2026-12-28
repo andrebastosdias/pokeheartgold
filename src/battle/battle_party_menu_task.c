@@ -1,0 +1,117 @@
+#include "battle/battle_party_menu.h"
+#include "battle/battle_system.h"
+
+#include "systask_environment.h"
+
+static void BattlePartyMenu_Task(SysTask *task, void *taskData);
+
+void BattlePartyMenu_Start(BattlePartyMenu *menu) {
+    if (menu->slot > PARTY_SIZE - 1) {
+        menu->slot = 0;
+    }
+
+    SysTask *task = CreateSysTaskAndEnvironment(BattlePartyMenu_Task, sizeof(BattlePartyMenuData), 0, menu->heapId);
+    BattlePartyMenuData *data = SysTask_GetData(task);
+    memset(data, 0, sizeof(BattlePartyMenuData));
+    data->menu = menu;
+    data->bgConfig = BattleSystem_GetBgConfig(menu->battleSystem);
+    data->palette = BattleSystem_GetPaletteData(menu->battleSystem);
+    data->state = BATTLE_PARTY_STATE_INIT;
+    data->initialSlot = menu->slot;
+    data->unk2077_4 = 0;
+    data->battlerType = BattleSystem_GetBattlerType(menu->battleSystem, menu->battler);
+}
+
+static void BattlePartyMenu_Task(SysTask *task, void *taskData) {
+    BattlePartyMenuData *data = taskData;
+
+    switch (data->state) {
+    case BATTLE_PARTY_STATE_INIT:
+        data->state = BattlePartyMenu_Init(data);
+        break;
+    case BATTLE_PARTY_STATE_SELECT_SLOT:
+        data->state = BattlePartyMenu_HandleSlot(data);
+        break;
+    case BATTLE_PARTY_STATE_SELECT_ACTION:
+        data->state = BattlePartyMenu_HandleAction(data);
+        break;
+    case BATTLE_PARTY_STATE_SUMMARY:
+        data->state = ov08_0221C3C8(data);
+        break;
+    case BATTLE_PARTY_STATE_MOVES:
+        data->state = ov08_0221C488(data);
+        break;
+    case BATTLE_PARTY_STATE_MOVE_DETAIL:
+        data->state = ov08_0221C58C(data);
+        break;
+    case BATTLE_PARTY_STATE_SHOW_PARTY:
+        data->state = ov08_0221C918(data);
+        break;
+    case BATTLE_PARTY_STATE_SHOW_ACTIONS:
+        data->state = ov08_0221C924(data);
+        break;
+    case BATTLE_PARTY_STATE_SHOW_SUMMARY:
+        data->state = ov08_0221C930(data);
+        break;
+    case BATTLE_PARTY_STATE_SHOW_MOVES:
+        data->state = ov08_0221C93C(data);
+        break;
+    case BATTLE_PARTY_STATE_SHOW_MOVE_DETAIL:
+        data->state = ov08_0221C948(data);
+        break;
+    case BATTLE_PARTY_STATE_11:
+        data->state = ov08_0221C954(data);
+        break;
+    case BATTLE_PARTY_STATE_12:
+        data->state = ov08_0221C978(data);
+        break;
+    case BATTLE_PARTY_STATE_13:
+        data->state = ov08_0221C9A4(data);
+        break;
+    case BATTLE_PARTY_STATE_14:
+        data->state = ov08_0221C9C8(data);
+        break;
+    case BATTLE_PARTY_STATE_PRINT_MESSAGE:
+        data->state = ov08_0221CA08(data);
+        break;
+    case BATTLE_PARTY_STATE_ERASE_MESSAGE:
+        data->state = ov08_0221CA20(data);
+        break;
+    case BATTLE_PARTY_STATE_WAIT_PRINTER:
+        data->state = ov08_0221CA34(data);
+        break;
+    case BATTLE_PARTY_STATE_WAIT_DISMISS:
+        data->state = ov08_0221CA50(data);
+        break;
+    case BATTLE_PARTY_STATE_SELECT_MOVE:
+        data->state = ov08_0221C604(data);
+        break;
+    case BATTLE_PARTY_STATE_20:
+        data->state = ov08_0221C6F8(data);
+        break;
+    case BATTLE_PARTY_STATE_21:
+        data->state = ov08_0221C814(data);
+        break;
+    case BATTLE_PARTY_STATE_WAIT_BUTTON:
+        data->state = ov08_0221CA78(data);
+        break;
+    case BATTLE_PARTY_STATE_23:
+        data->state = ov08_0221CA90(data);
+        break;
+    case BATTLE_PARTY_STATE_24:
+        data->state = ov08_0221CC38(data);
+        break;
+    case BATTLE_PARTY_STATE_FADE_OUT:
+        data->state = ov08_0221CD64(data);
+        break;
+    case BATTLE_PARTY_STATE_EXIT:
+        if (ov08_0221CD90(task, data) == TRUE) {
+            return;
+        }
+        break;
+    }
+
+    ov08_0222145C(data);
+    SpriteSystem_DrawSprites(data->spriteManager);
+    ov08_022220FC(data);
+}
