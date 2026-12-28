@@ -8351,7 +8351,7 @@ ov08_022220AC: ; 0x022220AC
 	strb r6, [r5, r3]
 	cmp r4, #5
 	bhi _022220D6
-	bl ov08_0221D5DC
+	bl BattlePartyMenu_GetSlotType
 	cmp r0, #2
 	bne _022220D6
 	ldr r1, _022220F4 ; =0x00001FA3
@@ -8513,7 +8513,7 @@ _022221F6:
 _022221FC:
 	add r0, r4, #0
 	add r1, r5, #0
-	bl ov08_0221D5DC
+	bl BattlePartyMenu_GetSlotType
 	cmp r0, #0
 	bne _02222218
 	lsl r1, r5, #0x18
@@ -8977,7 +8977,7 @@ ov08_022225A4: ; 0x022225A4
 	add r4, r0, #0
 	ldr r1, [r4]
 	ldrb r1, [r1, #0x11]
-	bl ov08_0221D5DC
+	bl BattlePartyMenu_GetSlotType
 	cmp r0, #2
 	bne _022225C4
 	ldr r1, [r4]
@@ -14168,10 +14168,6 @@ _02224E28: .word 0x000005DD
 	thumb_func_end ov08_02224C94
 
 	.rodata
-
-_02224E2C:
-	.byte 0x00, 0x02, 0x04, 0x01
-	.byte 0x03, 0x05, 0x00, 0x00
 
 ov08_02224E34: ; 0x02224E34
 	.byte 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

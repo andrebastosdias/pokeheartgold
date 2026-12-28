@@ -593,8 +593,13 @@ Overlay OVY_8
 {
     After OVY_6
     Object asm/overlay_08_0221BE20.s
+    Object src/battle/battle_party_menu_init.c
+    Object asm/overlay_08_0221C14C.s
+    Object src/battle/battle_party_menu_action.c
+    Object asm/overlay_08_0221C3C8.s
+    Object src/battle/battle_party_menu_slots.c
+    Object asm/overlay_08_0221D6CC.s
     Object src/battle/battle_party_menu.c
-    Object asm/overlay_08_0221DAE4.s
     Object src/battle/battle_party_menu_multi.c
     Object asm/overlay_08.s
 }
