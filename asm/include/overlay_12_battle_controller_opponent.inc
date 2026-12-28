@@ -11,7 +11,6 @@
 .public sub_0200602C
 .public PlaySE
 .public StopSE
-.public IsCryFinished
 .public NARC_New
 .public NARC_Delete
 .public Pokepic_StartAnim
@@ -22,7 +21,6 @@
 .public Pokepic_SetAttr
 .public Pokepic_GetAttr
 .public Pokepic_AddAttr
-.public Pokepic_SetVisible
 .public Pokepic_StartPaletteFade
 .public Pokepic_StartPaletteFadeAll
 .public Pokepic_ResumePaletteFade
@@ -52,8 +50,6 @@
 .public ManagedSprite_GetUserAttrForCurrentAnimFrame
 .public SysTask_CreateOnMainQueue
 .public SysTask_Destroy
-.public WaitingIcon_New
-.public WaitingIcon_Destroy
 .public sub_02014540
 .public sub_0201649C
 .public sub_02017068
@@ -147,7 +143,6 @@
 .public ov12_02237BB8
 .public ov12_02237ED0
 .public BattleSystem_GetBgConfig
-.public BattleSystem_GetWindow
 .public BattleSystem_GetBattleType
 .public BattleSystem_GetBattleContext
 .public BattleSystem_GetOpponentData
@@ -198,8 +193,6 @@
 .public BattleSystem_GameStatIncrement
 .public ov12_0223BB64
 .public ov12_0223BB6C
-.public ov12_0223BB78
-.public ov12_0223BB80
 .public ov12_0223BB88
 .public ov12_0223BB94
 .public ov12_0223BBA8
@@ -208,7 +201,6 @@
 .public BattleSystem_GetHpBar
 .public BattleSystem_SetHpBarEnabled
 .public BattleSystem_SetHpBarDisabled
-.public BattleSystem_GetBattleOutcomeFlags
 .public BattleSystem_SetBattleOutcomeFlags
 .public BattleSystem_SetCriticalHpMusicFlag
 .public BattleSystem_Random
@@ -282,9 +274,6 @@
 .public ov12_02261464
 .public ov12_02261544
 .public ov12_022615F0
-.public ov12_02261928
-.public ov12_022619E4
-.public ov12_02261AD4
 .public ov12_02261B2C
 .public ov12_02261B80
 .public ov12_02261CA8
@@ -301,7 +290,6 @@
 .public BattleController_EmitSelectedTarget
 .public BattleController_EmitSelectedBagItem
 .public BattleController_EmitPartyMenuResult
-.public BattleController_EmitAlertMessageAck
 .public BattleController_EmitClearCommand
 .public BattleController_SetMoveAnimation
 .public ov12_0226498C
@@ -346,7 +334,6 @@
 .public ov12_0225B434
 .public ov12_0225B3D4
 .public ov12_0225B3A0
-.public ov12_0225B34C
 .public ov12_0226D120
 .public ov12_02259944
 .public ov12_02259968
@@ -372,7 +359,6 @@
 .public ov12_0225A9B0
 .public ov12_0225A9E0
 .public ov12_0225AA6C
-.public ov12_0225AAE0
 .public ov12_0225ABB8
 .public ov12_0225ABE8
 .public ov12_0225AC1C
@@ -383,7 +369,6 @@
 .public ov12_0225ADF4
 .public ov12_0225AE48
 .public ov12_0225AEA0
-.public ov12_0225AED8
 .public ov12_0225AF74
 .public ov12_0225B028
 .public ov12_0225B060
@@ -391,12 +376,9 @@
 .public ov12_0225B0E8
 .public ov12_0225B120
 .public ov12_0225B16C
-.public ov12_0225B1A8
 .public ov12_0225B200
 .public ov12_0225B234
 .public ov12_0225B26C
-.public ov12_0225B2A4
-.public ov12_0225B2F8
 .public BattleAI_SwitchedSlot
 .public ov12_0225B494
 .public ov12_0225B7B8
@@ -418,12 +400,10 @@
 .public ov12_0225FF80
 .public ov12_0225FFDC
 .public ov12_02260030
-.public ov12_022600F0
 .public ov12_0226037C
 .public ov12_02260418
 .public ov12_02260584
 .public ov12_022605D0
-.public ov12_02260614
 .public ov12_02260668
 .public ov12_022609F8
 .public ov12_02260B30

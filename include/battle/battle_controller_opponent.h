@@ -19,6 +19,7 @@ u32 ov12_02261264(OpponentData *opponentData);
 BattleHpBar *OpponentData_GetHpBar(OpponentData *opponentData);
 BattleCursorPosition *ov12_02261280(OpponentData *opponentData);
 void ov12_02261294(OpponentData *opponentData, s32);
+void ov12_02261928(BattleSystem *battleSystem, OpponentData *opponentData, BattleMessage *msg);
 void ov12_022619E4(BattleSystem *battleSystem, OpponentData *opponentData, EscapeMsgMessage *escape, BattleMessage *msg);
 void ov12_02261AD4(BattleSystem *battleSystem, OpponentData *opponentData, BattleMessage *msg);
 

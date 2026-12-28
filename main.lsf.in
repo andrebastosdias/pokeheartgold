@@ -628,6 +628,14 @@ Overlay OVY_12
     Object asm/overlay_12_battle_controller_opponent.s
     Object src/battle/battle_selection.c
     Object asm/overlay_12_0225A85C.s
+    Object src/battle/battle_display_faint.c
+    Object asm/overlay_12_0225ABB8.s
+    Object src/battle/battle_display_alert.c
+    Object asm/overlay_12_0225AF74.s
+    Object src/battle/battle_display_link_wait.c
+    Object asm/overlay_12_0225B200.s
+    Object src/battle/battle_display_result.c
+    Object asm/overlay_12_0225B3A0.s
     Object src/battle/battle_selection_command.c
     Object asm/overlay_12_0225E154.s
     Object src/battle/battle_selection_move.c
@@ -638,6 +646,10 @@ Overlay OVY_12
     Object asm/overlay_12_0225F8AC.s
     Object src/battle/battle_selection_yes_no.c
     Object asm/overlay_12_0225FD14.s
+    Object src/battle/battle_display_faint_task.c
+    Object asm/overlay_12_0226037C.s
+    Object src/battle/battle_display_message_tasks.c
+    Object asm/overlay_12_02260668.s
     Object src/battle/battle_controller_init.c
     Object asm/overlay_12_02261270.s
     Object src/battle/battle_controller_opponent.c
