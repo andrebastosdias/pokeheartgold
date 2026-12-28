@@ -45,10 +45,10 @@ static void BattlePartyMenu_Task(SysTask *task, void *taskData) {
         data->state = ov08_0221C58C(data);
         break;
     case BATTLE_PARTY_STATE_SHOW_PARTY:
-        data->state = ov08_0221C918(data);
+        data->state = BattlePartyMenu_ShowParty(data);
         break;
     case BATTLE_PARTY_STATE_SHOW_ACTIONS:
-        data->state = ov08_0221C924(data);
+        data->state = BattlePartyMenu_ShowActions(data);
         break;
     case BATTLE_PARTY_STATE_SHOW_SUMMARY:
         data->state = ov08_0221C930(data);
@@ -72,16 +72,16 @@ static void BattlePartyMenu_Task(SysTask *task, void *taskData) {
         data->state = ov08_0221C9C8(data);
         break;
     case BATTLE_PARTY_STATE_PRINT_MESSAGE:
-        data->state = ov08_0221CA08(data);
+        data->state = BattlePartyMenu_PrintMessage(data);
         break;
     case BATTLE_PARTY_STATE_ERASE_MESSAGE:
-        data->state = ov08_0221CA20(data);
+        data->state = BattlePartyMenu_EraseMessage(data);
         break;
     case BATTLE_PARTY_STATE_WAIT_PRINTER:
-        data->state = ov08_0221CA34(data);
+        data->state = BattlePartyMenu_WaitForPrinter(data);
         break;
     case BATTLE_PARTY_STATE_WAIT_DISMISS:
-        data->state = ov08_0221CA50(data);
+        data->state = BattlePartyMenu_WaitForDismiss(data);
         break;
     case BATTLE_PARTY_STATE_SELECT_MOVE:
         data->state = ov08_0221C604(data);
@@ -93,7 +93,7 @@ static void BattlePartyMenu_Task(SysTask *task, void *taskData) {
         data->state = ov08_0221C814(data);
         break;
     case BATTLE_PARTY_STATE_WAIT_BUTTON:
-        data->state = ov08_0221CA78(data);
+        data->state = BattlePartyMenu_WaitForButton(data);
         break;
     case BATTLE_PARTY_STATE_23:
         data->state = ov08_0221CA90(data);
@@ -102,10 +102,10 @@ static void BattlePartyMenu_Task(SysTask *task, void *taskData) {
         data->state = ov08_0221CC38(data);
         break;
     case BATTLE_PARTY_STATE_FADE_OUT:
-        data->state = ov08_0221CD64(data);
+        data->state = BattlePartyMenu_FadeOut(data);
         break;
     case BATTLE_PARTY_STATE_EXIT:
-        if (ov08_0221CD90(task, data) == TRUE) {
+        if (BattlePartyMenu_Exit(task, data) == TRUE) {
             return;
         }
         break;

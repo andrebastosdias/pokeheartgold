@@ -598,6 +598,12 @@ Overlay OVY_8
     Object asm/overlay_08_0221C1C8.s
     Object src/battle/battle_party_menu_action.c
     Object asm/overlay_08_0221C3C8.s
+    Object src/battle/battle_party_menu_screens.c
+    Object asm/overlay_08_0221C930.s
+    Object src/battle/battle_party_menu_feedback.c
+    Object asm/overlay_08_0221CA90.s
+    Object src/battle/battle_party_menu_exit.c
+    Object asm/overlay_08_0221CDF8.s
     Object src/battle/battle_party_menu_input.c
     Object asm/overlay_08_0221D4F8.s
     Object src/battle/battle_party_menu_slots.c
