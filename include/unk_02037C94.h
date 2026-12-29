@@ -3,6 +3,7 @@
 
 #include "overlay_44_02232E9C.h"
 #include "save.h"
+#include "save_link_ruleset.h"
 #include "save_wifi_history.h"
 #include "unk_0202C034.h"
 
@@ -12,8 +13,8 @@ u32 sub_02037C94(void);
 void sub_02037C98(SaveData *saveData, s8 arg1);
 void sub_02037D2C(void);
 BOOL sub_02037D78(void);
-void sub_02037D8C(SaveData *saveData, s8 arg1, s8 arg2, s32 arg3);
-void sub_02037DD4(SaveData *saveData, s8 arg1, s8 arg2, s32 arg3);
+void sub_02037D8C(SaveData *saveData, s8 arg1, s8 arg2, const LinkBattleRuleset *ruleset);
+void sub_02037DD4(SaveData *saveData, s8 arg1, s8 arg2, const LinkBattleRuleset *ruleset);
 void sub_02037E1C(s8 arg0);
 void sub_02037E38(void);
 void sub_02037E4C(void);

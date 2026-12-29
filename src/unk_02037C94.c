@@ -22,7 +22,7 @@ typedef struct UnkStruct_sub_02039C6C {
     void (*unk24)(void);
     SaveData *unk28;
     PlayerProfile *unk2C;
-    s32 unk30;
+    const LinkBattleRuleset *ruleset;
     u32 unk34;
     s32 unk38;
     s32 unk3C;
@@ -109,22 +109,22 @@ BOOL sub_02037D78(void) {
     return _021D4150 ? TRUE : FALSE;
 }
 
-void sub_02037D8C(SaveData *saveData, s8 arg1, s8 arg2, s32 arg3) {
+void sub_02037D8C(SaveData *saveData, s8 arg1, s8 arg2, const LinkBattleRuleset *ruleset) {
     if (!sub_02037474()) {
         Heap_CreateAtEnd(HEAP_ID_3, HEAP_ID_15, 28800);
         sub_02037C98(saveData, arg1);
         _021D4150->unk4F = arg2;
-        _021D4150->unk30 = arg3;
+        _021D4150->ruleset = ruleset;
         sub_020381C0(sub_02038218, 0);
     }
 }
 
-void sub_02037DD4(SaveData *saveData, s8 arg1, s8 arg2, s32 arg3) {
+void sub_02037DD4(SaveData *saveData, s8 arg1, s8 arg2, const LinkBattleRuleset *ruleset) {
     if (!sub_02037474()) {
         Heap_CreateAtEnd(HEAP_ID_3, HEAP_ID_15, 28800);
         sub_02037C98(saveData, arg1);
         _021D4150->unk4F = arg2;
-        _021D4150->unk30 = arg3;
+        _021D4150->ruleset = ruleset;
         sub_020381C0(sub_02038294, 0);
     }
 }
@@ -333,7 +333,7 @@ void sub_020381FC(void) {
 void sub_02038218(void) {
     if (sub_02034DB8()) {
         sub_02034B0C(_021D4150->unk2C, 1);
-        sub_02034354(_021D4150->unk28, _021D4150->unk30);
+        sub_02034354(_021D4150->unk28, _021D4150->ruleset);
         if (sub_02035ED8(1, 1, 512, 1)) {
             sub_02035FD8();
             sub_020381C0(sub_02038260, 0);
@@ -356,7 +356,7 @@ void sub_0203827C(void) {
 void sub_02038294(void) {
     if (sub_02034DB8()) {
         sub_02034B0C(_021D4150->unk2C, 1);
-        sub_02034354(_021D4150->unk28, _021D4150->unk30);
+        sub_02034354(_021D4150->unk28, _021D4150->ruleset);
         if (sub_02035F14(1, 1, 512)) {
             sub_02035FD8();
             sub_020381C0(sub_020382DC, 0);

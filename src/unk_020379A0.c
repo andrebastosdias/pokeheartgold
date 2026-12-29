@@ -2,6 +2,8 @@
 
 #include "unk_02035900.h"
 
+LinkSync *_021D414C;
+
 void sub_020379A0(enum HeapID heapID) {
     if (_021D414C == NULL) {
         _021D414C = Heap_Alloc(heapID, sizeof(LinkSync));
@@ -81,4 +83,64 @@ BOOL sub_02037B38(u8 syncId) {
 
 u8 sub_02037B5C(int netId) {
     return _021D414C->peerSync[netId];
+}
+
+void sub_02037B6C(int netId, int size, void *data, void *context) {
+    u8 *message = data;
+    _021D414C->messages[netId].type = message[0];
+    _021D414C->messages[netId].value = message[1];
+}
+
+u32 sub_02037B88(void) {
+    return sizeof(LinkSyncMessage);
+}
+
+void sub_02037B8C(u32 type, u8 value) {
+    LinkSyncMessage message;
+    message.type = type;
+    message.value = value;
+    sub_020376E0(LINK_SYNC_MESSAGE, &message);
+}
+
+s32 sub_02037BA0(s32 netId, s32 type) {
+    if (_021D414C == NULL) {
+        return -1;
+    }
+    if (_021D414C->messages[netId].type == type) {
+        return _021D414C->messages[netId].value;
+    }
+    return -1;
+}
+
+void sub_02037BC8(void) {
+    for (int i = 0; i < 8; i++) {
+        MI_CpuFill8(&_021D414C->messages[i], 0, sizeof(LinkSyncMessage));
+    }
+}
+
+void sub_02037BEC(void) {
+    for (int i = 0; i < 8; i++) {
+        _021D414C->received[i] = FALSE;
+    }
+}
+
+BOOL sub_02037C0C(u32 netId, const void *data) {
+    if (_021D414C != NULL) {
+        MI_CpuCopy8(data, _021D414C->blocks[netId].data, sizeof(_021D414C->blocks[netId].data));
+        sub_020376E0(LINK_SYNC_BLOCK, _021D414C->blocks[netId].data);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u16 *sub_02037C44(s32 netId) {
+    if (_021D414C->received[netId]) {
+        return _021D414C->blocks[netId].data;
+    }
+    return NULL;
+}
+
+void sub_02037C68(int netId, int size, void *data, void *context) {
+    _021D414C->received[netId] = TRUE;
+    MI_CpuCopy8(data, _021D414C->blocks[netId].data, sizeof(_021D414C->blocks[netId].data));
 }

@@ -167,14 +167,22 @@ Static main
     Object src/unk_020338F4.c
     Object asm/unk_02033908.s
     Object src/unk_02033AE0.c
-    Object asm/unk_02033AE0.s
     Object src/unk_02034044.c
-    Object asm/unk_02034084.s
     Object src/unk_0203410C.c
+    Object src/unk_02034354.c
     Object asm/unk_02034354.s
     Object asm/unk_02034B0C.s
+    Object src/unk_02034E2C.c
+    Object asm/unk_0203511C.s
+    Object src/unk_02035218.c
     Object src/unk_02035650.c
-    Object asm/unk_02035664.s
+    Object asm/unk_020356C0.s
+    Object src/unk_02035724.c
+    Object asm/unk_02035754.s
+    Object src/unk_02035784.c
+    Object asm/unk_02035798.s
+    Object src/unk_020357FC.c
+    Object asm/unk_02035838.s
     Object src/unk_02035900.c
     Object src/unk_02035FF0.c
     Object src/unk_02036010.c
@@ -200,7 +208,6 @@ Static main
     Object src/unk_020378CC.c
     Object src/unk_02037974.c
     Object src/unk_020379A0.c
-    Object asm/unk_020379A0.s
     Object src/unk_02037C94.c
     Object asm/unk_0203A3B0.s
     Object src/communication_error.c

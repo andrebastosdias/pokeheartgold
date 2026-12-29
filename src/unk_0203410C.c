@@ -1,10 +1,35 @@
 #include "heap.h"
 #include "unk_02033AE0.h"
+#include "unk_02034354.h"
 #include "unk_02035900.h"
+#include "unk_020379A0.h"
 
-#define LINK_COMMAND_BASE 22
+LinkPacketRegistry *_021D412C;
 
-extern const LinkPacketHandler _020F6980[LINK_COMMAND_BASE];
+const LinkPacketHandler _020F6980[LINK_COMMAND_BASE] = {
+    { NULL,         sub_020342C0, NULL },
+    { NULL,         sub_020342C0, NULL },
+    { sub_0203776C, sub_020342C0, NULL },
+    { sub_020345D0, sub_02034520, NULL },
+    { sub_0203453C, sub_02034520, NULL },
+    { sub_02034524, sub_020342C0, NULL },
+    { sub_02038B3C, sub_02038C18, NULL },
+    { sub_02038B9C, sub_02038C18, NULL },
+    { NULL,         NULL,         NULL },
+    { NULL,         NULL,         NULL },
+    { sub_02037618, sub_020342C4, NULL },
+    { sub_02037640, sub_020342C4, NULL },
+    { sub_02037668, sub_020342C4, NULL },
+    { sub_020342CC, sub_020342C0, NULL },
+    { sub_02034310, sub_020342C0, NULL },
+    { sub_02034338, sub_020342C0, NULL },
+    { sub_02037A24, sub_020342C4, NULL },
+    { sub_02037AAC, sub_020342C4, NULL },
+    { sub_02037A98, sub_020342C8, NULL },
+    { sub_02037B6C, sub_02037B88, NULL },
+    { sub_02037C68, sub_02037C94, NULL },
+    { sub_02039220, sub_020342C0, NULL },
+};
 
 void sub_0203410C(const LinkPacketHandler *handlers, int count, void *context) {
     if (_021D412C == NULL) {

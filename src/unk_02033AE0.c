@@ -389,3 +389,16 @@ s32 sub_02033FF0(u16 mode) {
     GF_ASSERT(mode < NUM_COMM_TYPES);
     return minPeers[mode];
 }
+
+BOOL sub_0203401C(int mode) {
+    switch (mode) {
+    case COMM_TYPE_MIX_RECORDS:
+    case COMM_TYPE_UNION:
+    case COMM_TYPE_13:
+    case COMM_TYPE_UNION_APP:
+    case COMM_TYPE_SPIN_TRADE:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}

@@ -3,6 +3,7 @@
 
 #include "global.h"
 
+#define LINK_COMMAND_BASE         22
 #define LINK_PACKET_PADDING       0xEE
 #define LINK_PACKET_VARIABLE_SIZE 0xFFFF
 
@@ -58,6 +59,7 @@ typedef struct LinkPacketRegistry {
 } LinkPacketRegistry;
 
 extern LinkPacketRegistry *_021D412C;
+extern const LinkPacketHandler _020F6980[LINK_COMMAND_BASE];
 
 void sub_02033AE0(LinkBuffer *buffer, u8 *data, int capacity);
 void sub_02033AF0(LinkBuffer *buffer, const u8 *src, int size, int arg3);
@@ -76,9 +78,11 @@ void sub_02033F90(LinkPacketQueue *queue);
 BOOL sub_02033F9C(LinkPacketQueue *queue, int command);
 s32 sub_02033FC4(u16 mode);
 s32 sub_02033FF0(u16 mode);
-BOOL sub_0203401C(int);
+BOOL sub_0203401C(int mode);
 BOOL sub_02034044(int mode);
 BOOL sub_02034084(int mode);
+BOOL sub_02034098(int mode);
+BOOL sub_020340C4(int mode);
 void sub_0203410C(const LinkPacketHandler *handlers, int count, void *context);
 void sub_02034154(void);
 void sub_02034170(int netId, int command, int size, void *data);
