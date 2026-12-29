@@ -290,7 +290,7 @@ ov08_0221C604: ; 0x0221C604
 	push {r3, r4, r5, lr}
 	ldr r1, _0221C6E0 ; =ov08_02224F3C
 	add r4, r0, #0
-	bl ov08_0221D5D0
+	bl BattlePartyMenu_FindTouch
 	add r5, r0, #0
 	mov r0, #0
 	mvn r0, r0
@@ -298,7 +298,7 @@ ov08_0221C604: ; 0x0221C604
 	bne _0221C62E
 	ldr r0, _0221C6E4 ; =0x00002088
 	ldr r0, [r4, r0]
-	bl ov08_02224C94
+	bl BattlePartyMenuInput_ReadButtons
 	add r5, r0, #0
 	mov r0, #1
 	mvn r0, r0
@@ -409,7 +409,7 @@ ov08_0221C6F8: ; 0x0221C6F8
 	push {r3, r4, r5, lr}
 	ldr r1, _0221C7FC ; =ov08_02224E44
 	add r5, r0, #0
-	bl ov08_0221D5D0
+	bl BattlePartyMenu_FindTouch
 	add r4, r0, #0
 	mov r0, #0
 	mvn r0, r0
@@ -417,7 +417,7 @@ ov08_0221C6F8: ; 0x0221C6F8
 	bne _0221C722
 	ldr r0, _0221C800 ; =0x00002088
 	ldr r0, [r5, r0]
-	bl ov08_02224C94
+	bl BattlePartyMenuInput_ReadButtons
 	add r4, r0, #0
 	mov r0, #1
 	mvn r0, r0
@@ -549,7 +549,7 @@ ov08_0221C814: ; 0x0221C814
 	ldr r1, _0221C900 ; =ov08_02224E94
 	add r4, r0, #0
 	ldr r6, [r4]
-	bl ov08_0221D5D0
+	bl BattlePartyMenu_FindTouch
 	add r5, r0, #0
 	mov r0, #0
 	mvn r0, r0
@@ -557,7 +557,7 @@ ov08_0221C814: ; 0x0221C814
 	bne _0221C842
 	ldr r0, _0221C904 ; =0x00002088
 	ldr r0, [r4, r0]
-	bl ov08_02224C94
+	bl BattlePartyMenuInput_ReadButtons
 	add r5, r0, #0
 	mov r0, #1
 	mvn r0, r0

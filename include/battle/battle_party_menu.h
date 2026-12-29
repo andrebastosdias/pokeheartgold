@@ -1,9 +1,11 @@
 #ifndef POKEHEARTGOLD_BATTLE_PARTY_MENU_H
 #define POKEHEARTGOLD_BATTLE_PARTY_MENU_H
 
+#include "battle/battle_cursor.h"
 #include "battle/battle_selection.h"
 
 #include "touchscreen.h"
+#include "unk_02020A0C.h"
 
 enum BattlePartyMenuState {
     BATTLE_PARTY_STATE_INIT,
@@ -60,7 +62,14 @@ typedef struct BattlePartyMenuMon {
     u8 unk18[0x38];
 } BattlePartyMenuMon;
 
-typedef struct BattlePartyMenuInput BattlePartyMenuInput;
+typedef struct BattlePartyMenuInput {
+    BattleCursor *cursor;
+    const DpadMenuBox *boxes;
+    u8 buttonMode;
+    u8 selection;
+    u8 returnSelection;
+    u32 enabledMask;
+} BattlePartyMenuInput;
 
 typedef struct BattlePartyMenuData {
     BattlePartyMenu *menu;
@@ -128,7 +137,7 @@ void ov08_0221D14C(BattlePartyMenuData *data);
 void ov08_0221D184(BattlePartyMenuData *data);
 BOOL BattlePartyMenu_ReadSlot(BattlePartyMenuData *data);
 u8 BattlePartyMenu_ReadAction(BattlePartyMenuData *data);
-int ov08_0221D5D0(BattlePartyMenuData *data, const TouchscreenHitbox *hitboxes);
+int BattlePartyMenu_FindTouch(BattlePartyMenuData *data, const TouchscreenHitbox *hitboxes);
 enum BattlePartySlotType BattlePartyMenu_GetSlotType(BattlePartyMenuData *data, int slot);
 u8 BattlePartyMenu_FindNextSlot(BattlePartyMenuData *data, int slot, int direction);
 void ov08_0221D6CC(BattlePartyMenuData *data, u8 screen);
@@ -153,10 +162,15 @@ void ov08_022220AC(BattlePartyMenuData *data, int button);
 void ov08_022220FC(BattlePartyMenuData *data);
 void ov08_022221CC(BattlePartyMenuData *data, u8 screen);
 void ov08_02222524(BattlePartyMenuData *data, u8 screen);
-BattlePartyMenuInput *ov08_02224B64(enum HeapID heapId);
-void ov08_02224B7C(BattlePartyMenuInput *input);
-u8 ov08_02224B8C(BattlePartyMenuInput *input);
-void ov08_02224B90(BattlePartyMenuInput *input, u8 keyPressed);
-int ov08_02224C94(BattlePartyMenuInput *input);
+BattlePartyMenuInput *BattlePartyMenuInput_New(enum HeapID heapId);
+void BattlePartyMenuInput_Free(BattlePartyMenuInput *input);
+BattleCursor *BattlePartyMenuInput_GetCursor(BattlePartyMenuInput *input);
+u8 BattlePartyMenuInput_GetButtonMode(BattlePartyMenuInput *input);
+void BattlePartyMenuInput_SetButtonMode(BattlePartyMenuInput *input, u8 buttonMode);
+void BattlePartyMenuInput_SetCursor(BattlePartyMenuInput *input, BattleCursor *cursor);
+void BattlePartyMenuInput_SetSelection(BattlePartyMenuInput *input, u8 selection);
+void BattlePartyMenuInput_ResetSelection(BattlePartyMenuInput *input);
+void BattlePartyMenuInput_SetLayout(BattlePartyMenuInput *input, const DpadMenuBox *boxes);
+int BattlePartyMenuInput_ReadButtons(BattlePartyMenuInput *input);
 
 #endif

@@ -7066,7 +7066,7 @@ ov08_0222162C: ; 0x0222162C
 	add r1, r0, #0
 	ldr r0, _02221694 ; =0x00002088
 	ldr r0, [r5, r0]
-	bl ov08_02224B94
+	bl BattlePartyMenuInput_SetCursor
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.balign 4, 0
@@ -7083,7 +7083,7 @@ ov08_02221698: ; 0x02221698
 	add r4, r0, #0
 	ldr r0, _022216C0 ; =0x00002088
 	ldr r0, [r4, r0]
-	bl ov08_02224B84
+	bl BattlePartyMenuInput_GetCursor
 	bl BattleCursor_Delete
 	ldr r2, _022216C4 ; =0x0000B00C
 	ldr r0, _022216C8 ; =0x00001FB4
@@ -7157,7 +7157,7 @@ ov08_0222171C: ; 0x0222171C
 	lsl r2, r5, #2
 	ldr r0, [r4, r0]
 	ldr r1, [r1, r2]
-	bl ov08_02224BCC
+	bl BattlePartyMenuInput_SetLayout
 	cmp r5, #9
 	bhi _022217BA
 	add r0, r5, r5
@@ -7182,7 +7182,7 @@ _02221754:
 	ldr r0, _022217BC ; =0x00002088
 	ldrb r1, [r1, #0x11]
 	ldr r0, [r4, r0]
-	bl ov08_02224B98
+	bl BattlePartyMenuInput_SetSelection
 	ldr r0, _022217C4 ; =0x0000208C
 	mov r1, #0
 	strb r1, [r4, r0]
@@ -7195,7 +7195,7 @@ _0222176E:
 	ldr r0, [r4, r1]
 	add r1, r1, #4
 	ldrb r1, [r4, r1]
-	bl ov08_02224B98
+	bl BattlePartyMenuInput_SetSelection
 	ldr r0, [r4]
 	mov r1, #0
 	add r0, #0x34
@@ -7207,7 +7207,7 @@ _02221784:
 	add r1, #0x34
 	ldrb r1, [r1]
 	ldr r0, [r4, r0]
-	bl ov08_02224B98
+	bl BattlePartyMenuInput_SetSelection
 	pop {r3, r4, r5, pc}
 _02221794:
 	add r0, r4, #0
@@ -7216,7 +7216,7 @@ _02221794:
 	ldr r0, [r4, r1]
 	add r1, r1, #5
 	ldrb r1, [r4, r1]
-	bl ov08_02224B98
+	bl BattlePartyMenuInput_SetSelection
 	pop {r3, r4, r5, pc}
 _022217A8:
 	add r0, r4, #0
@@ -7225,7 +7225,7 @@ _022217A8:
 	ldr r0, [r4, r1]
 	add r1, r1, #6
 	ldrb r1, [r4, r1]
-	bl ov08_02224B98
+	bl BattlePartyMenuInput_SetSelection
 _022217BA:
 	pop {r3, r4, r5, pc}
 	.balign 4, 0
@@ -7241,13 +7241,13 @@ ov08_022217C8: ; 0x022217C8
 	ldr r0, _022217EC ; =0x00002088
 	mov r1, #0
 	ldr r0, [r4, r0]
-	bl ov08_02224B90
+	bl BattlePartyMenuInput_SetButtonMode
 	ldr r0, _022217EC ; =0x00002088
 	ldr r0, [r4, r0]
-	bl ov08_02224BC0
+	bl BattlePartyMenuInput_ResetSelection
 	ldr r0, _022217EC ; =0x00002088
 	ldr r0, [r4, r0]
-	bl ov08_02224B84
+	bl BattlePartyMenuInput_GetCursor
 	bl BattleCursor_Disable
 	pop {r4, pc}
 	.balign 4, 0
@@ -9209,7 +9209,7 @@ ov08_0222276C: ; 0x0222276C
 	strh r1, [r0]
 	ldr r0, [r4]
 	ldr r0, [r0, #0xc]
-	bl ov08_02224B64
+	bl BattlePartyMenuInput_New
 	str r0, [r4, #0x34]
 	add r0, r4, #0
 	bl ov08_02223000
@@ -9252,7 +9252,7 @@ ov08_0222276C: ; 0x0222276C
 	beq _022227F0
 	ldr r0, [r4, #0x34]
 	mov r1, #1
-	bl ov08_02224B90
+	bl BattlePartyMenuInput_SetButtonMode
 _022227F0:
 	ldr r1, _02222838 ; =0x0000114C
 	add r0, r4, #0
@@ -9311,7 +9311,7 @@ _02222852:
 	cmp r5, r0
 	bne _02222878
 	ldr r0, [r4, #0x34]
-	bl ov08_02224C94
+	bl BattlePartyMenuInput_ReadButtons
 	add r5, r0, #0
 	mov r0, #1
 	mvn r0, r0
@@ -9410,13 +9410,13 @@ ov08_02222918: ; 0x02222918
 	cmp r5, r0
 	bne _0222298C
 	ldr r0, [r4, #0x34]
-	bl ov08_02224B8C
+	bl BattlePartyMenuInput_GetButtonMode
 	add r6, r0, #0
 	ldr r0, [r4, #0x34]
 	bl ov08_02224B88
 	add r7, r0, #0
 	ldr r0, [r4, #0x34]
-	bl ov08_02224C94
+	bl BattlePartyMenuInput_ReadButtons
 	add r5, r0, #0
 	ldr r0, [r4, #0x34]
 	bl ov08_02224B88
@@ -9644,7 +9644,7 @@ ov08_02222AF0: ; 0x02222AF0
 	cmp r4, r0
 	bne _02222B18
 	ldr r0, [r5, #0x34]
-	bl ov08_02224C94
+	bl BattlePartyMenuInput_ReadButtons
 	add r4, r0, #0
 	mov r0, #1
 	mvn r0, r0
@@ -10066,12 +10066,12 @@ _02222E40:
 	ldr r0, [r5, #4]
 	bl ov08_022230CC
 	ldr r0, [r5, #0x34]
-	bl ov08_02224B8C
+	bl BattlePartyMenuInput_GetButtonMode
 	ldr r1, [r5]
 	add r1, #0x25
 	strb r0, [r1]
 	ldr r0, [r5, #0x34]
-	bl ov08_02224B7C
+	bl BattlePartyMenuInput_Free
 	mov r0, #4
 	bl FontID_Release
 	ldr r1, [r5]
@@ -12431,7 +12431,7 @@ ov08_022240A8: ; 0x022240A8
 	bl BattleCursor_New
 	add r1, r0, #0
 	ldr r0, [r5, #0x34]
-	bl ov08_02224B94
+	bl BattlePartyMenuInput_SetCursor
 	add sp, #0x14
 	pop {r4, r5, pc}
 	nop
@@ -12444,7 +12444,7 @@ ov08_02224108: ; 0x02224108
 	sub sp, #4
 	add r4, r0, #0
 	ldr r0, [r4, #0x34]
-	bl ov08_02224B84
+	bl BattlePartyMenuInput_GetCursor
 	bl BattleCursor_Delete
 	ldr r3, _02224130 ; =0x0000B4B9
 	mov r0, #0xc3
@@ -12469,7 +12469,7 @@ ov08_02224134: ; 0x02224134
 	lsl r2, r4, #2
 	ldr r0, [r5, #0x34]
 	ldr r1, [r1, r2]
-	bl ov08_02224BCC
+	bl BattlePartyMenuInput_SetLayout
 	cmp r4, #0
 	beq _02224152
 	cmp r4, #1
@@ -12480,7 +12480,7 @@ _02224152:
 	ldr r1, _02224178 ; =0x0000114D
 	ldr r0, [r5, #0x34]
 	ldrb r1, [r5, r1]
-	bl ov08_02224B98
+	bl BattlePartyMenuInput_SetSelection
 	pop {r3, r4, r5, pc}
 _0222415E:
 	ldr r1, _02224178 ; =0x0000114D
@@ -12490,7 +12490,7 @@ _0222415E:
 	add r1, r2, r1
 	add r1, #0x27
 	ldrb r1, [r1]
-	bl ov08_02224B98
+	bl BattlePartyMenuInput_SetSelection
 	pop {r3, r4, r5, pc}
 	nop
 _02224174: .word ov08_02225CF8
@@ -12503,11 +12503,11 @@ ov08_0222417C: ; 0x0222417C
 	add r4, r0, #0
 	ldr r0, [r4, #0x34]
 	mov r1, #0
-	bl ov08_02224B90
+	bl BattlePartyMenuInput_SetButtonMode
 	ldr r0, [r4, #0x34]
-	bl ov08_02224BC0
+	bl BattlePartyMenuInput_ResetSelection
 	ldr r0, [r4, #0x34]
-	bl ov08_02224B84
+	bl BattlePartyMenuInput_GetCursor
 	bl BattleCursor_Disable
 	pop {r4, pc}
 	.balign 4, 0
@@ -13747,425 +13747,6 @@ _02224B46:
 	nop
 _02224B60: .word 0x0000114D
 	thumb_func_end ov08_02224A50
-
-	thumb_func_start ov08_02224B64
-ov08_02224B64: ; 0x02224B64
-	push {r3, lr}
-	mov r1, #0x10
-	bl Heap_Alloc
-	add r3, r0, #0
-	mov r2, #0x10
-	mov r1, #0
-_02224B72:
-	strb r1, [r3]
-	add r3, r3, #1
-	sub r2, r2, #1
-	bne _02224B72
-	pop {r3, pc}
-	thumb_func_end ov08_02224B64
-
-	thumb_func_start ov08_02224B7C
-ov08_02224B7C: ; 0x02224B7C
-	ldr r3, _02224B80 ; =Heap_Free
-	bx r3
-	.balign 4, 0
-_02224B80: .word Heap_Free
-	thumb_func_end ov08_02224B7C
-
-	thumb_func_start ov08_02224B84
-ov08_02224B84: ; 0x02224B84
-	ldr r0, [r0]
-	bx lr
-	thumb_func_end ov08_02224B84
-
-	thumb_func_start ov08_02224B88
-ov08_02224B88: ; 0x02224B88
-	ldrb r0, [r0, #9]
-	bx lr
-	thumb_func_end ov08_02224B88
-
-	thumb_func_start ov08_02224B8C
-ov08_02224B8C: ; 0x02224B8C
-	ldrb r0, [r0, #8]
-	bx lr
-	thumb_func_end ov08_02224B8C
-
-	thumb_func_start ov08_02224B90
-ov08_02224B90: ; 0x02224B90
-	strb r1, [r0, #8]
-	bx lr
-	thumb_func_end ov08_02224B90
-
-	thumb_func_start ov08_02224B94
-ov08_02224B94: ; 0x02224B94
-	str r1, [r0]
-	bx lr
-	thumb_func_end ov08_02224B94
-
-	thumb_func_start ov08_02224B98
-ov08_02224B98: ; 0x02224B98
-	push {r3, r4, lr}
-	sub sp, #4
-	strb r1, [r0, #9]
-	ldrb r1, [r0, #8]
-	cmp r1, #1
-	bne _02224BBC
-	ldrb r1, [r0, #9]
-	ldr r2, [r0, #4]
-	lsl r4, r1, #3
-	add r3, r2, r4
-	ldrb r1, [r3, #3]
-	str r1, [sp]
-	ldrb r1, [r2, r4]
-	ldrb r2, [r3, #2]
-	ldrb r3, [r3, #1]
-	ldr r0, [r0]
-	bl ov12_0226BAFC
-_02224BBC:
-	add sp, #4
-	pop {r3, r4, pc}
-	thumb_func_end ov08_02224B98
-
-	thumb_func_start ov08_02224BC0
-ov08_02224BC0: ; 0x02224BC0
-	mov r1, #0
-	strb r1, [r0, #9]
-	mov r1, #0xff
-	strb r1, [r0, #0xa]
-	bx lr
-	.balign 4, 0
-	thumb_func_end ov08_02224BC0
-
-	thumb_func_start ov08_02224BCC
-ov08_02224BCC: ; 0x02224BCC
-	push {r3, r4, r5, lr}
-	add r4, r0, #0
-	add r5, r1, #0
-	bl ov08_02224BC0
-	mov r0, #0
-	str r5, [r4, #4]
-	mvn r0, r0
-	str r0, [r4, #0xc]
-	ldrb r0, [r4, #8]
-	cmp r0, #1
-	bne _02224BF6
-	ldr r3, [r4, #4]
-	ldrb r0, [r3, #3]
-	str r0, [sp]
-	ldrb r1, [r3]
-	ldrb r2, [r3, #2]
-	ldrb r3, [r3, #1]
-	ldr r0, [r4]
-	bl ov12_0226BAFC
-_02224BF6:
-	pop {r3, r4, r5, pc}
-	thumb_func_end ov08_02224BCC
-
-	thumb_func_start ov08_02224BF8
-ov08_02224BF8: ; 0x02224BF8
-	str r1, [r0, #0xc]
-	bx lr
-	thumb_func_end ov08_02224BF8
-
-	thumb_func_start ov08_02224BFC
-ov08_02224BFC: ; 0x02224BFC
-	push {r3, r4, lr}
-	sub sp, #4
-	ldrb r1, [r0, #8]
-	cmp r1, #1
-	bne _02224C0C
-	add sp, #4
-	mov r0, #1
-	pop {r3, r4, pc}
-_02224C0C:
-	ldr r1, _02224C40 ; =gSystem
-	ldr r2, [r1, #0x48]
-	mov r1, #0xf3
-	tst r1, r2
-	beq _02224C38
-	mov r1, #1
-	strb r1, [r0, #8]
-	ldrb r1, [r0, #9]
-	ldr r2, [r0, #4]
-	lsl r4, r1, #3
-	add r3, r2, r4
-	ldrb r1, [r3, #3]
-	str r1, [sp]
-	ldrb r1, [r2, r4]
-	ldrb r2, [r3, #2]
-	ldrb r3, [r3, #1]
-	ldr r0, [r0]
-	bl ov12_0226BAFC
-	ldr r0, _02224C44 ; =0x000005DC
-	bl PlaySE
-_02224C38:
-	mov r0, #0
-	add sp, #4
-	pop {r3, r4, pc}
-	nop
-_02224C40: .word gSystem
-_02224C44: .word 0x000005DC
-	thumb_func_end ov08_02224BFC
-
-	thumb_func_start ov08_02224C48
-ov08_02224C48: ; 0x02224C48
-	cmp r1, #3
-	bhi _02224C90
-	add r1, r1, r1
-	add r1, pc
-	ldrh r1, [r1, #6]
-	lsl r1, r1, #0x10
-	asr r1, r1, #0x10
-	add pc, r1
-_02224C58: ; jump table
-	.short _02224C60 - _02224C58 - 2 ; case 0
-	.short _02224C6C - _02224C58 - 2 ; case 1
-	.short _02224C78 - _02224C58 - 2 ; case 2
-	.short _02224C84 - _02224C58 - 2 ; case 3
-_02224C60:
-	ldrb r1, [r0, #5]
-	mov r0, #0x80
-	tst r0, r1
-	beq _02224C90
-	mov r0, #1
-	bx lr
-_02224C6C:
-	ldrb r1, [r0, #4]
-	mov r0, #0x80
-	tst r0, r1
-	beq _02224C90
-	mov r0, #1
-	bx lr
-_02224C78:
-	ldrb r1, [r0, #7]
-	mov r0, #0x80
-	tst r0, r1
-	beq _02224C90
-	mov r0, #1
-	bx lr
-_02224C84:
-	ldrb r1, [r0, #6]
-	mov r0, #0x80
-	tst r0, r1
-	beq _02224C90
-	mov r0, #1
-	bx lr
-_02224C90:
-	mov r0, #0
-	bx lr
-	thumb_func_end ov08_02224C48
-
-	thumb_func_start ov08_02224C94
-ov08_02224C94: ; 0x02224C94
-	push {r4, r5, r6, r7, lr}
-	sub sp, #0x14
-	add r5, r0, #0
-	bl ov08_02224BFC
-	cmp r0, #0
-	bne _02224CAA
-	mov r0, #0
-	add sp, #0x14
-	mvn r0, r0
-	pop {r4, r5, r6, r7, pc}
-_02224CAA:
-	ldr r0, _02224E20 ; =gSystem
-	mov r1, #0x40
-	ldr r0, [r0, #0x48]
-	tst r1, r0
-	beq _02224CCE
-	mov r1, #0
-	str r1, [sp]
-	ldrb r0, [r5, #9]
-	add r2, r1, #0
-	add r3, r1, #0
-	str r0, [sp, #4]
-	str r1, [sp, #8]
-	ldr r0, [r5, #4]
-	bl DpadMenuBox_GetNeighborInDirection
-	add r4, r0, #0
-	mov r6, #0
-	b _02224D36
-_02224CCE:
-	mov r1, #0x80
-	tst r1, r0
-	beq _02224CF0
-	mov r1, #0
-	str r1, [sp]
-	ldrb r0, [r5, #9]
-	add r2, r1, #0
-	add r3, r1, #0
-	str r0, [sp, #4]
-	mov r0, #1
-	str r0, [sp, #8]
-	ldr r0, [r5, #4]
-	bl DpadMenuBox_GetNeighborInDirection
-	add r4, r0, #0
-	mov r6, #1
-	b _02224D36
-_02224CF0:
-	mov r1, #0x20
-	tst r1, r0
-	beq _02224D12
-	mov r1, #0
-	str r1, [sp]
-	ldrb r0, [r5, #9]
-	add r2, r1, #0
-	add r3, r1, #0
-	str r0, [sp, #4]
-	mov r0, #2
-	str r0, [sp, #8]
-	ldr r0, [r5, #4]
-	bl DpadMenuBox_GetNeighborInDirection
-	add r4, r0, #0
-	mov r6, #2
-	b _02224D36
-_02224D12:
-	mov r1, #0x10
-	tst r0, r1
-	beq _02224D34
-	mov r1, #0
-	str r1, [sp]
-	ldrb r0, [r5, #9]
-	add r2, r1, #0
-	add r3, r1, #0
-	str r0, [sp, #4]
-	mov r0, #3
-	str r0, [sp, #8]
-	ldr r0, [r5, #4]
-	bl DpadMenuBox_GetNeighborInDirection
-	add r4, r0, #0
-	mov r6, #3
-	b _02224D36
-_02224D34:
-	mov r4, #0xff
-_02224D36:
-	cmp r4, #0xff
-	beq _02224DF6
-	mov r0, #1
-	str r0, [sp, #0xc]
-	mov r0, #0x80
-	add r1, r4, #0
-	tst r1, r0
-	beq _02224D56
-	ldrb r1, [r5, #0xa]
-	cmp r1, #0xff
-	beq _02224D50
-	add r4, r1, #0
-	b _02224D56
-_02224D50:
-	eor r0, r4
-	lsl r0, r0, #0x18
-	lsr r4, r0, #0x18
-_02224D56:
-	mov r7, #0
-_02224D58:
-	mov r0, #1
-	ldr r1, [r5, #0xc]
-	lsl r0, r4
-	tst r0, r1
-	bne _02224D90
-	str r7, [sp, #0xc]
-	str r7, [sp]
-	str r4, [sp, #4]
-	str r6, [sp, #8]
-	ldr r0, [r5, #4]
-	add r1, r7, #0
-	add r2, r7, #0
-	add r3, r7, #0
-	bl DpadMenuBox_GetNeighborInDirection
-	mov r1, #0x7f
-	and r0, r1
-	lsl r0, r0, #0x18
-	lsr r1, r0, #0x18
-	cmp r1, r4
-	beq _02224D88
-	ldrb r0, [r5, #9]
-	cmp r1, r0
-	bne _02224D8C
-_02224D88:
-	ldrb r4, [r5, #9]
-	b _02224D90
-_02224D8C:
-	add r4, r1, #0
-	b _02224D58
-_02224D90:
-	ldrb r0, [r5, #9]
-	cmp r0, r4
-	beq _02224DEE
-	ldr r0, [r5, #4]
-	lsl r7, r4, #3
-	add r1, sp, #0x10
-	add r2, sp, #0x10
-	add r0, r0, r7
-	add r1, #3
-	add r2, #2
-	bl DpadMenuBox_GetPosition
-	ldr r0, [r5, #4]
-	add r1, sp, #0x10
-	add r0, r0, r7
-	add r1, #1
-	add r2, sp, #0x10
-	bl DpadMenuBox_GetDimensions
-	ldr r0, [r5, #4]
-	add r1, r6, #0
-	add r0, r0, r7
-	bl ov08_02224C48
-	cmp r0, #1
-	bne _02224DD0
-	ldr r0, [sp, #0xc]
-	cmp r0, #0
-	beq _02224DD0
-	ldrb r0, [r5, #9]
-	strb r0, [r5, #0xa]
-	b _02224DD4
-_02224DD0:
-	mov r0, #0xff
-	strb r0, [r5, #0xa]
-_02224DD4:
-	strb r4, [r5, #9]
-	add r3, sp, #0x10
-	ldrb r0, [r3]
-	str r0, [sp]
-	ldrb r1, [r3, #3]
-	ldrb r2, [r3, #1]
-	ldrb r3, [r3, #2]
-	ldr r0, [r5]
-	bl ov12_0226BAFC
-	ldr r0, _02224E24 ; =0x000005DC
-	bl PlaySE
-_02224DEE:
-	mov r0, #0
-	add sp, #0x14
-	mvn r0, r0
-	pop {r4, r5, r6, r7, pc}
-_02224DF6:
-	ldr r0, _02224E20 ; =gSystem
-	ldr r1, [r0, #0x48]
-	mov r0, #1
-	tst r0, r1
-	beq _02224E06
-	add sp, #0x14
-	ldrb r0, [r5, #9]
-	pop {r4, r5, r6, r7, pc}
-_02224E06:
-	mov r0, #2
-	tst r1, r0
-	beq _02224E1A
-	ldr r0, _02224E28 ; =0x000005DD
-	bl PlaySE
-	mov r0, #1
-	add sp, #0x14
-	mvn r0, r0
-	pop {r4, r5, r6, r7, pc}
-_02224E1A:
-	sub r0, r0, #3
-	add sp, #0x14
-	pop {r4, r5, r6, r7, pc}
-	.balign 4, 0
-_02224E20: .word gSystem
-_02224E24: .word 0x000005DC
-_02224E28: .word 0x000005DD
-	thumb_func_end ov08_02224C94
 
 	.rodata
 

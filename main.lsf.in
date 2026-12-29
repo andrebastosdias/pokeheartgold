@@ -629,11 +629,17 @@ Overlay OVY_8
     Object asm/overlay_08_0221CDF8.s
     Object src/battle/battle_party_menu_input.c
     Object asm/overlay_08_0221D4F8.s
+    Object src/battle/battle_party_menu_touch.c
     Object src/battle/battle_party_menu_slots.c
     Object asm/overlay_08_0221D6CC.s
     Object src/battle/battle_party_menu.c
     Object src/battle/battle_party_menu_multi.c
     Object asm/overlay_08.s
+    Object src/battle/battle_party_menu_cursor.c
+    Object asm/overlay_08_02224B88.s
+    Object src/battle/battle_party_menu_layout.c
+    Object asm/overlay_08_02224BF8.s
+    Object src/battle/battle_party_menu_buttons.c
 }
 
 Overlay OVY_9

@@ -13,7 +13,7 @@ u8 BattlePartyMenu_Init(BattlePartyMenuData *data) {
         nextState = BATTLE_PARTY_STATE_SELECT_SLOT;
     }
 
-    data->input = ov08_02224B64(data->menu->heapId);
+    data->input = BattlePartyMenuInput_New(data->menu->heapId);
     ov08_0221D184(data);
     ov08_0221CDF8(data);
     ov08_0221CF38(data);
@@ -27,7 +27,7 @@ u8 BattlePartyMenu_Init(BattlePartyMenuData *data) {
     ov08_0221DC00(data);
     ov08_0221DD70(data, data->screen);
     if (data->menu->keyPressed) {
-        ov08_02224B90(data->input, TRUE);
+        BattlePartyMenuInput_SetButtonMode(data->input, TRUE);
     }
 
     if (data->screen == 0 && BattlePartyMenu_IsPartnerSlot(data, 0) == TRUE) {

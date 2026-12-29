@@ -6,10 +6,10 @@ extern const TouchscreenHitbox ov08_02224F1C[];
 extern const TouchscreenHitbox ov08_02224E54[];
 
 BOOL BattlePartyMenu_ReadSlot(BattlePartyMenuData *data) {
-    int slot = ov08_0221D5D0(data, ov08_02224F1C);
+    int slot = BattlePartyMenu_FindTouch(data, ov08_02224F1C);
 
     if (slot == TOUCH_MENU_NO_INPUT) {
-        slot = ov08_02224C94(data->input);
+        slot = BattlePartyMenuInput_ReadButtons(data->input);
         if (slot == LIST_CANCEL) {
             slot = PARTY_SIZE;
         } else if (slot == LIST_NOTHING_CHOSEN) {
@@ -30,10 +30,10 @@ BOOL BattlePartyMenu_ReadSlot(BattlePartyMenuData *data) {
 }
 
 u8 BattlePartyMenu_ReadAction(BattlePartyMenuData *data) {
-    int action = ov08_0221D5D0(data, ov08_02224E54);
+    int action = BattlePartyMenu_FindTouch(data, ov08_02224E54);
 
     if (action == TOUCH_MENU_NO_INPUT) {
-        action = ov08_02224C94(data->input);
+        action = BattlePartyMenuInput_ReadButtons(data->input);
         if (action == LIST_CANCEL) {
             action = PARTY_ACTION_CANCEL;
         } else if (action == LIST_NOTHING_CHOSEN) {

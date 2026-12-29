@@ -16,8 +16,8 @@ BOOL BattlePartyMenu_Exit(SysTask *task, BattlePartyMenuData *data) {
     ov08_02220A50(data);
     ov08_0221DD40(data);
     ov08_0221CF08(data->bgConfig);
-    data->menu->keyPressed = ov08_02224B8C(data->input);
-    ov08_02224B7C(data->input);
+    data->menu->keyPressed = BattlePartyMenuInput_GetButtonMode(data->input);
+    BattlePartyMenuInput_Free(data->input);
     FontID_Release(FONT_UNK_4);
     data->menu->done = TRUE;
     DestroySysTaskAndEnvironment(task);
