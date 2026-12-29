@@ -75,7 +75,7 @@ void sub_02034C94(void);
 void sub_02034D8C(void);
 BOOL sub_02034DB8(void);
 void sub_02034DE0(void);
-void sub_02034DF0(int arg0);
+void sub_02034DF0(int mode);
 void sub_02034E2C(void);
 BOOL sub_02034EF0(BOOL allocate, int renewTgid, int entryFlag);
 BOOL sub_02034F64(BOOL allocate, int clearScan);

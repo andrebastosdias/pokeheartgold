@@ -14,8 +14,6 @@
 .public WM_GetNextTgid
 .public WVR_StartUpAsync
 .public WVR_TerminateAsync
-.public sub_02033234
-.public sub_02033528
 .public sub_020335B4
 .public sub_020339B4
 .public sub_02033A44

@@ -3,6 +3,14 @@
 #include "unk_02034B0C.h"
 #include "unk_02035900.h"
 
+void sub_02034DF0(int mode) {
+    _021D4134.state->unk_D70 = 0;
+    u8 *work = _021D4134.state->wirelessAllocation;
+    // Advance to the next cache line even when already aligned.
+    sub_02033528(work + (32 - ((u32)work & 31)), mode);
+    sub_02033234(_021D4134.state->ggid);
+}
+
 void sub_02034E2C(void) {
     for (int i = 0; i < 16; i++) {
         _021D4134.state->scanTimers[i] = 0;

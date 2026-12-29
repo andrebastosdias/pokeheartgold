@@ -161,16 +161,30 @@ Static main
     Object src/save_trainer_house.c
     Object src/unk_02032844.c
     Object asm/unk_02032844.s
+    Object src/unk_02032E24.c
+    Object asm/unk_02032E48.s
     Object src/unk_0203314C.c
     Object asm/unk_02033214.s
     Object src/unk_02033250.c
     Object asm/unk_02033264.s
     Object src/unk_02033298.c
+    Object src/unk_020332C0.c
     Object asm/unk_020332AC.s
+    Object src/unk_02033468.c
+    Object asm/unk_02033494.s
+    Object src/unk_02033668.c
+    Object asm/unk_0203373C.s
     Object src/unk_020337D0.c
     Object asm/unk_02033830.s
+    Object src/unk_02033858.c
     Object src/unk_020338F4.c
     Object asm/unk_02033908.s
+    Object src/unk_02033920.c
+    Object asm/unk_02033974.s
+    Object src/unk_02033990.c
+    Object asm/unk_020339B4.s
+    Object src/unk_02033A68.c
+    Object asm/unk_02033A7C.s
     Object src/unk_02033A90.c
     Object asm/unk_02033AA4.s
     Object src/unk_02033AE0.c

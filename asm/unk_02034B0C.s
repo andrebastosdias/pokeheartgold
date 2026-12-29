@@ -400,34 +400,3 @@ sub_02034DE0: ; 0x02034DE0
 _02034DE8: .word WVR_TerminateAsync
 _02034DEC: .word sub_02034D78
 	thumb_func_end sub_02034DE0
-
-	thumb_func_start sub_02034DF0
-sub_02034DF0: ; 0x02034DF0
-	push {r4, lr}
-	ldr r2, _02034E28 ; =_021D4134
-	add r1, r0, #0
-	mov r0, #0xd7
-	ldr r3, [r2, #8]
-	mov r4, #0
-	lsl r0, r0, #4
-	str r4, [r3, r0]
-	ldr r2, [r2, #8]
-	sub r0, #0xc
-	ldr r3, [r2, r0]
-	mov r0, #0x1f
-	add r2, r3, #0
-	and r2, r0
-	mov r0, #0x20
-	sub r0, r0, r2
-	add r0, r3, r0
-	bl sub_02033528
-	ldr r0, _02034E28 ; =_021D4134
-	ldr r1, [r0, #8]
-	mov r0, #0x36
-	lsl r0, r0, #6
-	ldr r0, [r1, r0]
-	bl sub_02033234
-	pop {r4, pc}
-	nop
-_02034E28: .word _021D4134
-	thumb_func_end sub_02034DF0

@@ -1,5 +1,6 @@
 
 #pragma once
+.public _0210F8FC
 .public _021D4124
 .public sub_02032844
 .public sub_02032858
@@ -7,7 +8,7 @@
 .public sub_02032B0C
 .public sub_02032B84
 .public sub_02032C1C
-.public sub_02032E24
+.public sub_02032E48
 .public sub_02032E9C
 .public sub_02033080
 .public sub_02033108
@@ -16,26 +17,20 @@
 .public sub_02033240
 .public sub_02033250
 .public sub_02033264
-.public sub_020332C0
-.public sub_02033468
+.public sub_0203335C
+.public sub_02033494
 .public sub_02033528
 .public sub_020335B4
-.public sub_02033668
+.public sub_02033664
 .public sub_0203373C
 .public sub_02033830
 .public sub_02033858
-.public sub_020338D0
 .public sub_020338F4
 .public sub_02033908
-.public sub_02033920
-.public sub_0203393C
-.public sub_02033958
 .public sub_02033974
-.public sub_02033990
 .public sub_020339B4
 .public sub_02033A0C
 .public sub_02033A44
-.public sub_02033A68
 .public sub_02033A7C
 .public sub_02033AA4
 .public sub_02033AB8
@@ -48,7 +43,6 @@
 .public DC_InvalidateRange
 .public DC_FlushRange
 .public DC_WaitWriteBufferEmpty
-.public OS_GetMacAddress
 .public MI_CpuCopy8
 .public WMi_GetStatusAddress
 .public WM_SetIndCallback
@@ -57,7 +51,6 @@
 .public WM_Initialize
 .public WM_InitializeForListening
 .public WM_Reset
-.public WM_End
 .public WM_SetParentParameter
 .public WM_StartParent
 .public WM_EndParent
