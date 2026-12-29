@@ -8,6 +8,8 @@
 #include "battle/battle_input.h"
 #include "battle/battle_selection.h"
 #include "battle/battle_system.h"
+#include "battle/overlay_12_0224E4FC.h"
+#include "battle/trainer_ai.h"
 #include "msgdata/msg/msg_0197.h"
 
 #include "filesystem_files_def.h"
@@ -97,4 +99,38 @@ void ov12_0225E250(SysTask *task, void *taskData) {
         }
         break;
     }
+}
+
+void ov12_0225E404(SysTask *task, void *taskData) {
+    BattleMoveTask *data = taskData;
+    u32 battleType = BattleSystem_GetBattleType(data->battleSystem);
+    BattleContext *ctx = BattleSystem_GetBattleContext(data->battleSystem);
+    int selection;
+
+    if ((battleType & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_ROAMER))
+        || (BattleSystem_GetBattleSpecial(data->battleSystem) & BATTLE_SPECIAL_FIRST_RIVAL)
+        || BattleSystem_GetBattlerSide(data->battleSystem, data->battler) == BATTLER_SIDE_PLAYER) {
+        selection = TrainerAI_Main(data->battleSystem, data->battler);
+        if (selection == 0xFF) {
+            return;
+        }
+        selection++;
+    } else {
+        int choices[MAX_MON_MOVES];
+        int count = 0;
+        for (int i = 0; i < MAX_MON_MOVES; i++) {
+            if (!(data->invalidMoves & MaskOfFlagNo(i))) {
+                choices[count] = i + 1;
+                count++;
+            }
+        }
+        selection = choices[BattleSystem_Random(data->battleSystem) % count];
+        int target = ov12_022506D4(data->battleSystem, ctx, data->battler, data->moves[selection - 1], 1, 0);
+        ov12_022582B8(data->battleSystem, ctx, CTX_AI_SELECTED_TARGET, data->battler, target);
+    }
+
+    BattleController_EmitSelectedMove(data->battleSystem, data->battler, selection);
+    BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);
+    Heap_Free(data);
+    SysTask_Destroy(task);
 }

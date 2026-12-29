@@ -775,11 +775,9 @@ Overlay OVY_12
     Object src/battle/battle_selection_command.c
     Object asm/overlay_12_0225E154.s
     Object src/battle/battle_selection_move.c
-    Object asm/overlay_12_0225E404.s
     Object src/battle/battle_selection_target.c
     Object asm/overlay_12_0225E830.s
     Object src/battle/battle_selection_party.c
-    Object asm/overlay_12_0225F8AC.s
     Object src/battle/battle_selection_yes_no.c
     Object src/battle/battle_display_animation_tasks.c
     Object src/battle/battle_display_hp_update_task.c

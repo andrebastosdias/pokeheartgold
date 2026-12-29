@@ -59,7 +59,6 @@
 .public GetMonPicHeightBySpeciesGenderForm
 .public CopyPokemonToPokemon
 .public sub_0207204C
-.public MaskOfFlagNo
 .public NARC_ReadPokepicAnimScript
 .public sub_0207294C
 .public sub_020729A4
@@ -112,7 +111,6 @@
 .public ov07_022377F4
 .public ov08_022225D4
 .public TrainerAI_Init
-.public TrainerAI_Main
 .public TrainerAI_PickCommand
 .public ov12_02237B0C
 .public ov12_02237BB8
@@ -139,7 +137,6 @@
 .public BattleSystem_GetTrainerGender
 .public BattleSystem_GetBattlerFromBattlerType
 .public BattleSystem_GetBattlerType
-.public BattleSystem_GetBattlerSide
 .public BattleSystem_GetMessageIcon
 .public BattleSystem_GetTerrainId
 .public BattleSystem_GetBackgroundId
@@ -182,7 +179,6 @@
 .public ov12_0223C1F4
 .public BattleSystem_PrintBattleMessage
 .public BattleMon_Get
-.public ov12_022506D4
 .public BattleSystem_ApplyTypeChart
 .public BattleSystem_CalcEffectiveness
 .public CheckAbilityActive
@@ -194,8 +190,6 @@
 .public GetItemVar
 .public BattleController_TryEmitExitRecording
 .public ov12_022581D4
-.public ov12_022582B8
-.public BattleAI_PostKOSwitchIn
 .public Move_CalcVariableDamageType
 .public ov12_02258DB0
 .public BattleSystem_ExecuteBattlerCommand
@@ -207,7 +201,6 @@
 .public ov12_0225E1D4
 .public ov12_0225E1FC
 .public ov12_0225E250
-.public ov12_0225E404
 .public ov12_0225E4CC
 .public ov12_0225E4EC
 .public ov12_0225E568
@@ -219,7 +212,6 @@
 .public ov12_0225F3FC
 .public ov12_0225F434
 .public ov12_0225F4E0
-.public ov12_0225F8AC
 .public ov12_0225F960
 .public ov12_0225F980
 .public ov12_0225FA44
@@ -246,7 +238,6 @@
 .public ov12_02261FD4
 .public ov12_02262014
 .public BattleController_EmitSelectedCommand
-.public BattleController_EmitSelectedMove
 .public BattleController_EmitSelectedTarget
 .public BattleController_EmitSelectedBagItem
 .public BattleController_EmitPartyMenuResult
@@ -300,7 +291,6 @@
 .public ov12_0225B028
 .public ov12_0225B234
 .public ov12_0225B26C
-.public BattleAI_SwitchedSlot
 .public ov12_0225B494
 .public ov12_0225B7B8
 .public ov12_0225BE38

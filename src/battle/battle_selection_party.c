@@ -2,10 +2,12 @@
 
 #include "battle/battle_022378C0.h"
 #include "battle/battle_controller.h"
+#include "battle/battle_controller_opponent.h"
 #include "battle/battle_input.h"
 #include "battle/battle_party_menu.h"
 #include "battle/battle_selection.h"
 #include "battle/battle_system.h"
+#include "battle/overlay_12_02258800.h"
 
 #include "unk_020163E0.h"
 
@@ -168,4 +170,39 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
         }
         break;
     }
+}
+
+void ov12_0225F8AC(SysTask *task, void *taskData) {
+    BattlePartyTask *data = taskData;
+    u32 battleType = BattleSystem_GetBattleType(data->battleSystem);
+    int battler = data->battler;
+    Party *party;
+    int partner;
+
+    if ((battleType & BATTLE_TYPE_TAG) || (battleType & BATTLE_TYPE_MULTI)) {
+        partner = battler;
+    } else {
+        partner = BattleSystem_GetBattlerIdPartner(data->battleSystem, battler);
+    }
+
+    int slot = BattleAI_SwitchedSlot(data->battleSystem, battler);
+    if (slot == PARTY_SIZE) {
+        slot = BattleAI_PostKOSwitchIn(data->battleSystem, battler);
+        if (slot == PARTY_SIZE) {
+            party = BattleSystem_GetParty(data->battleSystem, data->battler);
+            for (slot = 0; slot < Party_GetCount(party); slot++) {
+                Pokemon *mon = BattleSystem_GetPartyMon(data->battleSystem, data->battler, slot);
+                if (GetMonData(mon, MON_DATA_HP, NULL)
+                    && slot != data->selectedPartySlot[battler]
+                    && slot != data->selectedPartySlot[partner]) {
+                    break;
+                }
+            }
+        }
+    }
+
+    BattleController_EmitPartyMenuResult(data->battleSystem, data->battler, slot + 1);
+    BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);
+    Heap_Free(data);
+    SysTask_Destroy(task);
 }
