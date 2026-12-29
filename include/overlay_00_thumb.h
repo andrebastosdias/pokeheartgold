@@ -8,6 +8,8 @@ typedef struct LinkWifiState {
     int state;
 } LinkWifiState;
 
+typedef void (*LinkWifiReceiveCallback)(u16 netId, const u8 *data, u16 size);
+
 extern LinkWifiState *_0221A680;
 
 int ov00_021E6964(void);
@@ -36,7 +38,10 @@ int ov00_021E6C68(void);
 int ov00_021E5E54(int arg0);
 void ov00_021E6CA4(void (*func)(u32));
 void ov00_021E5900(SaveData *saveData, int arg1, int arg2, int arg3);
-void ov00_021E5C84(void (*func0)(), void (*func1)());
+void ov00_021E5C84(LinkWifiReceiveCallback host, LinkWifiReceiveCallback client);
+BOOL ov00_021E5F84(const u8 *data, int size);
+BOOL ov00_021E602C(const u8 *data, int size);
+BOOL ov00_021E60E8(const u8 *data, int size);
 s32 ov00_021E5B6C(void);
 void ov00_021EC210(void);
 int ov00_021EC11C(s32 *arg0, s32 *arg1);

@@ -6,6 +6,12 @@
 #include "unk_02033AE0.h"
 #include "unk_02037C94.h"
 
+#define LINK_FRAME_CONTINUATION 1
+#define LINK_FRAME_EMPTY        2
+#define LINK_HOST_FRAME_TYPE    11
+#define LINK_FRAME_NO_DATA      0x0E
+#define LINK_FRAME_DISCONNECTED 0xFF
+
 typedef struct LinkReceiveState {
     int received;
     u8 *destination;
@@ -14,25 +20,38 @@ typedef struct LinkReceiveState {
 } LinkReceiveState;
 
 typedef struct LinkCommState {
-    u8 filler_000[0x494];
+    u8 sendFrames[2][64];
+    u8 hostFrames[2][192];
+    u8 filler_200[0x294];
     u8 *receiveData;
     LinkBuffer sendBuffer;
     LinkBuffer hostBuffer;
-    u8 filler_4B0[0x6C];
+    LinkBuffer relayBuffers[8];
+    u8 filler_510[0xC];
     LinkBuffer peerBuffers[8];
     u8 filler_57C[4];
     LinkPacketQueue sendQueue;
     LinkPacketQueue hostQueue;
     LinkReceiveState peerReceive[8];
     LinkReceiveState hostReceive;
-    u8 filler_62C[0x68];
+    u8 filler_62C[0x38];
+    int limitPendingFrames;
+    int pendingHostFrames;
+    int pendingPeerFrames[8];
+    u8 filler_68C[8];
     u16 connectedMask;
-    u8 filler_696[0x10];
+    u8 peerFrameCount[8];
+    u8 waitForPeerStart[8];
     u8 seats[4];
     u8 sendSequence;
     u8 filler_6AB[2];
     u8 route;
-    u8 filler_6AE[6];
+    u8 filler_6AE;
+    u8 sendIndex;
+    u8 hostIndex;
+    u8 filler_6B1;
+    u8 waitForHostStart;
+    u8 filler_6B3;
     u8 sendContinuation;
     u8 hostContinuation;
     u8 wifiReady;
@@ -46,15 +65,38 @@ typedef struct LinkCommState {
 } LinkCommState;
 
 typedef struct LinkComm {
-    u8 filler_0[4];
+    u8 relayReady;
+    u8 filler_1[3];
     void *allocation;
     LinkCommState *state;
 } LinkComm;
 
+// Local sends start at 0 and 2. Completion advances 1 or 3 to the next even state.
+#define LINK_SEND_IDLE 4
+
+typedef struct LinkSendState {
+    volatile u8 host;
+    volatile u8 send;
+} LinkSendState;
+
+extern LinkSendState _0210F900;
 extern LinkComm _021D4140;
 
 BOOL sub_02036144(void);
+void sub_02036298(void);
+BOOL sub_02036438(int index);
+void sub_02036508(void);
+BOOL sub_02036630(void);
+void sub_0203667C(void);
 BOOL sub_020373B4(u16 netId);
+void sub_020367A8(u16 netId, const u8 *data, u16 size);
+void sub_020367B0(u16 netId, const u8 *data, u16 size);
+void sub_02036904(u16 netId, const u8 *data, u16 size);
+void sub_0203690C(u16 netId, const u8 *data, u16 size);
+void sub_020369CC(u16 netId, const u8 *data, u16 size);
+void sub_02036ABC(BOOL success);
+void sub_02036AD8(void);
+int sub_02036D14(const u8 *data, int netId);
 int sub_02036DA0(u8 *data);
 BOOL sub_02036E60(u8 *data);
 void sub_02036F30(u8 *data);
@@ -78,17 +120,14 @@ BOOL sub_020376D4(int command, void *data);
 BOOL sub_020376E0(int command, void *data);
 BOOL sub_020376EC(int command);
 int sub_0203772C(u16 mode);
-int sub_0203774C(u32 arg0);
-int sub_0203775C(u32 arg0);
+int sub_0203774C(u32 mode);
+int sub_0203775C(u32 mode);
 void sub_02037894(int seat, int netId);
 int sub_020378AC(int netId);
 void sub_020380F4(void);
 void sub_02038104(void);
 int sub_02037824(int arg0);
 BOOL sub_02037880(void);
-void sub_020369CC(void);
-void sub_02036904(void);
-void sub_020367A8(void);
 void sub_0203622C(void);
 void sub_0203786C(int ready);
 void sub_02035FD8(void);

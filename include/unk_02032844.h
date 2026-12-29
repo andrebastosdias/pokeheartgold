@@ -20,6 +20,7 @@ extern LinkWireless _021D4124;
 
 u16 sub_02033250(void);
 int sub_02033298(void);
+BOOL sub_02033800(const u8 *data, u16 size, int port, void (*callback)(BOOL success));
 u16 sub_020338F4(void);
 int sub_02033974(void);
 void sub_02033A7C(void *arg0);

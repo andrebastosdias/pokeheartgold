@@ -178,11 +178,19 @@ Static main
     Object asm/unk_02035900.s
     Object src/unk_02035FF0.c
     Object asm/unk_02036010.s
+    Object src/unk_02036298.c
+    Object src/unk_02036438.c
+    Object src/unk_02036508.c
+    Object src/unk_020367A8.c
+    Object src/unk_02036AA0.c
+    Object asm/unk_02036BE4.s
     Object src/unk_02036E60.c
     Object src/unk_02036FD8.c
     Object asm/unk_02037498.s
     Object src/unk_0203769C.c
     Object asm/unk_020376F8.s
+    Object src/unk_0203772C.c
+    Object asm/unk_0203776C.s
     Object src/unk_0203786C.c
     Object asm/unk_020378CC.s
     Object src/unk_02037974.c

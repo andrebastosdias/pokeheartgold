@@ -1,11 +1,8 @@
 #include "unk_02032844.h"
 #include "unk_02035900.h"
 
-#define LINK_FRAME_CONTINUATION 1
-#define LINK_FRAME_EMPTY        2
-#define LINK_HOST_FRAME_TYPE    11
-#define LINK_HOST_HEADER_SIZE   5
-#define LINK_HOST_PAYLOAD_SIZE  (192 - LINK_HOST_HEADER_SIZE)
+#define LINK_HOST_HEADER_SIZE  5
+#define LINK_HOST_PAYLOAD_SIZE (192 - LINK_HOST_HEADER_SIZE)
 
 BOOL sub_02036E60(u8 *data) {
     LinkFrame frame;

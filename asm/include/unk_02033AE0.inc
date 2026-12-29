@@ -2,9 +2,6 @@
 #pragma once
 .public _020F6980
 .public _021D412C
-.public GF_AssertFail
-.public sub_02033FC4
-.public sub_02033FF0
 .public sub_0203401C
 .public sub_02034084
 .public sub_02034098

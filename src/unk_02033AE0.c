@@ -1,5 +1,7 @@
 #include "unk_02033AE0.h"
 
+#include "constants/comm_type.h"
+
 #include "heap.h"
 #include "unk_02035900.h"
 
@@ -290,4 +292,100 @@ BOOL sub_02033F9C(LinkPacketQueue *queue, int command) {
         }
     }
     return FALSE;
+}
+
+s32 sub_02033FC4(u16 mode) {
+    u8 maxPeers[NUM_COMM_TYPES] = {
+        [COMM_TYPE_TRADE] = 1,
+        [COMM_TYPE_SINGLE_BATTLE] = 1,
+        [COMM_TYPE_DOUBLE_BATTLE] = 1,
+        [COMM_TYPE_MIX_BATTLE] = 1,
+        [COMM_TYPE_MULTI_BATTLE_1] = 3,
+        [COMM_TYPE_MULTI_BATTLE_2] = 3,
+        [COMM_TYPE_6] = 3,
+        [COMM_TYPE_MIX_RECORDS] = 4,
+        [COMM_TYPE_8] = 3,
+        [COMM_TYPE_UNION] = 4,
+        [COMM_TYPE_10] = 7,
+        [COMM_TYPE_11] = 3,
+        [COMM_TYPE_12] = 7,
+        [COMM_TYPE_13] = 4,
+        [COMM_TYPE_14] = 1,
+        [COMM_TYPE_MYSTERY_GIFT] = 4,
+        [COMM_TYPE_BATTLE_TOWER] = 1,
+        [COMM_TYPE_PARTY] = 1,
+        [COMM_TYPE_UNION_APP] = 4,
+        [COMM_TYPE_SINGLE_BATTLE_WIFI] = 1,
+        [20] = 1,
+        [21] = 1,
+        [22] = 1,
+        [COMM_TYPE_LOGIN_WIFI] = 3,
+        [COMM_TYPE_24] = 0,
+        [COMM_TYPE_25] = 0,
+        [COMM_TYPE_SPIN_TRADE] = 4,
+        [COMM_TYPE_BATTLE_FACTORY_LV50] = 1,
+        [COMM_TYPE_BATTLE_FACTORY_OPEN] = 1,
+        [COMM_TYPE_29] = 2,
+        [COMM_TYPE_BATTLE_HALL] = 1,
+        [COMM_TYPE_BATTLE_CASTLE] = 1,
+        [COMM_TYPE_BATTLE_ARCADE] = 1,
+        [COMM_TYPE_WIFI_PLAZA] = 3,
+        [COMM_TYPE_FRONTIER_WIFI] = 1,
+        [COMM_TYPE_CLUB_WIFI] = 3,
+        [COMM_TYPE_EMAIL_WIFI] = 0,
+        [COMM_TYPE_FLAT_BATTLE_1] = 1,
+        [COMM_TYPE_FLAT_BATTLE_2] = 1,
+        [COMM_TYPE_SAFARI_ZONE] = 1,
+        [COMM_TYPE_POKEATHLON] = 3,
+    };
+    GF_ASSERT(mode < NUM_COMM_TYPES);
+    return maxPeers[mode];
+}
+
+s32 sub_02033FF0(u16 mode) {
+    u8 minPeers[NUM_COMM_TYPES] = {
+        [COMM_TYPE_TRADE] = 1,
+        [COMM_TYPE_SINGLE_BATTLE] = 1,
+        [COMM_TYPE_DOUBLE_BATTLE] = 1,
+        [COMM_TYPE_MIX_BATTLE] = 1,
+        [COMM_TYPE_MULTI_BATTLE_1] = 3,
+        [COMM_TYPE_MULTI_BATTLE_2] = 3,
+        [COMM_TYPE_6] = 1,
+        [COMM_TYPE_MIX_RECORDS] = 1,
+        [COMM_TYPE_8] = 1,
+        [COMM_TYPE_UNION] = 1,
+        [COMM_TYPE_10] = 1,
+        [COMM_TYPE_11] = 1,
+        [COMM_TYPE_12] = 1,
+        [COMM_TYPE_13] = 1,
+        [COMM_TYPE_14] = 1,
+        [COMM_TYPE_MYSTERY_GIFT] = 1,
+        [COMM_TYPE_BATTLE_TOWER] = 1,
+        [COMM_TYPE_PARTY] = 1,
+        [COMM_TYPE_UNION_APP] = 1,
+        [COMM_TYPE_SINGLE_BATTLE_WIFI] = 1,
+        [20] = 1,
+        [21] = 1,
+        [22] = 1,
+        [COMM_TYPE_LOGIN_WIFI] = 1,
+        [COMM_TYPE_24] = 0,
+        [COMM_TYPE_25] = 0,
+        [COMM_TYPE_SPIN_TRADE] = 1,
+        [COMM_TYPE_BATTLE_FACTORY_LV50] = 1,
+        [COMM_TYPE_BATTLE_FACTORY_OPEN] = 1,
+        [COMM_TYPE_29] = 1,
+        [COMM_TYPE_BATTLE_HALL] = 1,
+        [COMM_TYPE_BATTLE_CASTLE] = 1,
+        [COMM_TYPE_BATTLE_ARCADE] = 1,
+        [COMM_TYPE_WIFI_PLAZA] = 1,
+        [COMM_TYPE_FRONTIER_WIFI] = 1,
+        [COMM_TYPE_CLUB_WIFI] = 1,
+        [COMM_TYPE_EMAIL_WIFI] = 0,
+        [COMM_TYPE_FLAT_BATTLE_1] = 1,
+        [COMM_TYPE_FLAT_BATTLE_2] = 1,
+        [COMM_TYPE_SAFARI_ZONE] = 1,
+        [COMM_TYPE_POKEATHLON] = 1,
+    };
+    GF_ASSERT(mode < NUM_COMM_TYPES);
+    return minPeers[mode];
 }
