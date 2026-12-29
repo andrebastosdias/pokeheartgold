@@ -93,8 +93,8 @@
 .public ov80_02233490
 .public ov80_02233648
 .public ov80_02237ADC
-.public ov80_02237B24
-.public ov80_02237B58
+.public BattleCastle_GetMonCount
+.public BattleCastle_GetOpponentMonCount
 .public ov80_02237D88
 .public ov80_02237D8C
 .public ov80_02237D9C

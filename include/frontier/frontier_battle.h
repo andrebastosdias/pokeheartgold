@@ -6,10 +6,18 @@
 #include "battle/battle_setup.h"
 #include "frontier/frontier.h"
 
+#include "filesystem_files_def.h"
 #include "scrcmd_9.h"
+
+#define FRONTIER_MODE_SINGLE 0
+#define FRONTIER_MODE_DOUBLE 1
+#define FRONTIER_MODE_LINK_2 2
+#define FRONTIER_MODE_LINK_3 3
 
 #define FRONTIER_LEVEL_CODE_50  120
 #define FRONTIER_LEVEL_CODE_100 121
+
+u16 *ov80_02229F04(FrontierTrainerHeader *trainer, u16 trainerId, enum HeapID heapID, NarcId narc);
 
 void FrontierMon_CopyToPokemon(const FrontierMon *frontierMon, Pokemon *mon, int level);
 void FrontierTrainer_CopyToBattleSetup(BattleSetup *setup, const FrontierTrainerHeader *trainer, int numMons, int battler, enum HeapID heapID);

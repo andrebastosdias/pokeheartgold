@@ -67,9 +67,9 @@
 .public ov80_02230AE4
 .public ov80_02230AF8
 .public ov80_02230B4C
-.public ov80_02236DD4
-.public ov80_02236DF8
-.public ov80_02236F24
+.public BattleFactory_GetMonCount
+.public BattleFactory_GetOpponentMonCount
+.public BattleFactory_NewBattleSetup
 .public ov80_02237120
 .public ov80_02237130
 .public ov80_022371B0

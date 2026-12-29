@@ -7,14 +7,16 @@
 #include "battle_arcade_game_board.h"
 #include "save.h"
 
+#define ARCADE_EVENT_SWAP_PARTIES 27
+
 typedef struct ArcadeContext {
     u32 unk0[2];
     u32 unk8;
     BattleSetup *battleSetup;
     u8 type;
-    u8 unk11;
+    u8 battleIndex;
     u8 randomFlag;
-    u8 unk13;
+    u8 boardEvent;
     u32 weather;
     u16 winStreak;
     u16 unk1A;
@@ -34,7 +36,7 @@ typedef struct ArcadeContext {
     ManagedSprite *unk60[4];
     Party *playerParty;
     Party *opponentParty;
-    u16 unk74[14];
+    u16 trainerIds[14];
     u32 savedHp[4];
     u32 savedAtk[4];
     u32 savedDef[4];

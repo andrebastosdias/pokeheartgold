@@ -228,7 +228,7 @@ FrtCmd_156: ; 0x02231DBC
 	bl Frontier_GetData
 	add r1, r6, #0
 	add r4, r0, #0
-	bl ov80_02237B8C
+	bl BattleCastle_NewBattleSetup
 	add r2, r0, #0
 	str r2, [r4, #0xc]
 	mov r3, #0

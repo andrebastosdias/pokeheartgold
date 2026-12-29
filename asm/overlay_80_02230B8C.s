@@ -199,7 +199,7 @@ FrtCmd_144: ; 0x02230D0C
 	bl Frontier_GetData
 	add r1, r6, #0
 	add r4, r0, #0
-	bl ov80_022375D0
+	bl BattleHall_NewBattleSetup
 	add r6, r0, #0
 	mov r0, #7
 	lsl r0, r0, #8
@@ -384,7 +384,7 @@ _02230E7E:
 	bl SaveArray_Party_Get
 	str r0, [sp]
 	ldrb r0, [r4, #4]
-	bl ov80_0223787C
+	bl BattleHall_GetMonCount
 	add r7, r0, #0
 	mov r5, #0
 	cmp r7, #0

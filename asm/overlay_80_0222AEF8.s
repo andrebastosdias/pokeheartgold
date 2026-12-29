@@ -777,7 +777,7 @@ ov80_0222B448: ; 0x0222B448
 	mov r0, #0
 	str r0, [sp, #4]
 	ldrb r0, [r5, #4]
-	bl ov80_02236DD4
+	bl BattleFactory_GetMonCount
 	add r4, r0, #0
 	mov r0, #0
 	str r0, [sp, #8]
@@ -901,7 +901,7 @@ ov80_0222B52C: ; 0x0222B52C
 	cmp r5, r0
 	beq _0222B5B8
 	ldrb r0, [r4, #4]
-	bl ov80_02236DD4
+	bl BattleFactory_GetMonCount
 	add r3, r7, #0
 	cmp r0, #0
 	ble _0222B566
@@ -1480,7 +1480,7 @@ ov80_0222B968: ; 0x0222B968
 	add r7, r0, #0
 	ldrb r0, [r7, #0x10]
 	mov r1, #0
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	str r0, [sp]
 	bl SizeOfStructPokemon
 	add r6, r0, #0
@@ -1544,7 +1544,7 @@ ov80_0222B9CC: ; 0x0222B9CC
 	ldr r0, [sp, #4]
 	mov r1, #0
 	ldrb r0, [r0, #0x10]
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	str r0, [sp, #8]
 	bl SizeOfStructPokemon
 	add r5, r0, #0

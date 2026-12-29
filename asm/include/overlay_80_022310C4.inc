@@ -72,7 +72,7 @@
 .public ov80_022372D8
 .public ov80_02237334
 .public ov80_02237448
-.public ov80_0223787C
+.public BattleHall_GetMonCount
 .public ov80_02237920
 .public ov80_0223792C
 .public ov80_0223793C

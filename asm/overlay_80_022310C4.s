@@ -52,7 +52,7 @@ ov80_022310C4: ; 0x022310C4
 	ldr r0, [r0]
 	strb r6, [r0, #4]
 	ldrb r0, [r0, #4]
-	bl ov80_0223787C
+	bl BattleHall_GetMonCount
 	add r6, r0, #0
 	ldr r0, _022313A4 ; =ov80_0223DD44
 	mov r1, #0
@@ -147,7 +147,7 @@ _022311E0:
 	bl sub_02030B88
 	strb r0, [r5, #4]
 	ldrb r0, [r5, #4]
-	bl ov80_0223787C
+	bl BattleHall_GetMonCount
 	mov r2, #0
 	add r6, r0, #0
 	ldr r0, _022313A4 ; =ov80_0223DD44

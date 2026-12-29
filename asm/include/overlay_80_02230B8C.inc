@@ -58,8 +58,8 @@
 .public ov80_02231888
 .public ov80_022319B0
 .public ov80_02231A04
-.public ov80_022375D0
-.public ov80_0223787C
+.public BattleHall_NewBattleSetup
+.public BattleHall_GetMonCount
 .public ov80_0223792C
 .public ov80_0223BDEC
 .public ov80_0223BDEC

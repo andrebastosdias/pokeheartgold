@@ -2251,7 +2251,7 @@ ov83_0223F058: ; 0x0223F058
 	bl ov83_0224753C
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r7, r0, #0
 	mov r6, #0
 	cmp r7, #0
@@ -2523,7 +2523,7 @@ _0223F32C:
 _0223F332:
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	mov r6, #0
 	str r0, [sp, #0x14]
 	cmp r0, #0
@@ -4108,7 +4108,7 @@ ov83_02240080: ; 0x02240080
 	bl FillWindowPixelBuffer
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r6, r0, #0
 	mov r4, #0
 	cmp r6, #0
@@ -4227,7 +4227,7 @@ ov83_02240170: ; 0x02240170
 	ldrb r0, [r5, #9]
 	add r6, r1, #0
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r7, r0, #0
 	mov r4, #0
 	cmp r7, #0
@@ -7483,7 +7483,7 @@ ov83_02241B30: ; 0x02241B30
 	add r6, r0, #0
 	ldrb r0, [r6, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	mov r4, #0
 	str r0, [sp]
 	cmp r0, #0
@@ -7558,7 +7558,7 @@ ov83_02241BC4: ; 0x02241BC4
 	ldrb r0, [r5, #9]
 	add r6, r1, #0
 	mov r1, #0
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	ldr r0, [sp]
 	cmp r0, #4
 	beq _02241BE0
@@ -9375,7 +9375,7 @@ ov83_02242AEC: ; 0x02242AEC
 	strb r0, [r5, #0xe]
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r4, r0, #0
 	ldr r0, _02242BA4 ; =0x0000073C
 	add r1, r4, #0
@@ -9618,7 +9618,7 @@ ov83_02242D5C: ; 0x02242D5C
 	add r5, r0, #0
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r4, r0, #0
 	ldr r0, _02242DA0 ; =0x0000073C
 	add r1, r4, #0
@@ -11724,7 +11724,7 @@ _02243E8C:
 	ldr r0, [sp]
 	mov r1, #1
 	ldrb r0, [r0, #9]
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	add r6, r0, #0
 	mov r5, #0
 	cmp r6, #0
@@ -11947,7 +11947,7 @@ _0224409E:
 _022440A4:
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	mov r6, #0
 	str r0, [sp, #0x18]
 	cmp r0, #0
@@ -12959,7 +12959,7 @@ _02244902:
 _02244904:
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	mov r7, #0
 	str r0, [sp, #0xc]
 	cmp r0, #0
@@ -13078,7 +13078,7 @@ _022449F4:
 _022449F8:
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	mov r7, #0
 	str r0, [sp, #0x14]
 	cmp r0, #0
@@ -15135,7 +15135,7 @@ ov83_022459AC: ; 0x022459AC
 	add r6, r0, #0
 	ldrb r0, [r6, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	mov r4, #0
 	str r0, [sp]
 	cmp r0, #0
@@ -15276,7 +15276,7 @@ ov83_02245ACC: ; 0x02245ACC
 	add r4, r1, #0
 	mov r1, #0
 	add r7, r2, #0
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	cmp r7, #5
 	bne _02245AE6
 	mov r6, #2
@@ -15468,7 +15468,7 @@ ov83_02245C80: ; 0x02245C80
 	add r6, r0, #0
 	ldrb r0, [r6, #9]
 	mov r1, #1
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	add r5, r0, #0
 	mov r4, #0
 	cmp r5, #0
@@ -17103,7 +17103,7 @@ ov83_022469E4: ; 0x022469E4
 	strb r0, [r5, #0xf]
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r4, r0, #0
 	ldr r0, _02246A9C ; =0x000004E4
 	add r1, r4, #0
@@ -17353,7 +17353,7 @@ ov83_02246C70: ; 0x02246C70
 	add r5, r0, #0
 	ldrb r0, [r5, #9]
 	mov r1, #1
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r4, r0, #0
 	ldr r0, _02246CB0 ; =0x000004E4
 	add r1, r4, #0

@@ -74,6 +74,6 @@
 .public ov80_0222BCE0
 .public ov80_0222BD44
 .public ov80_0222BDD4
-.public ov80_02236DD4
-.public ov80_02237B24
+.public BattleFactory_GetMonCount
+.public BattleCastle_GetMonCount
 .public BattleArcade_GetMonCount

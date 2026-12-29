@@ -205,7 +205,7 @@
 .public memset
 .public gOverlayTemplate_PokemonSummary
 .public ov80_0222A7CC
-.public ov80_02236DD4
+.public BattleFactory_GetMonCount
 .public ov80_02237254
 .public ov81_0223DD60
 .public ov81_0223DEA8

@@ -1,0 +1,35 @@
+#ifndef POKEHEARTGOLD_BATTLE_HALL_H
+#define POKEHEARTGOLD_BATTLE_HALL_H
+
+#include "frontier/frontier_battle.h"
+
+typedef struct HallContext {
+    u8 unk0[4];
+    u8 type;
+    u8 battleIndex;
+    u8 unk6[0x12];
+    u16 trainerIds[20];
+    u8 unk40[0x220];
+    u8 partyMonIndexes[2];
+    u8 unk262[6];
+    u16 monIds[20];
+    FrontierMon opponentMons[20];
+    u8 unk6F0[5];
+    u8 selectedType;
+    u8 unk6F6[6];
+    SaveData *saveData;
+    u8 unk700[4];
+    u8 ranks[4][9];
+    u8 unk728[0x670];
+} HallContext;
+
+u8 BattleHall_GetMonCount(u8 type);
+u8 BattleHall_GetOpponentMonCount(u8 type);
+BattleSetup *BattleHall_NewBattleSetup(HallContext *ctx, FrontierLaunchArgs *args);
+u32 BattleHall_GetBattleType(u8 type);
+BOOL ov80_02237820(HallContext *ctx, int index);
+void ov80_02237894(FrontierMon *mons, int rank, u16 trainerId, const u16 *monIds, int count, enum HeapID heapID, NarcId narc);
+int ov80_022378F8(HallContext *ctx, int rank);
+u32 ov80_02237980(HallContext *ctx, int index, int rank);
+
+#endif // POKEHEARTGOLD_BATTLE_HALL_H

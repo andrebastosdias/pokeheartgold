@@ -74,7 +74,7 @@ BOOL FrtCmd_187(FrontierScriptContext *ctx) {
 
     arcadeData->battleWon = IsBattleResultWin(setup->winFlag);
 
-    if (arcadeData->unk13 == 0x1b) {
+    if (arcadeData->boardEvent == ARCADE_EVENT_SWAP_PARTIES) {
         index1 = 1;
         index2 = 3;
     } else {
@@ -92,7 +92,7 @@ BOOL FrtCmd_187(FrontierScriptContext *ctx) {
         ov80_02235364(setup->party[index2], arcadeData->playerParty, 1, 3);
     }
 
-    if (arcadeData->unk13 == 0x11) {
+    if (arcadeData->boardEvent == 0x11) {
         monCnt = BattleArcade_GetMonCount(arcadeData->type, 1);
         for (i = 0; i < monCnt; i++) {
             mon = Party_GetMonByIndex(arcadeData->playerParty, i);
@@ -144,7 +144,7 @@ static void GameBoardArgs_Set(GAME_BOARD_ARGS *args, ArcadeContext *data) {
     args->unk1E = ov80_02238498(data);
 
     args->unk14 = &data->unk20;
-    args->unk10 = &data->unk13;
+    args->unk10 = &data->boardEvent;
     args->bpGain = data->bpGain;
 
     args->winStreak = data->winStreak;
@@ -231,7 +231,7 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         ov80_02234588(arcadeCtx, 2);
         break;
     case 12:
-        *out = ov80_02238430(arcadeCtx, arcadeCtx->unk13);
+        *out = ov80_02238430(arcadeCtx, arcadeCtx->boardEvent);
         break;
     case 14:
         *out = ov80_02234764(arcadeCtx);
@@ -245,7 +245,7 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         *out = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
         break;
     case 16:
-        *out = arcadeCtx->unk13;
+        *out = arcadeCtx->boardEvent;
         break;
     case 18:
         party = SaveArray_Party_Get(args->saveData);
@@ -273,7 +273,7 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         *out = arcadeCtx->unkA74;
         break;
     case 25:
-        if (arcadeCtx->unk13 == 0x1b) {
+        if (arcadeCtx->boardEvent == ARCADE_EVENT_SWAP_PARTIES) {
             VecFx32 playerMatrix;
             VecFx32 opponentMatrix;
             u8 playerMonCnt = BattleArcade_GetMonCount(arcadeCtx->type, 1);
@@ -355,8 +355,8 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         }
         break;
     case 38:
-        if (ov80_022384BC(arcadeCtx->unk13) == 0) {
-            BufferFrontierOpponentName(ctx->frontierSystem->unk44, var0, arcadeCtx->unk74[ov80_022347A8(arcadeCtx, var1)]);
+        if (ov80_022384BC(arcadeCtx->boardEvent) == 0) {
+            BufferFrontierOpponentName(ctx->frontierSystem->unk44, var0, arcadeCtx->trainerIds[ov80_022347A8(arcadeCtx, var1)]);
         } else {
             if (BattleArcade_MultiplayerCheck(arcadeCtx->type) == FALSE) {
                 profile = Save_PlayerData_GetProfile(args->saveData);
@@ -371,8 +371,8 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         ov80_02233F1C(ctx, arcadeCtx, var0);
         break;
     case 40:
-        ov80_0222A474(&arcadeCtx->unkF4[0], arcadeCtx->unk74[arcadeCtx->unk11], 0xb, 0xcc);
-        ov80_0222A474(&arcadeCtx->unkF4[1], arcadeCtx->unk74[arcadeCtx->unk11 + 7], 0xb, 0xcc);
+        ov80_0222A474(&arcadeCtx->unkF4[0], arcadeCtx->trainerIds[arcadeCtx->battleIndex], 0xb, 0xcc);
+        ov80_0222A474(&arcadeCtx->unkF4[1], arcadeCtx->trainerIds[arcadeCtx->battleIndex + 7], 0xb, 0xcc);
         break;
     case 41:
         ov80_02234B7C(arcadeCtx, frontierMap, var0, var1);
@@ -504,7 +504,7 @@ BOOL FrtCmd_ArcadePrintMsg(FrontierScriptContext *ctx) {
 
 BOOL FrtCmd_ArcadeSetEvent(FrontierScriptContext *ctx) {
     ArcadeContext *arcadeCtx = Frontier_GetData(ctx->frontierSystem->unk0);
-    ov80_02234E98(arcadeCtx, arcadeCtx->unk13);
+    ov80_02234E98(arcadeCtx, arcadeCtx->boardEvent);
     return TRUE;
 }
 

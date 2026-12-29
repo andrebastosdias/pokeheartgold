@@ -312,7 +312,7 @@ _02232744:
 	mov r1, #0
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x10]
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r7, r0, #0
 	mov r5, #0
 	cmp r7, #0
@@ -460,7 +460,7 @@ _022328A0:
 	ldrb r0, [r7, #0x10]
 	mov r1, #1
 	ldrb r4, [r7, #0x11]
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	add r5, r0, #0
 	ldrb r0, [r7, #0x10]
 	bl ov80_02237D8C
@@ -806,7 +806,7 @@ ov80_02232B58: ; 0x02232B58
 	add r4, r0, #0
 	ldrb r0, [r5, #0x10]
 	mov r1, #1
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	ldrb r1, [r5, #0x10]
 	add r0, sp, #0x10
 	strb r1, [r0, #8]
@@ -1242,7 +1242,7 @@ ov80_02232F08: ; 0x02232F08
 	ldrb r0, [r5, #0x10]
 	mov r1, #1
 	ldrb r4, [r5, #0x11]
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	add r6, r0, #0
 	ldrb r0, [r5, #0x10]
 	bl ov80_02237D8C
@@ -1295,7 +1295,7 @@ _02232F74:
 _02232F78:
 	ldrb r0, [r6, #0x10]
 	mov r1, #0
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	add r5, r0, #0
 	ldr r0, [r6, #0x28]
 	bl Party_GetCount
@@ -1400,11 +1400,11 @@ _02233048:
 _0223304C:
 	ldrb r0, [r6, #0x10]
 	mov r1, #0
-	bl ov80_02237B24
+	bl BattleCastle_GetMonCount
 	str r0, [sp, #8]
 	ldrb r0, [r6, #0x10]
 	mov r1, #1
-	bl ov80_02237B58
+	bl BattleCastle_GetOpponentMonCount
 	str r0, [sp, #4]
 	ldr r1, [sp, #8]
 	ldr r0, [sp]

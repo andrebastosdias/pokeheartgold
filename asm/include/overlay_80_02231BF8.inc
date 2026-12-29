@@ -78,7 +78,7 @@
 .public ov80_022333F0
 .public ov80_02233490
 .public ov80_02233648
-.public ov80_02237B8C
+.public BattleCastle_NewBattleSetup
 .public ov80_02237D8C
 .public ov80_02237E30
 .public ov80_02237ED8

@@ -383,7 +383,7 @@ _02230022:
 _02230038:
 	ldrb r0, [r4, #4]
 	mov r1, #1
-	bl ov80_02236DF8
+	bl BattleFactory_GetOpponentMonCount
 	ldr r2, _022300C8 ; =0x000003D2
 	add r3, sp, #0x34
 	add r1, r4, r2
@@ -673,7 +673,7 @@ ov80_02230270: ; 0x02230270
 	sub sp, #0x19c
 	add r5, r0, #0
 	ldrb r0, [r5, #4]
-	bl ov80_02236DD4
+	bl BattleFactory_GetMonCount
 	ldr r7, _0223040C ; =0x000004F4
 	mov r4, #0
 	add r6, r5, #0
@@ -952,10 +952,10 @@ ov80_0223049C: ; 0x0223049C
 	bl Save_Frontier_GetStatic
 	add r4, r0, #0
 	ldrb r0, [r5, #4]
-	bl ov80_02236DD4
+	bl BattleFactory_GetMonCount
 	ldrb r0, [r5, #4]
 	mov r1, #1
-	bl ov80_02236DF8
+	bl BattleFactory_GetOpponentMonCount
 	ldrb r1, [r5, #5]
 	add r0, sp, #4
 	add r3, sp, #0xc
@@ -1338,11 +1338,11 @@ ov80_022307F0: ; 0x022307F0
 	sub sp, #0xc
 	add r5, r0, #0
 	ldrb r0, [r5, #4]
-	bl ov80_02236DD4
+	bl BattleFactory_GetMonCount
 	str r0, [sp, #4]
 	ldrb r0, [r5, #4]
 	mov r1, #1
-	bl ov80_02236DF8
+	bl BattleFactory_GetOpponentMonCount
 	str r0, [sp]
 	ldr r0, _022308B0 ; =0x000004D4
 	ldr r0, [r5, r0]
@@ -1449,7 +1449,7 @@ _022308D2:
 	blt _022308D2
 	ldrb r0, [r5, #4]
 	mov r1, #1
-	bl ov80_02236DF8
+	bl BattleFactory_GetOpponentMonCount
 	str r0, [sp, #0x1c]
 	ldr r0, _022309EC ; =0x000004D4
 	ldr r0, [r5, r0]
@@ -1632,10 +1632,10 @@ ov80_02230A60: ; 0x02230A60
 	push {r3, r4, r5, r6, r7, lr}
 	add r4, r0, #0
 	ldrb r0, [r4, #4]
-	bl ov80_02236DD4
+	bl BattleFactory_GetMonCount
 	ldrb r0, [r4, #4]
 	mov r1, #1
-	bl ov80_02236DF8
+	bl BattleFactory_GetOpponentMonCount
 	add r6, r0, #0
 	ldr r0, _02230ADC ; =0x000004D8
 	ldr r0, [r4, r0]

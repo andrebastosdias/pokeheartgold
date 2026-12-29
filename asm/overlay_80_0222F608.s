@@ -144,7 +144,7 @@ FrtCmd_097: ; 0x0222F708
 	bl Frontier_GetData
 	add r1, r6, #0
 	add r4, r0, #0
-	bl ov80_02236F24
+	bl BattleFactory_NewBattleSetup
 	add r2, r0, #0
 	ldr r0, _0222F744 ; =0x000004FC
 	mov r3, #0
@@ -466,7 +466,7 @@ _0222F954:
 _0222F98C:
 	ldrb r0, [r4, #4]
 	mov r1, #1
-	bl ov80_02236DF8
+	bl BattleFactory_GetOpponentMonCount
 	mov r1, #0
 	str r0, [sp, #0x14]
 	add r2, sp, #0x24
@@ -679,7 +679,7 @@ _0222FB06:
 	b _0222FBE6
 _0222FB34:
 	ldrb r0, [r4, #4]
-	bl ov80_02236DD4
+	bl BattleFactory_GetMonCount
 	add r7, r0, #0
 	mov r5, #0
 	cmp r7, #0
