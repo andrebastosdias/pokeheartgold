@@ -11,6 +11,7 @@
 #define LINK_HOST_FRAME_TYPE    11
 #define LINK_FRAME_NO_DATA      0x0E
 #define LINK_FRAME_DISCONNECTED 0xFF
+#define LINK_INPUT_ENABLED      0x8000
 
 typedef struct LinkReceiveState {
     int received;
@@ -34,7 +35,13 @@ typedef struct LinkCommState {
     LinkPacketQueue hostQueue;
     LinkReceiveState peerReceive[8];
     LinkReceiveState hostReceive;
-    u8 filler_62C[0x38];
+    u8 filler_62C[0x18];
+    u16 peerDirectionKeys[8];
+    u8 peerMoveSpeed[8];
+    u16 inputKeys;
+    u8 suppressInput;
+    u8 moveSpeed;
+    u8 filler_660[4];
     int limitPendingFrames;
     int pendingHostFrames;
     int pendingPeerFrames[8];
@@ -49,7 +56,7 @@ typedef struct LinkCommState {
     u8 filler_6AE;
     u8 sendIndex;
     u8 hostIndex;
-    u8 filler_6B1;
+    u8 directionTimer;
     u8 waitForHostStart;
     u8 filler_6B3;
     u8 sendContinuation;
@@ -113,6 +120,7 @@ int sub_02037454(void);
 BOOL sub_02037474(void);
 void sub_020374E4(void);
 void sub_02037504(void);
+int sub_0203751C(void);
 u16 sub_0203769C(void);
 void sub_020378E4(int a0);
 void sub_02037930(BOOL enabled);

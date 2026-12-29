@@ -50,8 +50,6 @@
 .public sub_0203667C
 .public sub_02036AD8
 .public sub_02036BE4
-.public sub_02036D14
-.public sub_02036DA0
 .public sub_02037108
 .public sub_02037184
 .public sub_020372E4
@@ -62,7 +60,6 @@
 .public sub_020374C0
 .public sub_020374E4
 .public sub_02037504
-.public sub_0203751C
 .public sub_0203753C
 .public sub_02037594
 .public sub_02037618
