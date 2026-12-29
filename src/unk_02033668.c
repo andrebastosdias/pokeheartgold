@@ -2,6 +2,9 @@
 #include "unk_02033AE0.h"
 #include "unk_02037C94.h"
 
+void sub_02033664(void *arg) {
+}
+
 BOOL sub_02033668(int mode, u16 tgid, u16 channel, u32 maxEntry, u16 beaconPeriod, BOOL entryFlag) {
     if (sub_020340C4(sub_0203993C())) {
         WM_SetLifeTime(sub_02033664, 0xFFFF, 100, 5, 100);

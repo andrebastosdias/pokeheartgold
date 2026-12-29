@@ -4,6 +4,17 @@
 #include "unk_02034B0C.h"
 #include "unk_02037C94.h"
 
+BOOL sub_02034BF8(const u8 *a, const u8 *b, int size) {
+    for (int i = 0; i < size; i++) {
+        if (*a != *b) {
+            return FALSE;
+        }
+        a++;
+        b++;
+    }
+    return TRUE;
+}
+
 void sub_02034C20(WMBssDesc *parent) {
     LinkGameInfo *info;
     int mode = sub_0203993C();

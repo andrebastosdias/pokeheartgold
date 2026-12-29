@@ -14,30 +14,6 @@ _021D4124:
 
 	.text
 
-	thumb_func_start sub_02032874
-sub_02032874: ; 0x02032874
-	push {r3, lr}
-	mov r0, #3
-	bl sub_02032844
-	ldr r1, _0203289C ; =_021D4124
-	ldr r0, _020328A0 ; =sub_020328A4
-	ldr r1, [r1, #4]
-	bl WM_SetParentParameter
-	cmp r0, #2
-	beq _02032898
-	bl sub_02032858
-	mov r0, #9
-	bl sub_02032844
-	mov r0, #0
-	pop {r3, pc}
-_02032898:
-	mov r0, #1
-	pop {r3, pc}
-	.balign 4, 0
-_0203289C: .word _021D4124
-_020328A0: .word sub_020328A4
-	thumb_func_end sub_02032874
-
 	thumb_func_start sub_020328A4
 sub_020328A4: ; 0x020328A4
 	push {r3, lr}
@@ -345,72 +321,3 @@ _02032B00:
 _02032B04: .word _021D4124
 _02032B08: .word 0x00001314
 	thumb_func_end sub_02032AB0
-
-	thumb_func_start sub_02032B0C
-sub_02032B0C: ; 0x02032B0C
-	push {r3, lr}
-	mov r0, #3
-	bl sub_02032844
-	ldr r0, _02032B2C ; =sub_02032B30
-	bl WM_EndMP
-	cmp r0, #2
-	beq _02032B26
-	bl sub_02032858
-	mov r0, #0
-	pop {r3, pc}
-_02032B26:
-	mov r0, #1
-	pop {r3, pc}
-	nop
-_02032B2C: .word sub_02032B30
-	thumb_func_end sub_02032B0C
-
-	thumb_func_start sub_02032B30
-sub_02032B30: ; 0x02032B30
-	push {r3, lr}
-	ldrh r0, [r0, #2]
-	cmp r0, #0
-	beq _02032B42
-	bl sub_02032858
-	bl sub_02033830
-	pop {r3, pc}
-_02032B42:
-	bl sub_02032B50
-	cmp r0, #0
-	bne _02032B4E
-	bl sub_02033830
-_02032B4E:
-	pop {r3, pc}
-	thumb_func_end sub_02032B30
-
-	thumb_func_start sub_02032B50
-sub_02032B50: ; 0x02032B50
-	push {r3, lr}
-	ldr r0, _02032B68 ; =sub_02032B6C
-	bl WM_EndParent
-	cmp r0, #2
-	beq _02032B64
-	bl sub_02032858
-	mov r0, #0
-	pop {r3, pc}
-_02032B64:
-	mov r0, #1
-	pop {r3, pc}
-	.balign 4, 0
-_02032B68: .word sub_02032B6C
-	thumb_func_end sub_02032B50
-
-	thumb_func_start sub_02032B6C
-sub_02032B6C: ; 0x02032B6C
-	push {r3, lr}
-	ldrh r0, [r0, #2]
-	cmp r0, #0
-	beq _02032B7A
-	bl sub_02032858
-	pop {r3, pc}
-_02032B7A:
-	mov r0, #1
-	bl sub_02032844
-	pop {r3, pc}
-	.balign 4, 0
-	thumb_func_end sub_02032B6C

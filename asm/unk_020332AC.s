@@ -4,68 +4,6 @@
 
 	.text
 
-	thumb_func_start sub_0203335C
-sub_0203335C: ; 0x0203335C
-	push {r4, lr}
-	add r4, r0, #0
-	bl WM_GetAllowedChannel
-	mov r1, #2
-	lsl r1, r1, #0xe
-	cmp r0, r1
-	bne _02033382
-	mov r0, #3
-	bl sub_02032858
-	mov r0, #9
-	bl sub_02032844
-	mov r0, #1
-	bl sub_02039AD8
-	mov r0, #3
-	pop {r4, pc}
-_02033382:
-	cmp r0, #0
-	bne _0203339C
-	mov r0, #0x16
-	bl sub_02032858
-	mov r0, #9
-	bl sub_02032844
-	mov r0, #1
-	bl sub_02039AD8
-	mov r0, #0x18
-	pop {r4, pc}
-_0203339C:
-	mov r2, #1
-	sub r1, r4, #1
-	lsl r2, r1
-	add r1, r2, #0
-	tst r1, r0
-	bne _020333C4
-	mov r2, #1
-_020333AA:
-	add r1, r4, #1
-	lsl r1, r1, #0x10
-	lsr r4, r1, #0x10
-	cmp r4, #0x10
-	bls _020333B8
-	mov r0, #0x18
-	pop {r4, pc}
-_020333B8:
-	sub r1, r4, #1
-	add r3, r2, #0
-	lsl r3, r1
-	add r1, r3, #0
-	tst r1, r0
-	beq _020333AA
-_020333C4:
-	ldr r0, _020333D4 ; =sub_020333D8
-	add r1, r4, #0
-	bl sub_02033454
-	lsl r0, r0, #0x10
-	lsr r0, r0, #0x10
-	pop {r4, pc}
-	nop
-_020333D4: .word sub_020333D8
-	thumb_func_end sub_0203335C
-
 	thumb_func_start sub_020333D8
 sub_020333D8: ; 0x020333D8
 	push {r3, r4, r5, lr}

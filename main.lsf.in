@@ -160,24 +160,32 @@ Static main
     Object src/pokewalker.c
     Object src/save_trainer_house.c
     Object src/unk_02032844.c
+    Object src/unk_02032874.c
     Object asm/unk_02032844.s
+    Object src/unk_02032B0C.c
+    Object asm/unk_02032B30.s
     Object src/unk_02032B84.c
+    Object src/unk_02032C84.c
     Object asm/unk_02032C84.s
     Object src/unk_02032E24.c
     Object asm/unk_02032E48.s
+    Object src/unk_02032E9C.c
+    Object asm/unk_02032F0C.s
+    Object src/unk_02033080.c
+    Object asm/unk_020330A4.s
     Object src/unk_0203314C.c
-    Object asm/unk_02033214.s
     Object src/unk_02033250.c
     Object asm/unk_02033264.s
     Object src/unk_02033298.c
     Object src/unk_020332C0.c
+    Object src/unk_0203335C.c
     Object asm/unk_020332AC.s
     Object src/unk_02033468.c
+    Object src/unk_02033494.c
     Object asm/unk_02033494.s
     Object src/unk_02033668.c
     Object src/unk_0203373C.c
     Object src/unk_020337D0.c
-    Object asm/unk_02033830.s
     Object src/unk_02033858.c
     Object src/unk_020338F4.c
     Object asm/unk_02033908.s

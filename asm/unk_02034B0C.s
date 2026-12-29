@@ -117,30 +117,3 @@ _02034BF0:
 	.balign 4, 0
 _02034BF4: .word _021D4134
 	thumb_func_end sub_02034BE4
-
-	thumb_func_start sub_02034BF8
-sub_02034BF8: ; 0x02034BF8
-	push {r4, r5}
-	mov r5, #0
-	cmp r2, #0
-	ble _02034C18
-_02034C00:
-	ldrb r4, [r0]
-	ldrb r3, [r1]
-	cmp r4, r3
-	beq _02034C0E
-	mov r0, #0
-	pop {r4, r5}
-	bx lr
-_02034C0E:
-	add r5, r5, #1
-	add r0, r0, #1
-	add r1, r1, #1
-	cmp r5, r2
-	blt _02034C00
-_02034C18:
-	mov r0, #1
-	pop {r4, r5}
-	bx lr
-	.balign 4, 0
-	thumb_func_end sub_02034BF8

@@ -1,5 +1,14 @@
 #include "unk_02032844.h"
 
+void sub_02033830(void) {
+    if (_021D4124.state->status == 2) {
+        while (TRUE) {}
+    }
+    if (!sub_02033108()) {
+        sub_02032844(10);
+    }
+}
+
 void sub_02033858(void) {
     int status = _021D4124.state->status;
     if (status == 1) {

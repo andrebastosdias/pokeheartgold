@@ -19,7 +19,6 @@
 .public sub_02033A44
 .public sub_02034B0C
 .public sub_02034BE4
-.public sub_02034BF8
 .public sub_02034D8C
 .public sub_02034DB8
 .public sub_02034DCC
