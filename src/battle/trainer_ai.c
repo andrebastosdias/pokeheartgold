@@ -70,118 +70,7 @@ static int TrainerAI_MoveType(BattleSystem *battleSystem, BattleContext *ctx, in
 static BOOL AI_HasSuperEffectiveMove(BattleSystem *battleSystem, BattleContext *ctx, int battler, BOOL alwaysSwitch);
 static BOOL TrainerAI_ShouldUseItem(BattleSystem *battleSystem, int battler);
 
-// AICommandFuncs. All of these prototypes should be deleted and their functions made static once this file's data is decomped.
-void AICmd_IfRandomLessThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfRandomGreaterThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfRandomEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfRandomNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_AddToMoveScore(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfHPPercentLessThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfHPPercentGreaterThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfHPPercentEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfHPPercentNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfStatus(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfNotStatus(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfStatus2(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfNotStatus2(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveEffect(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfNotMoveEffect(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfSideCondition(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfNotSideCondition(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedLessThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedGreaterThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedMask(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedNotMask(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedInTable(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLoadedNotInTable(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfAttackerHasDamagingMoves(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfAttackerHasNoDamagingMoves(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadTurnCount(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadTypeFrom(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_FlagBattlerIsType(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadMovePower(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_FlagMoveDamageScore(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadBattlerPreviousMove(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfTempEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfTempNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfSpeedCompareEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfSpeedCompareNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_CountAlivePartyBattlers(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadCurrentMove(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadCurrentMoveEffect(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_CheckBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_CalcMaxEffectiveness(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveEffectivenessEquals(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfPartyMemberStatus(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfPartyMemberNotStatus(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadCurrentWeather(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfCurrentMoveEffectEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfCurrentMoveEffectNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfStatStageLessThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfStatStageGreaterThan(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfStatStageEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfStatStageNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfCurrentMoveKOs(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfCurrentMoveDoesNotKO(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveKnown(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveNotKnown(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveEffectKnown(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfMoveEffectNotKnown(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfBattlerUnderEffect(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfCurrentMoveMatchesEffect(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_Escape(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_Dummy3E(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_Dummy3F(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadHeldItem(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadHeldItemEffect(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfHeldItemEqualTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfFieldConditionActive(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadSpikesLayers(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfAnyPartyMemberMissingHP(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfAnyPartyMemberMissingPP(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadFlingPower(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadCurrentMovePP(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfCanUseLastResort(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadCurrentMoveCategory(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadDefenderLastUsedMoveCategory(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadBattlerSpeedOrderPosition(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadBattlerTurnCount(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfPartyMemberDealsMoreDamage(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfHasSuperEffectiveMove(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfBattlerDealsMoreDamage(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_SumPositiveStatStages(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_DiffStatStages(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfBattlerHasHigherStat(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfBattlerHasLowerStat(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfBattlerHasEqualStat(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_CheckIfHighestDamageWithPartner(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfBattlerFainted(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfBattlerNotFainted(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadGender(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadIsFirstTurnInBattle(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadStockpileCount(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadBattleType(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadRecycleItem(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadTypeOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadPowerOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadEffectOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadProtectSuccessChain(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_PushAndGoTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_GoTo(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_PopOrEnd(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfLevel(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfTargetIsTaunted(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfTargetIsNotTaunted(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfTargetIsPartner(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_IfActivatedFlashFire(BattleSystem *battleSystem, BattleContext *ctx);
-void AICmd_LoadAbility(BattleSystem *battleSystem, BattleContext *ctx);
-
-extern const AICommandFunc sAICommandTable[];
+static const AICommandFunc sAICommandTable[];
 
 void TrainerAI_Init(BattleSystem *battleSystem, BattleContext *ctx, u8 battlerID, u8 initScore) {
     int i;
@@ -462,7 +351,7 @@ static void TrainerAI_EvaluateMoves(BattleSystem *battleSystem, BattleContext *c
     }
 }
 
-void AICmd_IfRandomLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfRandomLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -473,7 +362,7 @@ void AICmd_IfRandomLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfRandomGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfRandomGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -484,7 +373,7 @@ void AICmd_IfRandomGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfRandomEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfRandomEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -495,7 +384,7 @@ void AICmd_IfRandomEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfRandomNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfRandomNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -506,7 +395,7 @@ void AICmd_IfRandomNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_AddToMoveScore(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_AddToMoveScore(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -517,7 +406,7 @@ void AICmd_AddToMoveScore(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfHPPercentLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfHPPercentLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -531,7 +420,7 @@ void AICmd_IfHPPercentLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfHPPercentGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfHPPercentGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -545,7 +434,7 @@ void AICmd_IfHPPercentGreaterThan(BattleSystem *battleSystem, BattleContext *ctx
     }
 }
 
-void AICmd_IfHPPercentEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfHPPercentEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -559,7 +448,7 @@ void AICmd_IfHPPercentEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfHPPercentNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfHPPercentNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -573,7 +462,7 @@ void AICmd_IfHPPercentNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx)
     }
 }
 
-void AICmd_IfStatus(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfStatus(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -586,7 +475,7 @@ void AICmd_IfStatus(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfNotStatus(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfNotStatus(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -599,7 +488,7 @@ void AICmd_IfNotStatus(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfStatus2(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfStatus2(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -612,7 +501,7 @@ void AICmd_IfStatus2(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfNotStatus2(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfNotStatus2(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -625,7 +514,7 @@ void AICmd_IfNotStatus2(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -638,7 +527,7 @@ void AICmd_IfMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfNotMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfNotMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -651,7 +540,7 @@ void AICmd_IfNotMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfSideCondition(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfSideCondition(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -665,7 +554,7 @@ void AICmd_IfSideCondition(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfNotSideCondition(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfNotSideCondition(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -679,7 +568,7 @@ void AICmd_IfNotSideCondition(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -690,7 +579,7 @@ void AICmd_IfLoadedLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -701,7 +590,7 @@ void AICmd_IfLoadedGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -712,7 +601,7 @@ void AICmd_IfLoadedEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -723,7 +612,7 @@ void AICmd_IfLoadedNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedMask(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedMask(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int mask = AIScript_Read(ctx);
@@ -734,7 +623,7 @@ void AICmd_IfLoadedMask(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedNotMask(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedNotMask(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int mask = AIScript_Read(ctx);
@@ -745,7 +634,7 @@ void AICmd_IfLoadedNotMask(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfMoveEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -756,7 +645,7 @@ void AICmd_IfMoveEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfMoveNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -767,7 +656,7 @@ void AICmd_IfMoveNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedInTable(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedInTable(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int offset = AIScript_Read(ctx);
@@ -783,7 +672,7 @@ void AICmd_IfLoadedInTable(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfLoadedNotInTable(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLoadedNotInTable(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int offset = AIScript_Read(ctx);
@@ -800,7 +689,7 @@ void AICmd_IfLoadedNotInTable(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, jump);
 }
 
-void AICmd_IfAttackerHasDamagingMoves(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfAttackerHasDamagingMoves(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     int jump = AIScript_Read(ctx);
 
@@ -817,7 +706,7 @@ void AICmd_IfAttackerHasDamagingMoves(BattleSystem *battleSystem, BattleContext 
     }
 }
 
-void AICmd_IfAttackerHasNoDamagingMoves(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfAttackerHasNoDamagingMoves(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     int jump = AIScript_Read(ctx);
 
@@ -834,12 +723,12 @@ void AICmd_IfAttackerHasNoDamagingMoves(BattleSystem *battleSystem, BattleContex
     }
 }
 
-void AICmd_LoadTurnCount(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadTurnCount(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->totalTurns;
 }
 
-void AICmd_LoadTypeFrom(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadTypeFrom(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int param = AIScript_Read(ctx);
@@ -883,7 +772,7 @@ void AICmd_LoadTypeFrom(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_FlagBattlerIsType(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_FlagBattlerIsType(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -897,12 +786,12 @@ void AICmd_FlagBattlerIsType(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_LoadMovePower(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadMovePower(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.moveData[ctx->trainerAIData.move].power;
 }
 
-void AICmd_FlagMoveDamageScore(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_FlagMoveDamageScore(BattleSystem *battleSystem, BattleContext *ctx) {
     s32 moveDamage[MAX_MON_MOVES];
     u8 ivs[NUM_STATS];
 
@@ -960,7 +849,7 @@ void AICmd_FlagMoveDamageScore(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_LoadBattlerPreviousMove(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadBattlerPreviousMove(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -969,7 +858,7 @@ void AICmd_LoadBattlerPreviousMove(BattleSystem *battleSystem, BattleContext *ct
     ctx->trainerAIData.calcTemp = ctx->moveNoBattlerPrev[battler];
 }
 
-void AICmd_IfTempEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfTempEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -980,7 +869,7 @@ void AICmd_IfTempEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfTempNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfTempNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -991,7 +880,7 @@ void AICmd_IfTempNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfSpeedCompareEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfSpeedCompareEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -1002,7 +891,7 @@ void AICmd_IfSpeedCompareEqualTo(BattleSystem *battleSystem, BattleContext *ctx)
     }
 }
 
-void AICmd_IfSpeedCompareNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfSpeedCompareNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int val = AIScript_Read(ctx);
@@ -1013,7 +902,7 @@ void AICmd_IfSpeedCompareNotEqualTo(BattleSystem *battleSystem, BattleContext *c
     }
 }
 
-void AICmd_CountAlivePartyBattlers(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_CountAlivePartyBattlers(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1044,17 +933,17 @@ void AICmd_CountAlivePartyBattlers(BattleSystem *battleSystem, BattleContext *ct
     }
 }
 
-void AICmd_LoadCurrentMove(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadCurrentMove(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.move;
 }
 
-void AICmd_LoadCurrentMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadCurrentMoveEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.moveData[ctx->trainerAIData.move].effect;
 }
 
-void AICmd_LoadBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1096,7 +985,7 @@ void AICmd_LoadBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_CheckBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_CheckBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1151,7 +1040,7 @@ void AICmd_CheckBattlerAbility(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_CalcMaxEffectiveness(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_CalcMaxEffectiveness(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     ctx->trainerAIData.calcTemp = TYPE_MULTI_IMMUNE;
@@ -1193,7 +1082,7 @@ void AICmd_CalcMaxEffectiveness(BattleSystem *battleSystem, BattleContext *ctx) 
     }
 }
 
-void AICmd_IfMoveEffectivenessEquals(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveEffectivenessEquals(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int expected = AIScript_Read(ctx);
@@ -1229,7 +1118,7 @@ void AICmd_IfMoveEffectivenessEquals(BattleSystem *battleSystem, BattleContext *
     }
 }
 
-void AICmd_IfPartyMemberStatus(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfPartyMemberStatus(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     Party *party;
@@ -1261,7 +1150,7 @@ void AICmd_IfPartyMemberStatus(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfPartyMemberNotStatus(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfPartyMemberNotStatus(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     Party *party;
@@ -1293,7 +1182,7 @@ void AICmd_IfPartyMemberNotStatus(BattleSystem *battleSystem, BattleContext *ctx
     }
 }
 
-void AICmd_LoadCurrentWeather(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadCurrentWeather(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     ctx->trainerAIData.calcTemp = AI_WEATHER_CLEAR;
@@ -1319,7 +1208,7 @@ void AICmd_LoadCurrentWeather(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfCurrentMoveEffectEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfCurrentMoveEffectEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int expected = AIScript_Read(ctx);
@@ -1330,7 +1219,7 @@ void AICmd_IfCurrentMoveEffectEqualTo(BattleSystem *battleSystem, BattleContext 
     }
 }
 
-void AICmd_IfCurrentMoveEffectNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfCurrentMoveEffectNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int expected = AIScript_Read(ctx);
@@ -1341,7 +1230,7 @@ void AICmd_IfCurrentMoveEffectNotEqualTo(BattleSystem *battleSystem, BattleConte
     }
 }
 
-void AICmd_IfStatStageLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfStatStageLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1355,7 +1244,7 @@ void AICmd_IfStatStageLessThan(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfStatStageGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfStatStageGreaterThan(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1369,7 +1258,7 @@ void AICmd_IfStatStageGreaterThan(BattleSystem *battleSystem, BattleContext *ctx
     }
 }
 
-void AICmd_IfStatStageEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfStatStageEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1383,7 +1272,7 @@ void AICmd_IfStatStageEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfStatStageNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfStatStageNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1397,7 +1286,7 @@ void AICmd_IfStatStageNotEqualTo(BattleSystem *battleSystem, BattleContext *ctx)
     }
 }
 
-void AICmd_IfCurrentMoveKOs(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfCurrentMoveKOs(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     BOOL useDamageRoll = AIScript_Read(ctx);
@@ -1441,7 +1330,7 @@ void AICmd_IfCurrentMoveKOs(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfCurrentMoveDoesNotKO(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfCurrentMoveDoesNotKO(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     BOOL useDamageRoll = AIScript_Read(ctx);
@@ -1493,7 +1382,7 @@ void AICmd_IfCurrentMoveDoesNotKO(BattleSystem *battleSystem, BattleContext *ctx
     }
 }
 
-void AICmd_IfMoveKnown(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveKnown(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1545,7 +1434,7 @@ void AICmd_IfMoveKnown(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfMoveNotKnown(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveNotKnown(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1597,7 +1486,7 @@ void AICmd_IfMoveNotKnown(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfMoveEffectKnown(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveEffectKnown(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1636,7 +1525,7 @@ void AICmd_IfMoveEffectKnown(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfMoveEffectNotKnown(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfMoveEffectNotKnown(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1676,7 +1565,7 @@ void AICmd_IfMoveEffectNotKnown(BattleSystem *battleSystem, BattleContext *ctx) 
 }
 
 // TODO: Consider rename. IfBattlerMoveLockedByEffect? IfBattlerDisabledOrEncored?
-void AICmd_IfBattlerUnderEffect(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfBattlerUnderEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1701,7 +1590,7 @@ void AICmd_IfBattlerUnderEffect(BattleSystem *battleSystem, BattleContext *ctx) 
 }
 
 // AICmd_IfCurrentMoveIsDisabledOrEncored?
-void AICmd_IfCurrentMoveMatchesEffect(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfCurrentMoveMatchesEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int check = AIScript_Read(ctx);
@@ -1723,20 +1612,20 @@ void AICmd_IfCurrentMoveMatchesEffect(BattleSystem *battleSystem, BattleContext 
     }
 }
 
-void AICmd_Escape(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_Escape(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.stateFlags |= (AI_STATUS_FLAG_DONE | AI_STATUS_FLAG_ESCAPE | AI_STATUS_FLAG_BREAK);
 }
 
-void AICmd_Dummy3E(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_Dummy3E(BattleSystem *battleSystem, BattleContext *ctx) {
     return;
 }
 
-void AICmd_Dummy3F(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_Dummy3F(BattleSystem *battleSystem, BattleContext *ctx) {
     return;
 }
 
-void AICmd_LoadHeldItem(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadHeldItem(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1745,7 +1634,7 @@ void AICmd_LoadHeldItem(BattleSystem *battleSystem, BattleContext *ctx) {
     ctx->trainerAIData.calcTemp = ctx->battleMons[battler].item;
 }
 
-void AICmd_LoadHeldItemEffect(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadHeldItemEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1758,7 +1647,7 @@ void AICmd_LoadHeldItemEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfHeldItemEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfHeldItemEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1778,7 +1667,7 @@ void AICmd_IfHeldItemEqualTo(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfFieldConditionActive(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfFieldConditionActive(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     u32 mask = AIScript_Read(ctx);
@@ -1789,7 +1678,7 @@ void AICmd_IfFieldConditionActive(BattleSystem *battleSystem, BattleContext *ctx
     }
 }
 
-void AICmd_LoadSpikesLayers(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadSpikesLayers(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1807,7 +1696,7 @@ void AICmd_LoadSpikesLayers(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfAnyPartyMemberMissingHP(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfAnyPartyMemberMissingHP(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1825,7 +1714,7 @@ void AICmd_IfAnyPartyMemberMissingHP(BattleSystem *battleSystem, BattleContext *
     }
 }
 
-void AICmd_IfAnyPartyMemberMissingPP(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfAnyPartyMemberMissingPP(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1851,7 +1740,7 @@ void AICmd_IfAnyPartyMemberMissingPP(BattleSystem *battleSystem, BattleContext *
     }
 }
 
-void AICmd_LoadFlingPower(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadFlingPower(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1860,12 +1749,12 @@ void AICmd_LoadFlingPower(BattleSystem *battleSystem, BattleContext *ctx) {
     ctx->trainerAIData.calcTemp = GetHeldItemFlingPower(ctx, battler);
 }
 
-void AICmd_LoadCurrentMovePP(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadCurrentMovePP(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->battleMons[ctx->trainerAIData.attacker].movePPCur[ctx->trainerAIData.moveSlot];
 }
 
-void AICmd_IfCanUseLastResort(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfCanUseLastResort(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1878,17 +1767,17 @@ void AICmd_IfCanUseLastResort(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_LoadCurrentMoveCategory(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadCurrentMoveCategory(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.moveData[ctx->trainerAIData.move].category;
 }
 
-void AICmd_LoadDefenderLastUsedMoveCategory(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadDefenderLastUsedMoveCategory(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.moveData[ctx->moveNoBattlerPrev[ctx->trainerAIData.target]].category;
 }
 
-void AICmd_LoadBattlerSpeedOrderPosition(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadBattlerSpeedOrderPosition(BattleSystem *battleSystem, BattleContext *ctx) {
     int i, j;
     int speedOrder[4];
     int cmp1, cmp2;
@@ -1926,7 +1815,7 @@ void AICmd_LoadBattlerSpeedOrderPosition(BattleSystem *battleSystem, BattleConte
     }
 }
 
-void AICmd_LoadBattlerTurnCount(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadBattlerTurnCount(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -1935,7 +1824,7 @@ void AICmd_LoadBattlerTurnCount(BattleSystem *battleSystem, BattleContext *ctx) 
     ctx->trainerAIData.calcTemp = ctx->totalTurns - ctx->battleMons[battler].moveEffectData.fakeOutCount;
 }
 
-void AICmd_IfPartyMemberDealsMoreDamage(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfPartyMemberDealsMoreDamage(BattleSystem *battleSystem, BattleContext *ctx) {
     int i, j;
     BOOL varyDamage;
     int jump;
@@ -2003,7 +1892,7 @@ void AICmd_IfPartyMemberDealsMoreDamage(BattleSystem *battleSystem, BattleContex
     }
 }
 
-void AICmd_IfHasSuperEffectiveMove(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfHasSuperEffectiveMove(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int jump = AIScript_Read(ctx);
@@ -2013,7 +1902,7 @@ void AICmd_IfHasSuperEffectiveMove(BattleSystem *battleSystem, BattleContext *ct
     }
 }
 
-void AICmd_IfBattlerDealsMoreDamage(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfBattlerDealsMoreDamage(BattleSystem *battleSystem, BattleContext *ctx) {
     int i;
     int inBattler;
     BOOL varyDamage;
@@ -2060,7 +1949,7 @@ void AICmd_IfBattlerDealsMoreDamage(BattleSystem *battleSystem, BattleContext *c
     }
 }
 
-void AICmd_SumPositiveStatStages(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_SumPositiveStatStages(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2075,7 +1964,7 @@ void AICmd_SumPositiveStatStages(BattleSystem *battleSystem, BattleContext *ctx)
     }
 }
 
-void AICmd_DiffStatStages(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_DiffStatStages(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2085,7 +1974,7 @@ void AICmd_DiffStatStages(BattleSystem *battleSystem, BattleContext *ctx) {
     ctx->trainerAIData.calcTemp = ctx->battleMons[battler].statChanges[stat] - ctx->battleMons[ctx->trainerAIData.attacker].statChanges[stat];
 }
 
-void AICmd_IfBattlerHasHigherStat(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfBattlerHasHigherStat(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2101,7 +1990,7 @@ void AICmd_IfBattlerHasHigherStat(BattleSystem *battleSystem, BattleContext *ctx
     }
 }
 
-void AICmd_IfBattlerHasLowerStat(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfBattlerHasLowerStat(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2117,7 +2006,7 @@ void AICmd_IfBattlerHasLowerStat(BattleSystem *battleSystem, BattleContext *ctx)
     }
 }
 
-void AICmd_IfBattlerHasEqualStat(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfBattlerHasEqualStat(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2174,7 +2063,7 @@ static void TrainerAI_GetStats(BattleContext *ctx, int battler, int *buf1, int *
     }
 }
 
-void AICmd_CheckIfHighestDamageWithPartner(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_CheckIfHighestDamageWithPartner(BattleSystem *battleSystem, BattleContext *ctx) {
     int i = 0, j, k;
     s32 moveDamage;
     s32 damageVals[MAX_MON_MOVES];
@@ -2246,7 +2135,7 @@ void AICmd_CheckIfHighestDamageWithPartner(BattleSystem *battleSystem, BattleCon
     }
 }
 
-void AICmd_IfBattlerFainted(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfBattlerFainted(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2261,7 +2150,7 @@ void AICmd_IfBattlerFainted(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfBattlerNotFainted(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfBattlerNotFainted(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2276,7 +2165,7 @@ void AICmd_IfBattlerNotFainted(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_LoadGender(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadGender(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2285,7 +2174,7 @@ void AICmd_LoadGender(BattleSystem *battleSystem, BattleContext *ctx) {
     ctx->trainerAIData.calcTemp = ctx->battleMons[battler].gender;
 }
 
-void AICmd_LoadIsFirstTurnInBattle(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadIsFirstTurnInBattle(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2298,7 +2187,7 @@ void AICmd_LoadIsFirstTurnInBattle(BattleSystem *battleSystem, BattleContext *ct
     }
 }
 
-void AICmd_LoadStockpileCount(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadStockpileCount(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2307,12 +2196,12 @@ void AICmd_LoadStockpileCount(BattleSystem *battleSystem, BattleContext *ctx) {
     ctx->trainerAIData.calcTemp = ctx->battleMons[battler].moveEffectData.stockpileCount;
 }
 
-void AICmd_LoadBattleType(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadBattleType(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = battleSystem->battleType;
 }
 
-void AICmd_LoadRecycleItem(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadRecycleItem(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2321,22 +2210,22 @@ void AICmd_LoadRecycleItem(BattleSystem *battleSystem, BattleContext *ctx) {
     ctx->trainerAIData.calcTemp = ctx->recycleItem[battler];
 }
 
-void AICmd_LoadTypeOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadTypeOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.moveData[ctx->trainerAIData.calcTemp].type;
 }
 
-void AICmd_LoadPowerOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadPowerOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.moveData[ctx->trainerAIData.calcTemp].power;
 }
 
-void AICmd_LoadEffectOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadEffectOfLoadedMove(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     ctx->trainerAIData.calcTemp = ctx->trainerAIData.moveData[ctx->trainerAIData.calcTemp].effect;
 }
 
-void AICmd_LoadProtectSuccessChain(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadProtectSuccessChain(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2351,19 +2240,19 @@ void AICmd_LoadProtectSuccessChain(BattleSystem *battleSystem, BattleContext *ct
     }
 }
 
-void AICmd_PushAndGoTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_PushAndGoTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     int jump = AIScript_Read(ctx);
     AIScript_PushCursor(battleSystem, ctx, jump);
 }
 
-void AICmd_GoTo(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_GoTo(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     int jump = AIScript_Read(ctx);
     AIScript_IncrementCursor(ctx, jump);
 }
 
-void AICmd_PopOrEnd(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_PopOrEnd(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     if (AIScript_PopCursor(battleSystem, ctx) == TRUE) {
@@ -2373,7 +2262,7 @@ void AICmd_PopOrEnd(BattleSystem *battleSystem, BattleContext *ctx) {
     ctx->trainerAIData.stateFlags |= AI_STATUS_FLAG_DONE;
 }
 
-void AICmd_IfLevel(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfLevel(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int op = AIScript_Read(ctx);
@@ -2400,7 +2289,7 @@ void AICmd_IfLevel(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfTargetIsTaunted(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfTargetIsTaunted(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     int jump = AIScript_Read(ctx);
 
@@ -2409,7 +2298,7 @@ void AICmd_IfTargetIsTaunted(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfTargetIsNotTaunted(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfTargetIsNotTaunted(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
     int jump = AIScript_Read(ctx);
 
@@ -2418,7 +2307,7 @@ void AICmd_IfTargetIsNotTaunted(BattleSystem *battleSystem, BattleContext *ctx) 
     }
 }
 
-void AICmd_IfTargetIsPartner(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfTargetIsPartner(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int jump = AIScript_Read(ctx);
@@ -2428,7 +2317,7 @@ void AICmd_IfTargetIsPartner(BattleSystem *battleSystem, BattleContext *ctx) {
     }
 }
 
-void AICmd_IfActivatedFlashFire(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_IfActivatedFlashFire(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2440,7 +2329,7 @@ void AICmd_IfActivatedFlashFire(BattleSystem *battleSystem, BattleContext *ctx) 
     }
 }
 
-void AICmd_LoadAbility(BattleSystem *battleSystem, BattleContext *ctx) {
+static void AICmd_LoadAbility(BattleSystem *battleSystem, BattleContext *ctx) {
     AIScript_IncrementCursor(ctx, 1);
 
     int inBattler = AIScript_Read(ctx);
@@ -2448,6 +2337,118 @@ void AICmd_LoadAbility(BattleSystem *battleSystem, BattleContext *ctx) {
 
     ctx->trainerAIData.calcTemp = GetBattlerAbility(ctx, battler);
 }
+
+static const AICommandFunc sAICommandTable[] = {
+    [0] = AICmd_IfRandomLessThan,
+    [1] = AICmd_IfRandomGreaterThan,
+    [2] = AICmd_IfRandomEqualTo,
+    [3] = AICmd_IfRandomNotEqualTo,
+    [4] = AICmd_AddToMoveScore,
+    [5] = AICmd_IfHPPercentLessThan,
+    [6] = AICmd_IfHPPercentGreaterThan,
+    [7] = AICmd_IfHPPercentEqualTo,
+    [8] = AICmd_IfHPPercentNotEqualTo,
+    [9] = AICmd_IfStatus,
+    [10] = AICmd_IfNotStatus,
+    [11] = AICmd_IfStatus2,
+    [12] = AICmd_IfNotStatus2,
+    [13] = AICmd_IfMoveEffect,
+    [14] = AICmd_IfNotMoveEffect,
+    [15] = AICmd_IfSideCondition,
+    [16] = AICmd_IfNotSideCondition,
+    [17] = AICmd_IfLoadedLessThan,
+    [18] = AICmd_IfLoadedGreaterThan,
+    [19] = AICmd_IfLoadedEqualTo,
+    [20] = AICmd_IfLoadedNotEqualTo,
+    [21] = AICmd_IfLoadedMask,
+    [22] = AICmd_IfLoadedNotMask,
+    [23] = AICmd_IfMoveEqualTo,
+    [24] = AICmd_IfMoveNotEqualTo,
+    [25] = AICmd_IfLoadedInTable,
+    [26] = AICmd_IfLoadedNotInTable,
+    [27] = AICmd_IfAttackerHasDamagingMoves,
+    [28] = AICmd_IfAttackerHasNoDamagingMoves,
+    [29] = AICmd_LoadTurnCount,
+    [30] = AICmd_LoadTypeFrom,
+    [31] = AICmd_LoadMovePower,
+    [32] = AICmd_FlagMoveDamageScore,
+    [33] = AICmd_LoadBattlerPreviousMove,
+    [34] = AICmd_IfTempEqualTo,
+    [35] = AICmd_IfTempNotEqualTo,
+    [36] = AICmd_IfSpeedCompareEqualTo,
+    [37] = AICmd_IfSpeedCompareNotEqualTo,
+    [38] = AICmd_CountAlivePartyBattlers,
+    [39] = AICmd_LoadCurrentMove,
+    [40] = AICmd_LoadCurrentMoveEffect,
+    [41] = AICmd_LoadBattlerAbility,
+    [42] = AICmd_CalcMaxEffectiveness,
+    [43] = AICmd_IfMoveEffectivenessEquals,
+    [44] = AICmd_IfPartyMemberStatus,
+    [45] = AICmd_IfPartyMemberNotStatus,
+    [46] = AICmd_LoadCurrentWeather,
+    [47] = AICmd_IfCurrentMoveEffectEqualTo,
+    [48] = AICmd_IfCurrentMoveEffectNotEqualTo,
+    [49] = AICmd_IfStatStageLessThan,
+    [50] = AICmd_IfStatStageGreaterThan,
+    [51] = AICmd_IfStatStageEqualTo,
+    [52] = AICmd_IfStatStageNotEqualTo,
+    [53] = AICmd_IfCurrentMoveKOs,
+    [54] = AICmd_IfCurrentMoveDoesNotKO,
+    [55] = AICmd_IfMoveKnown,
+    [56] = AICmd_IfMoveNotKnown,
+    [57] = AICmd_IfMoveEffectKnown,
+    [58] = AICmd_IfMoveEffectNotKnown,
+    [59] = AICmd_IfBattlerUnderEffect,
+    [60] = AICmd_IfCurrentMoveMatchesEffect,
+    [61] = AICmd_Escape,
+    [62] = AICmd_Dummy3E,
+    [63] = AICmd_Dummy3F,
+    [64] = AICmd_LoadHeldItem,
+    [65] = AICmd_LoadHeldItemEffect,
+    [66] = AICmd_LoadGender,
+    [67] = AICmd_LoadIsFirstTurnInBattle,
+    [68] = AICmd_LoadStockpileCount,
+    [69] = AICmd_LoadBattleType,
+    [70] = AICmd_LoadRecycleItem,
+    [71] = AICmd_LoadTypeOfLoadedMove,
+    [72] = AICmd_LoadPowerOfLoadedMove,
+    [73] = AICmd_LoadEffectOfLoadedMove,
+    [74] = AICmd_LoadProtectSuccessChain,
+    [75] = AICmd_PushAndGoTo,
+    [76] = AICmd_GoTo,
+    [77] = AICmd_PopOrEnd,
+    [78] = AICmd_IfLevel,
+    [79] = AICmd_IfTargetIsTaunted,
+    [80] = AICmd_IfTargetIsNotTaunted,
+    [81] = AICmd_IfTargetIsPartner,
+    [82] = AICmd_FlagBattlerIsType,
+    [83] = AICmd_CheckBattlerAbility,
+    [84] = AICmd_IfActivatedFlashFire,
+    [85] = AICmd_IfHeldItemEqualTo,
+    [86] = AICmd_IfFieldConditionActive,
+    [87] = AICmd_LoadSpikesLayers,
+    [88] = AICmd_IfAnyPartyMemberMissingHP,
+    [89] = AICmd_IfAnyPartyMemberMissingPP,
+    [90] = AICmd_LoadFlingPower,
+    [91] = AICmd_LoadCurrentMovePP,
+    [92] = AICmd_IfCanUseLastResort,
+    [93] = AICmd_LoadCurrentMoveCategory,
+    [94] = AICmd_LoadDefenderLastUsedMoveCategory,
+    [95] = AICmd_LoadBattlerSpeedOrderPosition,
+    [96] = AICmd_LoadBattlerTurnCount,
+    [97] = AICmd_IfPartyMemberDealsMoreDamage,
+    [98] = AICmd_IfHasSuperEffectiveMove,
+    [99] = AICmd_IfBattlerDealsMoreDamage,
+    [100] = AICmd_SumPositiveStatStages,
+    [101] = AICmd_DiffStatStages,
+    [102] = AICmd_IfBattlerHasHigherStat,
+    [103] = AICmd_IfBattlerHasLowerStat,
+    [104] = AICmd_IfBattlerHasEqualStat,
+    [105] = AICmd_CheckIfHighestDamageWithPartner,
+    [106] = AICmd_IfBattlerFainted,
+    [107] = AICmd_IfBattlerNotFainted,
+    [108] = AICmd_LoadAbility,
+};
 
 /**
  * @brief Push an address for the AI script onto the cursor stack.

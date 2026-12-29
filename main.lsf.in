@@ -688,8 +688,8 @@ Overlay OVY_9
 Overlay trainer_ai
 {
     After OVY_6
-    Object src/battle/trainer_ai.c
     Object asm/trainer_ai_data.s
+    Object src/battle/trainer_ai.c
 }
 
 Overlay OVY_11

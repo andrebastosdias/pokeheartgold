@@ -1,11 +1,11 @@
 	.include "macros.inc"
-	.include "overlay_10.inc"
 	.include "global.inc"
 
 	.text
 
 	.rodata
 
+	.public gTrainerAITable
 gTrainerAITable:
 	.byte 0x20, 0x00, 0x00, 0x00
 	.byte 0xA3, 0x20, 0x00, 0x00, 0xF2, 0x09, 0x00, 0x00, 0xE2, 0x20, 0x00, 0x00, 0x3D, 0x21, 0x00, 0x00
@@ -2677,115 +2677,3 @@ sNoDamageCalcMoveEffects: ; 0x0222B098
 	.byte 0x07, 0x00, 0x08, 0x00, 0x27, 0x00, 0x4B, 0x00
 	.byte 0x50, 0x00, 0x91, 0x00, 0x97, 0x00, 0xA1, 0x00, 0xAA, 0x00, 0xB6, 0x00, 0xBE, 0x00, 0xF8, 0x00
 	.byte 0x0D, 0x01, 0xFF, 0xFF
-
-	.public sAICommandTable
-sAICommandTable: ; 0x0222B0B4
-	.word AICmd_IfRandomLessThan
-	.word AICmd_IfRandomGreaterThan
-	.word AICmd_IfRandomEqualTo
-	.word AICmd_IfRandomNotEqualTo
-	.word AICmd_AddToMoveScore
-	.word AICmd_IfHPPercentLessThan
-	.word AICmd_IfHPPercentGreaterThan
-	.word AICmd_IfHPPercentEqualTo
-	.word AICmd_IfHPPercentNotEqualTo
-	.word AICmd_IfStatus
-	.word AICmd_IfNotStatus
-	.word AICmd_IfStatus2
-	.word AICmd_IfNotStatus2
-	.word AICmd_IfMoveEffect
-	.word AICmd_IfNotMoveEffect
-	.word AICmd_IfSideCondition
-	.word AICmd_IfNotSideCondition
-	.word AICmd_IfLoadedLessThan
-	.word AICmd_IfLoadedGreaterThan
-	.word AICmd_IfLoadedEqualTo
-	.word AICmd_IfLoadedNotEqualTo
-	.word AICmd_IfLoadedMask
-	.word AICmd_IfLoadedNotMask
-	.word AICmd_IfMoveEqualTo
-	.word AICmd_IfMoveNotEqualTo
-	.word AICmd_IfLoadedInTable
-	.word AICmd_IfLoadedNotInTable
-	.word AICmd_IfAttackerHasDamagingMoves
-	.word AICmd_IfAttackerHasNoDamagingMoves
-	.word AICmd_LoadTurnCount
-	.word AICmd_LoadTypeFrom
-	.word AICmd_LoadMovePower
-	.word AICmd_FlagMoveDamageScore
-	.word AICmd_LoadBattlerPreviousMove
-	.word AICmd_IfTempEqualTo
-	.word AICmd_IfTempNotEqualTo
-	.word AICmd_IfSpeedCompareEqualTo
-	.word AICmd_IfSpeedCompareNotEqualTo
-	.word AICmd_CountAlivePartyBattlers
-	.word AICmd_LoadCurrentMove
-	.word AICmd_LoadCurrentMoveEffect
-	.word AICmd_LoadBattlerAbility
-	.word AICmd_CalcMaxEffectiveness
-	.word AICmd_IfMoveEffectivenessEquals
-	.word AICmd_IfPartyMemberStatus
-	.word AICmd_IfPartyMemberNotStatus
-	.word AICmd_LoadCurrentWeather
-	.word AICmd_IfCurrentMoveEffectEqualTo
-	.word AICmd_IfCurrentMoveEffectNotEqualTo
-	.word AICmd_IfStatStageLessThan
-	.word AICmd_IfStatStageGreaterThan
-	.word AICmd_IfStatStageEqualTo
-	.word AICmd_IfStatStageNotEqualTo
-	.word AICmd_IfCurrentMoveKOs
-	.word AICmd_IfCurrentMoveDoesNotKO
-	.word AICmd_IfMoveKnown
-	.word AICmd_IfMoveNotKnown
-	.word AICmd_IfMoveEffectKnown
-	.word AICmd_IfMoveEffectNotKnown
-	.word AICmd_IfBattlerUnderEffect
-	.word AICmd_IfCurrentMoveMatchesEffect
-	.word AICmd_Escape
-	.word AICmd_Dummy3E
-	.word AICmd_Dummy3F
-	.word AICmd_LoadHeldItem
-	.word AICmd_LoadHeldItemEffect
-	.word AICmd_LoadGender
-	.word AICmd_LoadIsFirstTurnInBattle
-	.word AICmd_LoadStockpileCount
-	.word AICmd_LoadBattleType
-	.word AICmd_LoadRecycleItem
-	.word AICmd_LoadTypeOfLoadedMove
-	.word AICmd_LoadPowerOfLoadedMove
-	.word AICmd_LoadEffectOfLoadedMove
-	.word AICmd_LoadProtectSuccessChain
-	.word AICmd_PushAndGoTo
-	.word AICmd_GoTo
-	.word AICmd_PopOrEnd
-	.word AICmd_IfLevel
-	.word AICmd_IfTargetIsTaunted
-	.word AICmd_IfTargetIsNotTaunted
-	.word AICmd_IfTargetIsPartner
-	.word AICmd_FlagBattlerIsType
-	.word AICmd_CheckBattlerAbility
-	.word AICmd_IfActivatedFlashFire
-	.word AICmd_IfHeldItemEqualTo
-	.word AICmd_IfFieldConditionActive
-	.word AICmd_LoadSpikesLayers
-	.word AICmd_IfAnyPartyMemberMissingHP
-	.word AICmd_IfAnyPartyMemberMissingPP
-	.word AICmd_LoadFlingPower
-	.word AICmd_LoadCurrentMovePP
-	.word AICmd_IfCanUseLastResort
-	.word AICmd_LoadCurrentMoveCategory
-	.word AICmd_LoadDefenderLastUsedMoveCategory
-	.word AICmd_LoadBattlerSpeedOrderPosition
-	.word AICmd_LoadBattlerTurnCount
-	.word AICmd_IfPartyMemberDealsMoreDamage
-	.word AICmd_IfHasSuperEffectiveMove
-	.word AICmd_IfBattlerDealsMoreDamage
-	.word AICmd_SumPositiveStatStages
-	.word AICmd_DiffStatStages
-	.word AICmd_IfBattlerHasHigherStat
-	.word AICmd_IfBattlerHasLowerStat
-	.word AICmd_IfBattlerHasEqualStat
-	.word AICmd_CheckIfHighestDamageWithPartner
-	.word AICmd_IfBattlerFainted
-	.word AICmd_IfBattlerNotFainted
-	.word AICmd_LoadAbility
