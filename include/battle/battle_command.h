@@ -4,7 +4,20 @@
 #include "battle/battle.h"
 #include "battle/battle_system.h"
 
-// Realistically these should all be static in battle_command.c, but there's an array in battle_command_data.s that needs these functions so we have to keep them public until that can be decompiled, and at the same time we don't want the compiler to allow for functions without declarations, hence the existance of this header file
+// Nature Power ends halfway through a word. Keep the Safari ratios directly after it.
+typedef struct BattleCommandData {
+    u16 naturePowerMoves[TERRAIN_OTHERS + 1];
+    u8 safariCatchRateStages[13][2];
+} BattleCommandData;
+
+extern const u8 sTrumpCardPowerTable[5];
+extern const u16 sProtectSuccessChance[4];
+extern const u8 sFlailDamageTable[6][2];
+extern const u16 sLowKickDamageTable[6][2];
+extern const BattleCommandData sBattleCommandData;
+extern const u32 sSecretPowerEffectTable[TERRAIN_OTHERS + 1];
+extern const BtlCmdFunc sBattleScriptCommandTable[225];
+extern const u8 sCamouflageTypeTable[TERRAIN_OTHERS + 1];
 
 BOOL RunBattleScript(BattleSystem *battleSystem, BattleContext *ctx);
 BOOL BtlCmd_PlayEncounterAnimation(BattleSystem *battleSystem, BattleContext *ctx);

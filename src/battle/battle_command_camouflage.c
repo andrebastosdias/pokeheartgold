@@ -1,0 +1,19 @@
+#include "constants/pokemon.h"
+
+#include "battle/battle_command.h"
+
+const u8 sCamouflageTypeTable[] = {
+    [TERRAIN_PLAIN] = TYPE_GROUND,
+    [TERRAIN_SAND] = TYPE_GROUND,
+    [TERRAIN_GRASS] = TYPE_GRASS,
+    [TERRAIN_PUDDLE] = TYPE_GRASS,
+    [TERRAIN_MOUNTAIN] = TYPE_ROCK,
+    [TERRAIN_CAVE] = TYPE_ROCK,
+    [TERRAIN_SNOW] = TYPE_ICE,
+    [TERRAIN_WATER] = TYPE_WATER,
+    [TERRAIN_ICE] = TYPE_ICE,
+    [TERRAIN_BUILDING] = TYPE_NORMAL,
+    [TERRAIN_GREAT_MARSH] = TYPE_GROUND,
+    [TERRAIN_UNKNOWN] = TYPE_FLYING,
+    [TERRAIN_OTHERS] = TYPE_NORMAL,
+};

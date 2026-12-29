@@ -81,8 +81,6 @@ static void UpdateFriendshipFainted(BattleSystem *battleSystem, BattleContext *c
 static void BattleSystem_LoadLevelUpNameplate(BattleSystem *battleSystem, GetterWork *data, Pokemon *mon);
 static void BattleSystem_UnloadLevelUpNameplate(BattleSystem *battleSystem, GetterWork *data);
 
-extern BtlCmdFunc sBattleScriptCommandTable[];
-
 BOOL RunBattleScript(BattleSystem *battleSystem, BattleContext *ctx) {
     BOOL ret;
 
@@ -2985,8 +2983,6 @@ BOOL BtlCmd_TrySleepTalk(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
-extern u8 sFlailDamageTable[6][2];
-
 BOOL BtlCmd_CalcFlailPower(BattleSystem *battleSystem, BattleContext *ctx) {
     int i;
     int hpBarPixels;
@@ -3112,8 +3108,6 @@ BOOL BtlCmd_TryStealItem(BattleSystem *battleSystem, BattleContext *ctx) {
 
     return FALSE;
 }
-
-extern u16 sProtectSuccessChance[4];
 
 BOOL BtlCmd_TryProtection(BattleSystem *battleSystem, BattleContext *ctx) {
     int flag;
@@ -4161,8 +4155,6 @@ BOOL BtlCmd_TrySnatch(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
-extern u16 sLowKickDamageTable[6][2];
-
 BOOL BtlCmd_CalcWeightBasedPower(BattleSystem *battleSystem, BattleContext *ctx) {
     BattleScriptIncrementPointer(ctx, 1);
 
@@ -4415,8 +4407,6 @@ BOOL BtlCmd_CalcPaybackPower(BattleSystem *battleSystem, BattleContext *ctx) {
 
     return FALSE;
 }
-
-extern u8 sTrumpCardPowerTable[];
 
 BOOL BtlCmd_CalcTrumpCardPower(BattleSystem *battleSystem, BattleContext *ctx) {
     BattleScriptIncrementPointer(ctx, 1);
@@ -4867,8 +4857,6 @@ BOOL BtlCmd_GetItemEffectParam(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
-extern const u8 sCamouflageTypeTable[13];
-
 BOOL BtlCmd_TryCamouflage(BattleSystem *battleSystem, BattleContext *ctx) {
     BattleScriptIncrementPointer(ctx, 1);
 
@@ -4896,28 +4884,24 @@ BOOL BtlCmd_TryCamouflage(BattleSystem *battleSystem, BattleContext *ctx) {
     return FALSE;
 }
 
-extern u16 sNaturePowerMoveTable[];
-
 BOOL BtlCmd_GetTerrainMove(BattleSystem *battleSystem, BattleContext *ctx) {
     BattleScriptIncrementPointer(ctx, 1);
 
     int terrain = BattleSystem_GetTerrainId(battleSystem);
-    if (terrain > 12) {
-        terrain = 12;
+    if (terrain > TERRAIN_OTHERS) {
+        terrain = TERRAIN_OTHERS;
     }
-    ctx->moveTemp = sNaturePowerMoveTable[terrain];
+    ctx->moveTemp = sBattleCommandData.naturePowerMoves[terrain];
 
     return FALSE;
 }
-
-extern u32 sSecretPowerEffectTable[];
 
 BOOL BtlCmd_GetTerrainSecondaryEffect(BattleSystem *battleSystem, BattleContext *ctx) {
     BattleScriptIncrementPointer(ctx, 1);
 
     int terrain = BattleSystem_GetTerrainId(battleSystem);
-    if (terrain > 12) {
-        terrain = 12;
+    if (terrain > TERRAIN_OTHERS) {
+        terrain = TERRAIN_OTHERS;
     }
     ctx->unk_2174 = sSecretPowerEffectTable[terrain];
 
@@ -7139,7 +7123,6 @@ static void Task_GetPokemon(SysTask *task, void *inData) {
 }
 
 extern u8 sStandardBallCatchRates[4];
-extern u8 sSafariCatchRateStages[13][2];
 extern u16 sMoonBallPokemon[14];
 
 static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *ctx) {
@@ -7153,7 +7136,7 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
     if (ctx->itemTemp == ITEM_SAFARI_BALL) {
         s32 normalCatchRate = GetMonBaseStat(ctx->battleMons[ctx->battlerIdTarget].species, BASE_CATCH_RATE);
         // Adjust the catch rate in the safari zone by the pokemon's caution level.
-        catchRate = (sSafariCatchRateStages[ctx->safariCatchRateStage][0] * normalCatchRate) / sSafariCatchRateStages[ctx->safariCatchRateStage][1];
+        catchRate = (sBattleCommandData.safariCatchRateStages[ctx->safariCatchRateStage][0] * normalCatchRate) / sBattleCommandData.safariCatchRateStages[ctx->safariCatchRateStage][1];
     } else {
         catchRate = GetMonBaseStat(ctx->battleMons[ctx->battlerIdTarget].species, BASE_CATCH_RATE);
     }

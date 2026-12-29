@@ -671,6 +671,15 @@ Overlay OVY_12
     Object src/battle/battle_system.c
     Object src/battle/battle_command.c
     Object asm/overlay_12_battle_command.s
+    Object src/battle/battle_command_move_data.c
+    Object asm/overlay_12_0226C30C.s
+    Object src/battle/battle_command_data.c
+    Object asm/overlay_12_0226C3E8.s
+    Object src/battle/battle_command_secret_power.c
+    Object asm/overlay_12_0226C4C4.s
+    Object src/battle/battle_command_dispatch.c
+    Object asm/overlay_12_0226CA4C.s
+    Object src/battle/battle_command_camouflage.c
     Object src/battle/battle_controller_player.c
     Object src/battle/overlay_12_0224E4FC.c
     Object src/battle/overlay_12_02258800.c

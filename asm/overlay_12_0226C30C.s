@@ -1,0 +1,55 @@
+#include "constants/pokemon.h"
+#include "constants/items.h"
+	.rodata
+
+.public sPickupTable2
+
+sPickupTable2: ; 0x0226C30C
+	.short ITEM_HYPER_POTION, ITEM_NUGGET
+	.short ITEM_KINGS_ROCK,ITEM_FULL_RESTORE, ITEM_ETHER, ITEM_IRON_BALL, ITEM_TM56, ITEM_ELIXIR, ITEM_TM86, ITEM_LEFTOVERS
+	.short ITEM_TM26
+
+	.balign 4, 0
+ov12_0226C324: ; 0x0226C324
+	.word NUM_BATTLE_STATS
+	.word STAT_ATK
+	.word STAT_DEF
+	.word STAT_SPATK
+	.word STAT_SPDEF
+	.word STAT_SPEED
+
+.public ov12_0226C33C
+ov12_0226C33C: ; 0x0226C33C
+	.word MON_DATA_MAX_HP
+	.word MON_DATA_ATK
+	.word MON_DATA_DEF
+	.word MON_DATA_SP_ATK
+	.word MON_DATA_SP_DEF
+	.word MON_DATA_SPEED
+
+.public ov12_0226C354
+ov12_0226C354: ; 0x0226C354
+	.word MON_DATA_MAX_HP
+	.word MON_DATA_ATK
+	.word MON_DATA_DEF
+	.word MON_DATA_SP_ATK
+	.word MON_DATA_SP_DEF
+	.word MON_DATA_SPEED
+
+.public ov12_0226C36C
+ov12_0226C36C: ; 0x0226C36C
+	.word NUM_BATTLE_STATS
+	.word STAT_ATK
+	.word STAT_DEF
+	.word STAT_SPATK
+	.word STAT_SPDEF
+	.word STAT_SPEED
+
+.public ov12_0226C384
+ov12_0226C384: ; 0x0226C384
+	.word MON_DATA_MAX_HP
+	.word MON_DATA_ATK
+	.word MON_DATA_DEF
+	.word MON_DATA_SP_ATK
+	.word MON_DATA_SP_DEF
+	.word MON_DATA_SPEED
