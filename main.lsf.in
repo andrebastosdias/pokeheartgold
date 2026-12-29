@@ -159,6 +159,7 @@ Static main
     Object asm/unk_02031B0C.s
     Object src/pokewalker.c
     Object src/save_trainer_house.c
+    Object src/unk_02032844.c
     Object asm/unk_02032844.s
     Object src/unk_0203314C.c
     Object asm/unk_02033214.s
@@ -757,6 +758,8 @@ Overlay OVY_12
     Object asm/overlay_12_02260CDC.s
     Object src/battle/battle_controller_init.c
     Object asm/overlay_12_02261270.s
+    Object src/battle/battle_cursor_position.c
+    Object asm/overlay_12_02261294.s
     Object src/battle/battle_controller_opponent.c
     Object src/battle/battle_display_trainer_sprite.c
     Object asm/overlay_12_02261B80.s

@@ -14,36 +14,6 @@ _021D4124:
 
 	.text
 
-	thumb_func_start sub_02032844
-sub_02032844: ; 0x02032844
-	ldr r1, _02032850 ; =_021D4124
-	ldr r2, [r1, #4]
-	ldr r1, _02032854 ; =0x00001310
-	str r0, [r2, r1]
-	bx lr
-	nop
-_02032850: .word _021D4124
-_02032854: .word 0x00001310
-	thumb_func_end sub_02032844
-
-	thumb_func_start sub_02032858
-sub_02032858: ; 0x02032858
-	ldr r1, _0203286C ; =_021D4124
-	ldr r3, [r1, #4]
-	ldr r1, _02032870 ; =0x00001310
-	ldr r2, [r3, r1]
-	sub r2, #9
-	cmp r2, #1
-	bls _0203286A
-	add r1, #0x20
-	str r0, [r3, r1]
-_0203286A:
-	bx lr
-	.balign 4, 0
-_0203286C: .word _021D4124
-_02032870: .word 0x00001310
-	thumb_func_end sub_02032858
-
 	thumb_func_start sub_02032874
 sub_02032874: ; 0x02032874
 	push {r3, lr}

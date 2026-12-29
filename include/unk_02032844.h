@@ -19,6 +19,7 @@ typedef struct LinkWirelessState {
     void (*onJoin)(int netId);
     u16 localId;
     u16 connectedMask;
+    int errorCode;
 } LinkWirelessState;
 
 typedef struct LinkWireless {

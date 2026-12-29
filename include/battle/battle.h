@@ -490,6 +490,17 @@ enum BattlerControllerType {
     BATTLER_CONTROLLER_REMOTE,
 };
 
+typedef struct BattleCursorPosition {
+    s8 commandX;
+    s8 commandY;
+    s8 moveX;
+    s8 moveY;
+    s8 targetX;
+    s8 targetY;
+    s8 monTargetType;
+    u8 unk_07[1];
+} BattleCursorPosition;
+
 typedef struct OpponentData {
     SysTaskFunc selectCommand;
     SysTaskFunc selectMove;
@@ -502,8 +513,7 @@ typedef struct OpponentData {
     Pokepic *pokepic;
     u32 *unk24;
     BattleHpBar hpBar;
-    void *unk80;
-    u8 unk84[0x4];
+    BattleCursorPosition cursorPosition;
     UnkBallData *ballData;
     u8 unk8C[0x8];
     u8 unk94[0x100];
@@ -698,8 +708,6 @@ typedef struct BattleItem {
     u8 page;
     u8 monIndex;
 } BattleItem;
-
-typedef struct BattleCursorPosition BattleCursorPosition;
 
 typedef struct BallThrow {
     s32 type;

@@ -16,7 +16,6 @@
 .public sub_02033240
 .public sub_02033250
 .public sub_02033264
-.public sub_020332AC
 .public sub_020332C0
 .public sub_02033468
 .public sub_02033528

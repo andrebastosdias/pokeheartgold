@@ -10,7 +10,7 @@ static inline void InitSendOutSprite(BattleSendOutTask *data, OpponentData *oppo
     sub_020729D8(opponentData->narc, &data->shadowHeight, message->species);
     sub_020729FC(opponentData->narc, &data->shadowXOffset, message->species);
     sub_02072A20(opponentData->narc, &data->shadowSize, message->species);
-    ov12_02261284(opponentData);
+    OpponentData_ResetCursorPosition(opponentData);
 }
 
 static inline void CopySendOutMessage(BattleSendOutTask *data, OpponentData *opponentData, MonShowMessage *message) {

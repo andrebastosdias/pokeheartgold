@@ -4,18 +4,6 @@
 
 	.text
 
-	thumb_func_start sub_020332AC
-sub_020332AC: ; 0x020332AC
-	ldr r0, _020332B8 ; =_021D4124
-	ldr r1, [r0, #4]
-	ldr r0, _020332BC ; =0x00001330
-	ldr r0, [r1, r0]
-	bx lr
-	nop
-_020332B8: .word _021D4124
-_020332BC: .word 0x00001330
-	thumb_func_end sub_020332AC
-
 	thumb_func_start sub_020332C0
 sub_020332C0: ; 0x020332C0
 	push {r3, r4, r5, lr}

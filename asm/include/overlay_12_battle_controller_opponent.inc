@@ -231,9 +231,7 @@
 .public ov12_02261264
 .public ov12_02261270
 .public OpponentData_GetHpBar
-.public ov12_02261280
 .public ov12_02261294
-.public ov12_02261284
 .public ov12_022612A4
 .public ov12_02261390
 .public ov12_02261464
