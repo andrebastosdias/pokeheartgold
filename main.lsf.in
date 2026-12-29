@@ -704,6 +704,10 @@ Overlay OVY_12
     Object asm/overlay_12_02237D00.s
     Object src/battle/battle_overlay.c
     Object src/battle/battle_ui_setup.c
+    Object asm/overlay_12_0226BFD8.s
+    Object src/battle/battle_link_types.c
+    Object asm/overlay_12_0226BFE8.s
+    Object src/battle/battle_link_multi_types.c
     Object asm/overlay_12_022378C0.s
     Object src/battle/battle_main.c
     Object asm/overlay_12_022387AC.s

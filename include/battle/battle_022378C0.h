@@ -5,6 +5,10 @@
 #include "battle_setup.h"
 #include "overlay_manager.h"
 
+extern const u8 sLinkSoloTypes[2][2];
+extern const u8 sLinkDoubleTypes[2][BATTLER_MAX];
+extern const u8 sLinkMultiTypes[BATTLER_MAX][BATTLER_MAX];
+
 BOOL Battle_Run(OverlayManager *man, int *state);
 void ov12_02237B0C(BattleSystem *battleSystem);
 void ov12_02237B6C(BattleSystem *battleSystem);

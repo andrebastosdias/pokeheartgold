@@ -1,0 +1,6 @@
+	.rodata
+
+.public sSoloTypes
+
+sSoloTypes: ; 0x0226BFD8
+	.byte 0x00, 0x01, 0x00, 0x00

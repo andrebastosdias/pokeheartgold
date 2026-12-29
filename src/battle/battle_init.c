@@ -10,12 +10,14 @@
 #include "math_util.h"
 #include "pokemon_mood.h"
 
-// Link multi indexes battler types by the local seat and the battler's seat
 extern const u8 sSoloTypes[2];
-extern const u8 sLinkSoloTypes[2][2];
-extern const u8 sLinkDoubleTypes[2][BATTLER_MAX];
-extern const u8 sLinkMultiTypes[BATTLER_MAX][BATTLER_MAX];
-extern const u8 sDoubleTypes[BATTLER_MAX];
+
+static const u8 sDoubleTypes[BATTLER_MAX] = {
+    BATTLER_TYPE_PLAYER_SIDE_SLOT_1,
+    BATTLER_TYPE_ENEMY_SIDE_SLOT_1,
+    BATTLER_TYPE_PLAYER_SIDE_SLOT_2,
+    BATTLER_TYPE_ENEMY_SIDE_SLOT_2,
+};
 
 static inline BOOL CanLead(Pokemon *mon) {
     return GetMonData(mon, MON_DATA_SPECIES, NULL)

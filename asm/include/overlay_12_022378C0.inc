@@ -142,11 +142,6 @@
 .public BgConfig_CleanupBattleMenuBackgrounds
 .public BattleInput_Free
 .public ov12_0226BEF0
-.public sSoloTypes
-.public sLinkSoloTypes
-.public sLinkDoubleTypes
-.public sLinkMultiTypes
-.public sDoubleTypes
 .public ov12_0226BFE8
 .public sLinkExchangeModes
 .public sLinkExchangeBg
