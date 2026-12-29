@@ -6,33 +6,6 @@
 
 	.text
 
-	thumb_func_start ov12_0225B200
-ov12_0225B200: ; 0x0225B200
-	push {r4, r5, r6, lr}
-	sub sp, #0x50
-	mov r3, #0x65
-	add r4, r1, #0
-	lsl r3, r3, #2
-	add r6, r2, #0
-	ldrb r3, [r4, r3]
-	add r1, r6, #0
-	add r2, sp, #0
-	add r5, r0, #0
-	bl ov12_02261CA8
-	add r0, sp, #0
-	mov r1, #5
-	bl ov07_0223494C
-	mov r1, #0x65
-	lsl r1, r1, #2
-	ldrb r1, [r4, r1]
-	ldrb r2, [r6]
-	add r0, r5, #0
-	bl BattleController_EmitClearCommand
-	add sp, #0x50
-	pop {r4, r5, r6, pc}
-	.balign 4, 0
-	thumb_func_end ov12_0225B200
-
 	thumb_func_start ov12_0225B234
 ov12_0225B234: ; 0x0225B234
 	push {r3, r4, r5, lr}

@@ -28,6 +28,7 @@ BOOL ov07_0221C394(u32 *animation);
 BOOL ov07_0221C3B0(u32 *animation);
 BOOL ov07_0221C3C0(u32 *animation);
 void ov07_0223494C(BattleSpriteData *data, enum HeapID heapID);
+void ov07_02234A20(BattleSpriteData *data, enum HeapID heapID);
 void UnkBallData_SetBallAnimation(UnkBallData *data, s32 ballAnim);
 BOOL ov07_02232F60(UnkBallData *data, s32 ballAnim_Unused); // IsBallAnimationPlaying?
 UnkBallData *ov07_02233DB8(BallThrow *unkStruct_134);       // unkBallData_Init?

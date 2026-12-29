@@ -453,12 +453,12 @@ typedef struct BattleHpBar {
     ManagedSprite *boxObj;
     ManagedSprite *arrowObj;
     BattleSystem *battleSystem;
-    SysTask *unk10;
+    SysTask *commandTask;
     Window unk14;
     u8 battlerId;
     u8 type;
     u8 monId;
-    u8 unk27;
+    u8 numSafariBalls;
     s32 hp;
     s32 maxHp;
     s32 gainedHp;
@@ -468,14 +468,14 @@ typedef struct BattleHpBar {
     s32 gainedExp;
     s32 expCalc;
     u8 level;
-    u8 unk49;
-    u8 unk_4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
+    u8 gender;
+    u8 status;
+    u8 speciesCaught;
+    u8 command;
+    u8 delay;
     u8 unk4E;
     u8 unk_4F_0 : 1;
-    u8 unk_4F_1 : 1;
+    u8 slideFinished : 1;
     u8 unk_4F_2 : 1;
     u8 unk_4F_3 : 1;
     SysTask *sysTask;
@@ -513,7 +513,7 @@ typedef struct OpponentData {
     u8 commandMenuShown;
     SysTask *unk198;
     u16 unk19C;
-    int unk1A0;
+    BOOL substituteShown;
     NARC *narc;
     u8 linkCommandPending;
     u8 unk1A9[3];
@@ -549,7 +549,7 @@ struct BattleSystem {
     BgConfig *bgConfig;
     Window *window;
     MsgData *msgData;
-    u32 *unk10;
+    MsgData *attackMsgData;
     MessageFormat *msgFormat;
     String *msgBuffer;
     SysTask *unk1C;
@@ -578,7 +578,7 @@ struct BattleSystem {
     Trainer trainers[4];
     UnkBattleSystemSub17C unk17C[2]; // Battle Background..?
     BattleInput *battleInput;
-    u32 *unk1A0[2];
+    struct PartyGauge *partyGauge[2];
     BattleNumberPrinter *hpNumPrinter;
     BattleNumberPrinter *levelNumPrinter;
     void *msgIcon;

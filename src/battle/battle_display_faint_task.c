@@ -29,7 +29,7 @@ void ov12_022600F0(SysTask *task, void *taskData) {
         ov07_0223494C(&sprites, HEAP_ID_BATTLE);
         BattleController_SetMoveAnimation(data->battleSystem, NULL, &move, 1, BATTLE_ANIMATION_SUB_IN, data->battler, data->battler, MOVE_NONE);
         ov12_02261B80(data->battleSystem, data->opponentData, animation, &move);
-        data->opponentData->unk1A0 = 0;
+        data->opponentData->substituteShown = FALSE;
         data->state++;
         break;
     }

@@ -123,12 +123,12 @@ BattleInput *BattleSystem_GetBattleInput(BattleSystem *battleSystem) {
     return battleSystem->battleInput;
 }
 
-u32 *ov12_0223A908(BattleSystem *battleSystem, int index) {
-    return battleSystem->unk1A0[index];
+struct PartyGauge *ov12_0223A908(BattleSystem *battleSystem, int side) {
+    return battleSystem->partyGauge[side];
 }
 
-void ov12_0223A914(BattleSystem *battleSystem, int index, u32 *a2) {
-    battleSystem->unk1A0[index] = a2;
+void ov12_0223A914(BattleSystem *battleSystem, int side, struct PartyGauge *gauge) {
+    battleSystem->partyGauge[side] = gauge;
 }
 
 BattleNumberPrinter *BattleSystem_GetHpNumPrinter(BattleSystem *battleSystem) {
@@ -143,8 +143,8 @@ MsgData *BattleSystem_GetMessageLoader(BattleSystem *battleSystem) {
     return battleSystem->msgData;
 }
 
-u32 *ov12_0223A934(BattleSystem *battleSystem) {
-    return battleSystem->unk10;
+MsgData *ov12_0223A934(BattleSystem *battleSystem) {
+    return battleSystem->attackMsgData;
 }
 
 PaletteData *BattleSystem_GetPaletteData(BattleSystem *battleSystem) {

@@ -131,7 +131,7 @@ void ov12_0223843C(OverlayManager *man) {
     PaletteData_FreeBuffers(battleSystem->palette, PLTTBUF_SUB_OBJ);
     PaletteData_Free(battleSystem->palette);
     DestroyMsgData(battleSystem->msgData);
-    DestroyMsgData((MsgData *)battleSystem->unk10);
+    DestroyMsgData(battleSystem->attackMsgData);
     MessageFormat_Delete(battleSystem->msgFormat);
     sub_02016F2C(battleSystem->unk1C8);
     ParticleSystem_FreeAll();

@@ -551,7 +551,7 @@ void ov12_0226498C(BattleHpBar *hpBar, u32 num, u32 flag) {
     }
 
     if (flag & 0x100) {
-        switch (hpBar->unk_4A) {
+        switch (hpBar->status) {
         case 0:
         default:
             ov12_022655B0(hpBar, 38);
@@ -798,7 +798,7 @@ static void ov12_02264F44(BattleHpBar *hpBar, int x, int y) {
 void ov12_02264FB0(BattleHpBar *hpBar, BOOL a1) {
     GF_ASSERT(hpBar != NULL);
     GF_ASSERT(hpBar->boxObj != NULL);
-    hpBar->unk_4F_1 = FALSE;
+    hpBar->slideFinished = FALSE;
     hpBar->unk_4F_0 = a1;
     if (!a1) {
         switch (hpBar->type) {
@@ -871,7 +871,7 @@ static void ov12_02265054(SysTask *task, void *data) {
     }
 
     if (r4 > 0) {
-        hpBar->unk_4F_1 = TRUE;
+        hpBar->slideFinished = TRUE;
         SysTask_Destroy(task);
         return;
     }
@@ -927,10 +927,10 @@ static void ov12_0226516C(BattleHpBar *hpBar) {
 static void ov12_022652D0(BattleHpBar *hpBar) {
     int r0, r4;
 
-    if (hpBar->unk49 == 0) {
+    if (hpBar->gender == 0) {
         r0 = 74;
         r4 = 62;
-    } else if (hpBar->unk49 == 1) {
+    } else if (hpBar->gender == 1) {
         r0 = 72;
         r4 = 60;
     } else {
@@ -997,7 +997,7 @@ static void ov12_02265500(BattleHpBar *hpBar) {
 
 static void ov12_02265560(BattleHpBar *hpBar) {
     const u8 *r4;
-    if (hpBar->unk4B == 1) {
+    if (hpBar->speciesCaught == 1) {
         r4 = BattleHpBar_Util_GetComponentRawGraphic(59);
     } else {
         r4 = BattleHpBar_Util_GetComponentRawGraphic(38);
@@ -1075,7 +1075,7 @@ static void BattleHpBar_PrintNumRemainingSafariOrParkBalls(BattleHpBar *hpBar, u
     } else {
         string2 = NewString_ReadMsgData(msgData, msg_0197_01221); // Left: $1
     }
-    BufferIntegerAsString(msgFormat, 0, hpBar->unk27, 2, PRINTING_MODE_RIGHT_ALIGN, TRUE);
+    BufferIntegerAsString(msgFormat, 0, hpBar->numSafariBalls, 2, PRINTING_MODE_RIGHT_ALIGN, TRUE);
     StringExpandPlaceholders(msgFormat, string, string2);
     AddTextWindowTopLeftCorner(bgConfig, &window, 13, 2, 0, 15);
     AddTextPrinterParameterizedWithColorAndSpacing(&window, 0, string, 0, 0, TEXT_SPEED_NOTRANSFER, MAKE_TEXT_COLOR(14, 2, 15), 0, 0, NULL);
