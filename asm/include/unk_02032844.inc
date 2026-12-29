@@ -11,8 +11,6 @@
 .public sub_02032E9C
 .public sub_02033080
 .public sub_02033108
-.public sub_0203314C
-.public sub_020331CC
 .public sub_02033214
 .public sub_02033234
 .public sub_02033240
@@ -25,8 +23,6 @@
 .public sub_020335B4
 .public sub_02033668
 .public sub_0203373C
-.public sub_020337D0
-.public sub_02033800
 .public sub_02033830
 .public sub_02033858
 .public sub_020338D0
@@ -42,7 +38,6 @@
 .public sub_02033A44
 .public sub_02033A68
 .public sub_02033A7C
-.public sub_02033A90
 .public sub_02033AA4
 .public sub_02033AB8
 .public sub_02033ACC
@@ -58,7 +53,6 @@
 .public MI_CpuCopy8
 .public WMi_GetStatusAddress
 .public WM_SetIndCallback
-.public WM_SetPortCallback
 .public WM_GetAllowedChannel
 .public WM_GetDispersionScanPeriod
 .public WM_Initialize
@@ -73,7 +67,6 @@
 .public WM_StartConnectEx
 .public WM_Disconnect
 .public WM_StartMP
-.public WM_SetMPDataToPortEx
 .public WM_EndMP
 .public WM_SetGameInfo
 .public WM_SetLifeTime
