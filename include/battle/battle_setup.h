@@ -71,7 +71,7 @@ struct BattleSetup {                     // declared in trainer_data.h
     u8 unk1B3;
     int unk1B4; // Turn count for this battle
     void *unk1B8;
-    int unk1BC;
+    u8 chatotVoiceParam[BATTLER_MAX];
     SaveData *saveData; // 1c0
     BOOL recordingPaused;
     Pokemon *bugContestMon; // 1c8

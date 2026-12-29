@@ -12,6 +12,7 @@ void ov12_02237BB8(BattleSystem *battleSystem);
 void ov12_02237CC4(BattleSystem *battleSystem);
 void ov12_02237D00(BattleSystem *battleSystem);
 void ov12_02237ED0(BattleSystem *battleSystem, BOOL useTrainerAIOverlay);
+void ov12_02237F18(OverlayManager *man);
 BOOL ov12_02238358(OverlayManager *man);
 void ov12_0223843C(OverlayManager *man);
 void ov12_02238A68(BattleSystem *battleSystem, BattleSetup *setup);
@@ -34,13 +35,14 @@ BOOL ov12_0223A260(OverlayManager *man);
 BOOL ov12_0223A3A8(OverlayManager *man);
 BOOL ov12_0223A3F0(OverlayManager *man);
 BOOL ov12_0223A5E4(OverlayManager *man);
+void ov12_0223A620(BattleSystem *battleSystem);
 void ov12_0223A664(BattleSystem *battleSystem, BattleSetup *setup);
 
 // the following functions are static and have yet to be decompiled
+void ov12_022387AC(BattleSystem *battleSystem, BgConfig *bgConfig);
+void ov12_022389B8(BattleSystem *battleSystem);
 void ov12_0223A7A0(void);
-void ov12_02237F18(OverlayManager *man);
 void BgConfig_CleanupBattleMenuBackgrounds(BgConfig *bgConfig);
-void ov12_0223A620(BattleSystem *battleSystem);
 
 // the following functions aren't static/haven't been checked to their status and are yet to be decompiled
 void ov12_02238A30(BgConfig *config);
