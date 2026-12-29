@@ -22,6 +22,7 @@ void ov00_021E5CA0(void *arg0, void *arg1);
 void ov00_021E6A4C(void);
 void ov00_021E69A8(s32 arg0);
 void ov00_021E6D60(void *arg0, s32 arg1);
+void ov00_021E70CC(BOOL enabled);
 void ov00_021E70B8(u8 arg0);
 void ov00_021EC454(s32 arg0);
 void ov00_021E714C(s32 arg0, s32 arg1);
