@@ -70,6 +70,7 @@ extern LinkLocalDriver _021D4134;
 
 void sub_02034B0C(PlayerProfile *playerProfile, int arg1);
 BOOL sub_02034BE4(void);
+BOOL sub_02034BF8(const u8 *a, const u8 *b, int size);
 void sub_02034C20(WMBssDesc *parent);
 void sub_02034C94(void);
 void sub_02034D8C(void);

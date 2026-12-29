@@ -10,10 +10,14 @@ typedef struct LinkWirelessState {
     WMParentParam parentParam;
     u8 filler_040[0xF00];
     u8 mpSendBuffer[0xE0];
-    u8 filler_1020[0x2E4];
+    u8 filler_1020[0x200];
+    WMBssDesc parent;
+    WMScanParam scanParam;
+    void (*scanCallback)(WMBssDesc *parent);
     u32 mpSendBufferSize;
     u32 mpRecvBufferSize;
-    u8 filler_130C[4];
+    u16 scanChannel;
+    u16 connectAfterScan;
     int status;
     int mode;
     LinkPortRecvCallback receive;
@@ -27,7 +31,8 @@ typedef struct LinkWirelessState {
     u16 selectedChannel;
     u16 minBusyRatio;
     u16 channelMask;
-    u8 filler_1342[3];
+    u8 unk_1342;
+    u8 filler_1343[2];
     u8 beaconsSent;
 } LinkWirelessState;
 
@@ -44,7 +49,9 @@ BOOL sub_02032874(void);
 BOOL sub_02032B0C(void);
 BOOL sub_02032B84(int mode, const u8 *bssid, u16 channel);
 BOOL sub_02032C1C(void (*callback)(WMBssDesc *), const u8 *bssid, u16 channel);
+BOOL sub_02032C84(void);
 BOOL sub_02032E24(void);
+BOOL sub_02032E9C(void);
 BOOL sub_02033080(void);
 BOOL sub_0203314C(const u8 *data, u16 size, int port, LinkPortSendCallback callback);
 void sub_020331CC(void *arg);

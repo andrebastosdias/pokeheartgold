@@ -17,11 +17,9 @@
 .public sub_020335B4
 .public sub_020339B4
 .public sub_02033A44
-.public sub_0203401C
 .public sub_02034B0C
 .public sub_02034BE4
-.public sub_02034C20
-.public sub_02034C94
+.public sub_02034BF8
 .public sub_02034D8C
 .public sub_02034DB8
 .public sub_02034DCC
@@ -38,7 +36,6 @@
 .public sub_020356EC
 .public sub_02035754
 .public sub_02035798
-.public sub_020357C4
 .public sub_02035838
 .public sub_02035854
 .public sub_02035878
@@ -47,5 +44,3 @@
 .public sub_020358B8
 .public sub_020358D0
 .public sub_02037474
-.public sub_0203993C
-.public sub_02039954

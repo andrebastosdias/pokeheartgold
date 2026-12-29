@@ -31,15 +31,3 @@ sub_02033234: ; 0x02033234
 	.balign 4, 0
 _0203323C: .word _021D4124
 	thumb_func_end sub_02033234
-
-	thumb_func_start sub_02033240
-sub_02033240: ; 0x02033240
-	ldr r2, _0203324C ; =_021D4124
-	ldr r3, [r2, #4]
-	str r0, [r3]
-	ldr r0, [r2, #4]
-	strh r1, [r0, #4]
-	bx lr
-	.balign 4, 0
-_0203324C: .word _021D4124
-	thumb_func_end sub_02033240

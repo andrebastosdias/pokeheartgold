@@ -4,14 +4,12 @@
 .public GF_AssertFail
 .public sub_0202C4F0
 .public sub_0202C6F4
-.public sub_020346E8
 .public sub_02034714
 .public sub_02034730
 .public sub_02034750
 .public sub_0203476C
 .public sub_02034780
 .public sub_020347A0
-.public sub_020347CC
 .public sub_02034818
 .public sub_0203484C
 .public sub_02034870
