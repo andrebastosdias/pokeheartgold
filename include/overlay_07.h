@@ -24,16 +24,27 @@ typedef struct BattleSpriteData {
     u8 battlerTypes[BATTLER_MAX];
 } BattleSpriteData;
 
+u32 *ov07_0221BEDC(enum HeapID heapID);
+BOOL ov07_0221BFE0(u32 *data);
 BOOL ov07_0221C394(u32 *animation);
 BOOL ov07_0221C3B0(u32 *animation);
 BOOL ov07_0221C3C0(u32 *animation);
+void *ov07_0221FDFC(BattleSystem *battleSystem, enum HeapID heapID);
+void ov07_0221FE08(void *data);
 void ov07_0223494C(BattleSpriteData *data, enum HeapID heapID);
 void ov07_02234A20(BattleSpriteData *data, enum HeapID heapID);
 void UnkBallData_SetBallAnimation(UnkBallData *data, s32 ballAnim);
 BOOL ov07_02232F60(UnkBallData *data, s32 ballAnim_Unused); // IsBallAnimationPlaying?
 UnkBallData *ov07_02233DB8(BallThrow *unkStruct_134);       // unkBallData_Init?
 void ov07_02233ECC(UnkBallData *data);                      // unkBallData_Destroy?
+void ov07_02233EFC(UnkBallData *data, int mode);
 s32 ov07_02233F20(UnkBallData *data);
+void ov07_0223449C(UnkBallData *data, BOOL draw);
+void ov07_022344A8(UnkBallData *data, s16 x, s16 y);
+void ov07_022344C0(UnkBallData *data, int value);
+void ov07_022344C4(UnkBallData *data, u32 priority);
+void ov07_022344D0(UnkBallData *data, int priority);
+void ov07_022344DC(UnkBallData *data, int value);
 int ov07_022344E4(s16 x1, s16 y1, s16 x2, s16 y2);
 BallCapsuleSealEffect *ov07_02232694(enum HeapID heapId, const BallCapsuleConfig *cfg);
 void ov07_022329B0(BallCapsuleSealEffect *sealEffect);

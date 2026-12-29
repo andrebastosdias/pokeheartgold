@@ -288,7 +288,7 @@ void BattleController_EmitReturnPokemon(BattleSystem *battleSystem, BattleContex
 
     message.capturedBall = battleSystem->ctx->battleMons[battler].ball;
     message.isSubstitute = (battleSystem->ctx->battleMons[battler].status2 & STATUS2_SUBSTITUTE) != 0;
-    message.unk2C = battleSystem->ctx->selectedMonIndex[battler];
+    message.selectedPartySlot = battleSystem->ctx->selectedMonIndex[battler];
 
     for (i = 0; i < BATTLER_MAX; i++) {
         message.battleMonSpecies[i] = ctx->battleMons[i].species;

@@ -692,8 +692,10 @@ Overlay OVY_12
     Object asm/overlay_12_02258800.s
     Object src/battle/battle_io_command.c
     Object asm/overlay_12_battle_controller_opponent.s
+    Object src/battle/battle_display_send_out.c
+    Object asm/overlay_12_0225A018.s
     Object src/battle/battle_display_trainer.c
-    Object asm/overlay_12_0225A2A0.s
+    Object src/battle/battle_display_trainer_actions.c
     Object src/battle/battle_display_hp_bar.c
     Object src/battle/battle_selection.c
     Object src/battle/battle_display_message.c
@@ -716,8 +718,16 @@ Overlay OVY_12
     Object src/battle/battle_display_result.c
     Object src/battle/battle_display_refresh.c
     Object asm/overlay_12_0225B454.s
+    Object src/battle/battle_display_encounter_task.c
+    Object asm/overlay_12_0225BE38.s
+    Object src/battle/battle_display_send_out_task.c
+    Object asm/overlay_12_0225C6C8.s
+    Object src/battle/battle_display_recall_task.c
+    Object asm/overlay_12_0225CC58.s
     Object src/battle/battle_display_trainer_task.c
-    Object asm/overlay_12_0225D138.s
+    Object src/battle/battle_display_trainer_throw_task.c
+    Object asm/overlay_12_0225D644.s
+    Object src/battle/battle_display_trainer_slide_tasks.c
     Object src/battle/battle_display_hp_bar_tasks.c
     Object src/battle/battle_selection_command.c
     Object asm/overlay_12_0225E154.s

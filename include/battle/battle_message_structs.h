@@ -61,7 +61,7 @@ typedef struct MonReturnMessage {
     u8 battleMonIsShiny[BATTLER_MAX];
     u8 battleMonFormNums[BATTLER_MAX];
     u32 battleMonPersonalities[BATTLER_MAX];
-    u32 unk2C;
+    u32 selectedPartySlot;
 } MonReturnMessage;
 
 typedef struct OpenCaptureBallMessage {
