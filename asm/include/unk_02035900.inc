@@ -86,7 +86,6 @@
 .public sub_0203993C
 .public sub_02039A00
 .public MI_CpuFill8
-.public _ll_mul
 .public _s32_div_f
 .public gSystem
 .public ov00_021E6CB8
