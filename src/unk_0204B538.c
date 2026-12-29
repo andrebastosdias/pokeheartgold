@@ -239,12 +239,12 @@ static u16 *sub_0204B7D0(FrontierTrainer *frontierTrainer, u32 frontierTrainerIn
     MsgData *messageData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, msg_0027, heapID);
     MI_CpuClear8(frontierTrainer, sizeof(FrontierTrainer));
     u16 *frontierTrainerData = GetFrontierTrainerData(frontierTrainerIndex, heapID);
-    frontierTrainer->index = frontierTrainerIndex;
-    frontierTrainer->introMessage.msg_bank = 0xffff;
-    frontierTrainer->introMessage.msg_no = frontierTrainerIndex * 3;
-    frontierTrainer->trainerClass = frontierTrainerData[0];
+    frontierTrainer->header.index = frontierTrainerIndex;
+    frontierTrainer->header.introMessage.msg_bank = 0xffff;
+    frontierTrainer->header.introMessage.msg_no = frontierTrainerIndex * 3;
+    frontierTrainer->header.trainerClass = frontierTrainerData[0];
     String *trainerName = NewString_ReadMsgData(messageData, frontierTrainerIndex);
-    CopyStringToU16Array(trainerName, frontierTrainer->name, NELEMS(frontierTrainer->name));
+    CopyStringToU16Array(trainerName, frontierTrainer->header.name, NELEMS(frontierTrainer->header.name));
     String_Delete(trainerName);
     DestroyMsgData(messageData);
     return frontierTrainerData;

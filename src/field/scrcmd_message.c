@@ -103,7 +103,7 @@ BOOL ScrCmd_443(ScriptContext *ctx) {
     if (frontierFsys == NULL) {
         return FALSE;
     }
-    MailMessage *intro = &frontierFsys->unk78[index].introMessage;
+    MailMessage *intro = &frontierFsys->opponents[index].header.introMessage;
     if (intro->msg_bank == 0xFFFF) {
         MsgData *messageData = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, NARC_msgdata_msg, 723, HEAP_ID_FIELD3);
         ov01_021EF4DC(ctx, messageData, intro->msg_no, TRUE, NULL);

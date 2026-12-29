@@ -453,7 +453,7 @@ _0222F954:
 	mul r0, r5
 	add r0, r1, r0
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	add r0, r6, #0
 	mov r1, #0xb1
 	mov r2, #0
@@ -493,7 +493,7 @@ _0222F9BC:
 	add r2, r0, #0
 	add r0, r6, #0
 	add r1, r5, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	add r0, r5, #0
 	mov r1, #0xb1
 	mov r2, #0

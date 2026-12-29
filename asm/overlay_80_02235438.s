@@ -279,7 +279,7 @@ FrtCmd_135: ; 0x02235624
 	bl Frontier_GetData
 	add r1, r6, #0
 	add r4, r0, #0
-	bl ov80_0223690C
+	bl BattleTower_NewBattleSetup
 	add r6, r0, #0
 	mov r0, #0x8d
 	lsl r0, r0, #4

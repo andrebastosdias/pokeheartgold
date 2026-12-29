@@ -460,7 +460,7 @@ _022344A6:
 	add r2, r0, #0
 	add r0, r4, #0
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r1, [r5, #0x74]
 	add r0, r5, #0
 	add r2, r6, #0

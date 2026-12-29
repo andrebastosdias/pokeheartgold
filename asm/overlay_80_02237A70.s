@@ -264,7 +264,7 @@ _02237C2A:
 	add r0, r4, #0
 	add r1, sp, #0x18
 	mov r3, #1
-	bl ov80_0222A480
+	bl FrontierTrainer_CopyToBattleSetup
 	ldrb r0, [r5, #0x10]
 	mov r1, #0
 	bl ov80_02237B58
@@ -337,7 +337,7 @@ _02237CC0:
 	add r0, r4, #0
 	add r1, sp, #0x18
 	mov r3, #3
-	bl ov80_0222A480
+	bl FrontierTrainer_CopyToBattleSetup
 	ldrb r0, [r5, #0x10]
 	mov r1, #0
 	bl ov80_02237B58
@@ -538,7 +538,7 @@ _02237E5A:
 	add r2, r0, #0
 	add r0, r4, #0
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r1, [r5, #0x2c]
 	add r0, r5, #0
 	add r2, r6, #0

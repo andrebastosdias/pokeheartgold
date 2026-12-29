@@ -277,7 +277,7 @@ _02238202:
 	add r0, r4, #0
 	add r1, sp, #0x20
 	mov r3, #1
-	bl ov80_0222A480
+	bl FrontierTrainer_CopyToBattleSetup
 	ldrb r0, [r7, #0x10]
 	mov r1, #0
 	bl BattleArcade_GetOpponentMonCount
@@ -351,7 +351,7 @@ _0223829A:
 	add r0, r4, #0
 	add r1, sp, #0x20
 	mov r3, #3
-	bl ov80_0222A480
+	bl FrontierTrainer_CopyToBattleSetup
 	ldrb r0, [r7, #0x10]
 	mov r1, #0
 	bl BattleArcade_GetOpponentMonCount
@@ -511,7 +511,7 @@ _022383EC:
 	add r2, r0, #0
 	add r0, r4, #0
 	add r1, r7, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r1, [r5, #0x74]
 	add r0, r5, #0
 	add r2, r7, #0

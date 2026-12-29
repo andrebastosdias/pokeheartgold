@@ -420,7 +420,7 @@ _02230078:
 	add r2, r0, #0
 	add r0, r6, #0
 	add r1, r5, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r0, _022300CC ; =0x000004F8
 	ldr r1, _022300D0 ; =0x000004D4
 	ldr r0, [r4, r0]
@@ -760,7 +760,7 @@ _02230324:
 	add r2, r0, #0
 	add r0, r4, #0
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r0, _02230414 ; =0x000004F8
 	ldr r1, _02230418 ; =0x000004D4
 	ldr r0, [r5, r0]
@@ -844,7 +844,7 @@ _022303DA:
 	add r2, r0, #0
 	add r0, r4, #0
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r0, _02230414 ; =0x000004F8
 	ldr r1, _02230420 ; =0x000004D8
 	ldr r0, [r5, r0]
@@ -1370,7 +1370,7 @@ _0223082A:
 	ldr r0, [sp, #8]
 	add r0, r0, r1
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r0, _022308B8 ; =0x000004F8
 	ldr r1, _022308B0 ; =0x000004D4
 	ldr r0, [r5, r0]
@@ -1405,7 +1405,7 @@ _0223087C:
 	add r2, r0, #0
 	add r0, r4, #0
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r0, _022308B8 ; =0x000004F8
 	ldr r1, _022308C0 ; =0x000004D8
 	ldr r0, [r5, r0]
@@ -1656,7 +1656,7 @@ _02230A92:
 	add r2, r0, #0
 	add r0, r5, #0
 	add r1, r7, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	ldr r0, _02230AE0 ; =0x000004F8
 	ldr r1, _02230ADC ; =0x000004D8
 	ldr r0, [r4, r0]

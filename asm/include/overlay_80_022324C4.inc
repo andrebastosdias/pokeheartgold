@@ -59,7 +59,7 @@
 .public MI_CpuFill8
 .public _s32_div_f
 .public ov80_02229F04
-.public ov80_0222A140
+.public FrontierMon_CopyToPokemon
 .public ov80_0222A30C
 .public ov80_0222A52C
 .public ov80_0222A6B8

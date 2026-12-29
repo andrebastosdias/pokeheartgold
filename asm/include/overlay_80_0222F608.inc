@@ -24,7 +24,7 @@
 .public OS_ResetSystem
 .public MI_CpuFill8
 .public gOverlayTemplate_Battle
-.public ov80_0222A140
+.public FrontierMon_CopyToPokemon
 .public ov80_0222A474
 .public ov80_0222A52C
 .public FrontierSystem_GetFrontierMap

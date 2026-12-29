@@ -21,9 +21,9 @@
 .public _s32_div_f
 .public ov80_02229EF4
 .public ov80_02229F04
-.public ov80_0222A140
+.public FrontierMon_CopyToPokemon
 .public ov80_0222A3BC
-.public ov80_0222A480
+.public FrontierTrainer_CopyToBattleSetup
 .public ov80_0222A52C
 .public ov80_02236BE4
 .public ov80_02236C2C

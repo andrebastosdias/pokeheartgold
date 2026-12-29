@@ -515,7 +515,7 @@ void FrontierFieldSystem_0204AFE0(FrontierFieldSystem *frontierFsys) {
 }
 
 u32 FrontierFieldSystem_0204B044(FrontierFieldSystem *frontierFsys, u32 a1) {
-    GetFrontierTrainerOverworld(frontierFsys->unk78[a1].trainerClass);
+    GetFrontierTrainerOverworld(frontierFsys->opponents[a1].header.trainerClass);
 }
 
 u32 FrontierFieldSystem_GetBattleTowerMode(FrontierFieldSystem *frontierFsys) {

@@ -28,7 +28,8 @@ typedef struct FrontierMon {
             u32 spdIv : 5;
             u32 spAtkIv : 5;
             u32 spDefIv : 5;
-            u32 dummy : 2;
+            u32 useSpeciesName : 1;
+            u32 dummy : 1;
         };
         u32 ivsWord;
     };
@@ -40,15 +41,19 @@ typedef struct FrontierMon {
     u16 nickname[11];
 } FrontierMon;
 
-typedef struct FrontierTrainer {
+typedef struct FrontierTrainerHeader {
     u32 index;
     u16 trainerClass;
     u8 filler06[2];
     u16 name[8];
     MailMessage introMessage;
-    u8 filler20[0x10];
-    FrontierMon frontierMons[2];
-    u8 fillera0[0x70];
+    MailMessage winMessage;
+    MailMessage loseMessage;
+} FrontierTrainerHeader; // size: 0x30
+
+typedef struct FrontierTrainer {
+    FrontierTrainerHeader header;
+    FrontierMon frontierMons[4];
 } FrontierTrainer; // size: 0x110
 
 typedef struct FrontierMultiBattleAllyData {
@@ -89,7 +94,7 @@ typedef struct FrontierFieldSystem {
     u8 filler5a[0x13];
     u32 unk70; // Seems to be some sort of frontier save data.
     FrontierData *frontierData;
-    FrontierTrainer unk78[2];
+    FrontierTrainer opponents[2];
     FrontierTrainer frontierStatTrainers[5];
     FrontierMultiBattleAllyData multiBattleAllyData[5];
     u8 unk838[5]; // Related to multi battle allies' replaced items.

@@ -33,8 +33,8 @@
 .public HealParty
 .public _s32_div_f
 .public ov80_02229F04
-.public ov80_0222A140
-.public ov80_0222A480
+.public FrontierMon_CopyToPokemon
+.public FrontierTrainer_CopyToBattleSetup
 .public ov80_02237ADC
 .public ov80_02237B24
 .public ov80_02237B58

@@ -500,7 +500,7 @@ _02237668:
 	add r0, r4, #0
 	add r1, sp, #0x34
 	mov r3, #1
-	bl ov80_0222A480
+	bl FrontierTrainer_CopyToBattleSetup
 	ldr r0, [r4, #8]
 	ldr r1, [sp, #0x10]
 	bl Party_InitWithMaxSize
@@ -585,7 +585,7 @@ _0223772C:
 	lsr r2, r2, #0x18
 	add r0, r1, r0
 	add r1, r6, #0
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	add r0, r6, #0
 	bl UpdateMonAbility
 	add r0, r4, #0
@@ -632,7 +632,7 @@ _0223777E:
 	add r0, r4, #0
 	add r1, sp, #0x34
 	mov r3, #3
-	bl ov80_0222A480
+	bl FrontierTrainer_CopyToBattleSetup
 	ldr r0, [r4, #0x10]
 	ldr r1, [sp, #0x10]
 	bl Party_InitWithMaxSize
@@ -657,7 +657,7 @@ _022377D0:
 	add r0, r1, r0
 	add r1, r6, #0
 	lsr r2, r2, #0x18
-	bl ov80_0222A140
+	bl FrontierMon_CopyToPokemon
 	add r0, r6, #0
 	bl UpdateMonAbility
 	add r0, r4, #0

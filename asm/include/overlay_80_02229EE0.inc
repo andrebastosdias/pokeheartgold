@@ -1,6 +1,5 @@
 
 #pragma once
-.public CopyU16StringArray
 .public ReadWholeNarcMemberByIdPair
 .public AllocAndReadWholeNarcMemberByIdPair
 .public NewMsgDataFromNarc
@@ -27,9 +26,6 @@
 .public sub_0203769C
 .public sub_02039F68
 .public MapHeader_GetMapSec
-.public ZeroMonData
-.public CreateMon
-.public CalcMonLevelAndStats
 .public GetMonData
 .public SetMonData
 .public GetMonBaseStat
@@ -45,14 +41,13 @@
 .public gGameLanguage
 .public ov80_02229EF4
 .public ov80_02229F04
-.public ov80_0222A140
+.public ov80_02229F6C
 .public ov80_0222A30C
 .public ov80_0222A3BC
 .public ov80_0222A3D4
 .public ov80_0222A400
 .public ov80_0222A43C
 .public ov80_0222A474
-.public ov80_0222A480
 .public ov80_0222A4EC
 .public ov80_0222A52C
 .public ov80_0222A6B8

@@ -1255,6 +1255,10 @@ Overlay OVY_80
 {
     After OVY_42
     Object asm/overlay_80_02229EE0.s
+    Object src/frontier/frontier_mon.c
+    Object asm/overlay_80_0222A30C.s
+    Object src/frontier/frontier_trainer.c
+    Object asm/overlay_80_0222A4EC.s
     Object asm/frontier_system.s
     Object src/frontier/frontier_script_context.c
     Object asm/overlay_80_0222ACA0.s
@@ -1274,6 +1278,8 @@ Overlay OVY_80
     Object asm/overlay_80_02235900.s
     Object asm/overlay_80_02235FC8.s
     Object asm/overlay_80_02236450.s
+    Object src/frontier/battle_tower.c
+    Object asm/overlay_80_02236ABC.s
     Object asm/overlay_80_02236B78.s
     Object asm/overlay_80_022372D8.s
     Object asm/overlay_80_02237A70.s
