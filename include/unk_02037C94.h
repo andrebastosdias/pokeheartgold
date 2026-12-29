@@ -149,7 +149,7 @@ u8 sub_020399B8(void);
 void sub_020399DC(u32 errorCode);
 void sub_020399EC(void);
 void sub_020399FC(enum HeapID heapID, struct BgConfig *bgConfig);
-void sub_02039A00(void);
+void sub_02039A00(int unused);
 BOOL sub_02039AA4(void);
 BOOL sub_02039AD8(int arg0);
 void sub_02039AF8(void);

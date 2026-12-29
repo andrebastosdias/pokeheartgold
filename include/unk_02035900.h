@@ -3,6 +3,7 @@
 
 #include "global.h"
 
+#include "sys_task.h"
 #include "unk_02033AE0.h"
 #include "unk_02037C94.h"
 
@@ -75,7 +76,8 @@ typedef struct LinkCommState {
 
 typedef struct LinkComm {
     u8 relayReady;
-    u8 filler_1[3];
+    volatile u8 vblankSendPending;
+    u8 filler_2[2];
     void *allocation;
     LinkCommState *state;
 } LinkComm;
@@ -91,6 +93,9 @@ typedef struct LinkSendState {
 extern LinkSendState _0210F900;
 extern LinkComm _021D4140;
 
+void sub_02035E9C(void);
+void sub_02035F4C(void);
+void sub_020360EC(SysTask *task, void *data);
 BOOL sub_02036144(void);
 void sub_02036298(void);
 BOOL sub_02036438(int index);

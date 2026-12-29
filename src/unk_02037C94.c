@@ -1474,7 +1474,7 @@ void sub_020399EC(void) {
 void sub_020399FC(enum HeapID heapID, struct BgConfig *bgConfig) {
 }
 
-void sub_02039A00(void) {
+void sub_02039A00(int unused) {
     if (sub_02039918() && (sub_02037700() || sub_020393C8() || sub_020395B0() || _021D4150->unk5D || sub_020397FC()) && !sub_0201A79C() && !sub_020399B8()) {
         Sound_Stop();
         Save_Cancel(_021D4150->unk28);
