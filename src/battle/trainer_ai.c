@@ -4,6 +4,7 @@
 #include "constants/battle/trainer_ai.h"
 #include "constants/battle_menu.h"
 #include "constants/items.h"
+#include "constants/move_effects.h"
 #include "constants/moves.h"
 
 #include "battle/battle.h"
@@ -13,7 +14,37 @@
 
 #include "system.h"
 
-extern const u16 sNoDamageCalcMoveEffects[]; /*= {
+enum WeightToPowerFields {
+    WEIGHT_TO_POWER_WEIGHT,
+    WEIGHT_TO_POWER_POWER,
+    WEIGHT_TO_POWER_FIELDS
+};
+
+static const u16 sWeightToPower[][WEIGHT_TO_POWER_FIELDS] = {
+    { 100,    20     },
+    { 250,    40     },
+    { 500,    60     },
+    { 1000,   80     },
+    { 2000,   100    },
+    { 0xFFFF, 0xFFFF },
+};
+
+static const u16 sAltPowerMoveEffects[] = {
+    MOVE_EFFECT_RANDOM_POWER_BASED_ON_IVS,
+    MOVE_EFFECT_POWER_BASED_ON_LOW_SPEED,
+    MOVE_EFFECT_NATURAL_GIFT,
+    MOVE_EFFECT_JUDGEMENT,
+    MOVE_EFFECT_40_DAMAGE_FLAT,
+    MOVE_EFFECT_LEVEL_DAMAGE_FLAT,
+    MOVE_EFFECT_RANDOM_DAMAGE_1_TO_150_LEVEL,
+    MOVE_EFFECT_POWER_BASED_ON_FRIENDSHIP,
+    MOVE_EFFECT_POWER_BASED_ON_LOW_FRIENDSHIP,
+    MOVE_EFFECT_20_DAMAGE_FLAT,
+    MOVE_EFFECT_INCREASE_POWER_WITH_WEIGHT,
+    0xFFFF
+};
+
+static const u16 sNoDamageCalcMoveEffects[] = {
     MOVE_EFFECT_HALVE_DEFENSE,
     MOVE_EFFECT_RECOVER_DAMAGE_SLEEP,
     MOVE_EFFECT_CHARGE_TURN_HIGH_CRIT,
@@ -28,22 +59,7 @@ extern const u16 sNoDamageCalcMoveEffects[]; /*= {
     MOVE_EFFECT_HIT_FIRST_IF_TARGET_ATTACKING,
     MOVE_EFFECT_RECOIL_HALF,
     0xFFFF
-};*/
-
-extern const u16 sAltPowerMoveEffects[]; /*= {
-    MOVE_EFFECT_RANDOM_POWER_BASED_ON_IVS,
-    MOVE_EFFECT_POWER_BASED_ON_LOW_SPEED,
-    MOVE_EFFECT_NATURAL_GIFT,
-    MOVE_EFFECT_JUDGEMENT,
-    MOVE_EFFECT_40_DAMAGE_FLAT,
-    MOVE_EFFECT_LEVEL_DAMAGE_FLAT,
-    MOVE_EFFECT_RANDOM_DAMAGE_1_TO_150_LEVEL,
-    MOVE_EFFECT_POWER_BASED_ON_FRIENDSHIP,
-    MOVE_EFFECT_POWER_BASED_ON_LOW_FRIENDSHIP,
-    MOVE_EFFECT_20_DAMAGE_FLAT,
-    MOVE_EFFECT_INCREASE_POWER_WITH_WEIGHT,
-    0xFFFF
-};*/
+};
 
 typedef void (*AICommandFunc)(BattleSystem *, BattleContext *);
 
@@ -2622,21 +2638,6 @@ static s32 TrainerAI_CalcAllDamage(BattleSystem *battleSystem, BattleContext *ct
 
     return maxDamage;
 }
-
-enum WeightToPowerFields {
-    WEIGHT_TO_POWER_WEIGHT,
-    WEIGHT_TO_POWER_POWER,
-    WEIGHT_TO_POWER_FIELDS
-};
-
-extern const u16 sWeightToPower[][WEIGHT_TO_POWER_FIELDS]; /*= {
-    { 100, 20 },
-    { 250, 40 },
-    { 500, 60 },
-    { 1000, 80 },
-    { 2000, 100 },
-    { 0xFFFF, 0xFFFF },
-};*/
 
 /**
  * @brief Damage calculation routine visible to the AI.
