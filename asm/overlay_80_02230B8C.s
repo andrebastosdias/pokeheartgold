@@ -438,7 +438,7 @@ _02230EF0:
 	b _02230FB6
 _02230EF6:
 	ldrb r0, [r4, #4]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	strh r0, [r5]
 	b _02230FB6
 _02230F00:
@@ -512,7 +512,7 @@ _02230F8A:
 	bl ov80_022319B0
 	b _02230FB6
 _02230F90:
-	bl ov80_02231A04
+	bl BattleHall_InitLevelScaling
 	b _02230FB6
 _02230F96:
 	mov r0, #0

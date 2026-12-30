@@ -77,7 +77,7 @@ ov82_0223DD60: ; 0x0223DD60
 	add r0, r5, #0
 	bl ov82_0223E9E8
 	ldrb r0, [r5, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #1
 	bne _0223DE0E
 	add r0, r5, #0
@@ -181,7 +181,7 @@ _0223DEB8:
 	pop {r3, r4, r5, pc}
 _0223DECC:
 	ldrb r0, [r4, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #1
 	bne _0223DEE2
 	add r0, r4, #0
@@ -212,7 +212,7 @@ _0223DEEE:
 	b _0223DF68
 _0223DF0E:
 	ldrb r0, [r4, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #1
 	bne _0223DF24
 	add r0, r4, #0
@@ -316,7 +316,7 @@ _0223DFDC:
 	cmp r0, #0
 	bne _0223DFF6
 	ldrb r0, [r4, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #1
 	bne _0223DFF6
 	bl sub_02037BEC
@@ -332,7 +332,7 @@ _0223DFFE:
 	cmp r0, #0
 	bne _0223E028
 	ldrb r0, [r4, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #1
 	bne _0223E028
 	mov r0, #0x70
@@ -802,7 +802,7 @@ _0223E3C2:
 	ldr r0, _0223E5C0 ; =0x000005DD
 	bl PlaySE
 	ldrb r0, [r4, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #0
 	bne _0223E3E4
 	ldrb r1, [r4, #0xd]
@@ -831,7 +831,7 @@ _0223E3EE:
 	cmp r0, #8
 	bne _0223E45C
 	ldrb r0, [r4, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #0
 	bne _0223E41C
 	add r0, r4, #0
@@ -1983,7 +1983,7 @@ _0223ED90: .word 0x04000008
 ov82_0223ED94: ; 0x0223ED94
 	push {r3, r4, r5, lr}
 	ldrb r0, [r0, #9]
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #0
 	beq _0223EDEA
 	mov r0, #1
@@ -3253,7 +3253,7 @@ ov82_0223F6E8: ; 0x0223F6E8
 	ldrb r0, [r5, #9]
 	add r4, r1, #0
 	add r7, r2, #0
-	bl ov80_0223792C
+	bl BattleHall_MultiplayerCheck
 	cmp r0, #0
 	bne _0223F6FE
 	mov r0, #0

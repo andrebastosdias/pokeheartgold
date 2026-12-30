@@ -57,9 +57,9 @@
 .public ov80_02231844
 .public ov80_02231888
 .public ov80_022319B0
-.public ov80_02231A04
+.public BattleHall_InitLevelScaling
 .public BattleHall_NewBattleSetup
 .public BattleHall_GetMonCount
-.public ov80_0223792C
+.public BattleHall_MultiplayerCheck
 .public ov80_0223BDEC
 .public ov80_0223BDEC

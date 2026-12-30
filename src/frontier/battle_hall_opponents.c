@@ -18,7 +18,7 @@ void BattleHall_GenerateOpponentMons(FrontierMon *mons, int rank, u16 trainerId,
 int BattleHall_GetOpponentLevel(HallContext *ctx, int rank) {
     u16 trainerId = ctx->trainerIds[(u8)(ctx->battleIndex * 2)];
     if (trainerId == 307 || trainerId == 308) {
-        return ov80_022379C8(ctx);
+        return BattleHall_GetHighestLevel(ctx);
     }
     return ctx->opponentLevel;
 }

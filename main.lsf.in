@@ -1269,11 +1269,14 @@ Overlay OVY_80
     Object asm/overlay_80_0222AEF8.s
     Object asm/overlay_80_0222BDF4.s
     Object src/frontier/battle_hall_rank_data.c
-    Object asm/overlay_80_0223C5E0.s
+    Object src/frontier/battle_hall_roster_data.c
     Object asm/overlay_80_0222F608.s
     Object asm/overlay_80_0222FD08.s
     Object asm/overlay_80_02230B8C.s
     Object asm/overlay_80_022310C4.s
+    Object src/frontier/battle_hall_roster.c
+    Object asm/overlay_80_022314A0.s
+    Object src/frontier/battle_hall_level_scaling.c
     Object asm/overlay_80_02231BF8.s
     Object asm/overlay_80_022324C4.s
     Object src/frontier/frontier_cmd_arcade.c
@@ -1292,13 +1295,16 @@ Overlay OVY_80
     Object src/frontier/battle_factory.c
     Object asm/overlay_80_02237120.s
     Object src/frontier/battle_factory_ai.c
-    Object asm/overlay_80_022372D8.s
+    Object src/frontier/battle_hall_trainer_selection.c
+    Object src/frontier/battle_hall_mon_selection.c
     Object src/frontier/battle_hall.c
     Object src/frontier/battle_hall_rules.c
     Object src/frontier/battle_hall_opponents.c
     Object asm/overlay_80_02237920.s
+    Object src/frontier/battle_hall_multiplayer.c
+    Object asm/overlay_80_0223793C.s
     Object src/frontier/battle_hall_ai.c
-    Object asm/overlay_80_022379C8.s
+    Object src/frontier/battle_hall_level.c
     Object asm/overlay_80_02237A70.s
     Object src/frontier/battle_castle.c
     Object asm/overlay_80_02237D88.s
