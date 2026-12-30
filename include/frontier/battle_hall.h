@@ -8,8 +8,13 @@ typedef struct HallContext {
     u8 type;
     u8 battleIndex;
     u8 unk6[0x12];
-    u16 trainerIds[20];
-    u8 unk40[0x220];
+    union {
+        struct {
+            u16 trainerIds[20];
+            u8 unk40[0x220];
+        };
+        u16 trainerData[0x248 / sizeof(u16)];
+    };
     u8 partyMonIndexes[2];
     u8 unk262[6];
     u16 monIds[20];
@@ -30,6 +35,6 @@ u32 BattleHall_GetBattleType(u8 type);
 BOOL ov80_02237820(HallContext *ctx, int index);
 void ov80_02237894(FrontierMon *mons, int rank, u16 trainerId, const u16 *monIds, int count, enum HeapID heapID, NarcId narc);
 int ov80_022378F8(HallContext *ctx, int rank);
-u32 ov80_02237980(HallContext *ctx, int index, int rank);
+u32 BattleHall_GetAIFlags(HallContext *ctx, int index, int rank);
 
 #endif // POKEHEARTGOLD_BATTLE_HALL_H

@@ -72,8 +72,8 @@
 .public ov80_02236E24
 .public ov80_02236E90
 .public ov80_02237120
-.public ov80_02237254
-.public ov80_022372B4
+.public BattleFactory_MultiplayerCheck
+.public BattleFactory_GetEffectiveSetIndex
 .public ov80_0223BDD4
 .public ov80_0223BDE0
 .public ov80_0223BDD4

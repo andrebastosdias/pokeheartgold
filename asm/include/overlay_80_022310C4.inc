@@ -7,7 +7,7 @@
 .public sub_02030B1C
 .public sub_02030B30
 .public sub_02030B88
-.public sub_02030BD0
+.public BattleHall_GetTypeRank
 .public sub_02030BF4
 .public sub_02030C34
 .public sub_02030C5C

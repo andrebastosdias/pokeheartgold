@@ -368,7 +368,7 @@ _022327F8:
 	ldr r0, _0223281C ; =ov80_0223DD48
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	cmp r0, #1
 	bne _02232810
 	ldr r0, _0223281C ; =ov80_0223DD48
@@ -450,7 +450,7 @@ _02232852:
 	blt _02232852
 _022328A0:
 	add r0, r7, #0
-	bl ov80_02237ED8
+	bl BattleCastle_GetEffectiveSetIndex
 	add r1, r0, #0
 	add r2, r7, #0
 	ldrb r0, [r7, #0x10]
@@ -463,7 +463,7 @@ _022328A0:
 	bl BattleCastle_GetOpponentMonCount
 	add r5, r0, #0
 	ldrb r0, [r7, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	mov r3, #0xa2
 	lsl r3, r3, #2
 	add r1, r7, r3
@@ -1245,7 +1245,7 @@ ov80_02232F08: ; 0x02232F08
 	bl BattleCastle_GetOpponentMonCount
 	add r6, r0, #0
 	ldrb r0, [r5, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	mov r3, #0xa2
 	lsl r3, r3, #2
 	add r1, r5, r3
@@ -1747,7 +1747,7 @@ _022332EC:
 	bl GF_AssertFail
 _022332FA:
 	ldrb r0, [r6, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	cmp r0, #0
 	bne _02233342
 	mov r0, #0xb
@@ -1866,7 +1866,7 @@ ov80_022333F0: ; 0x022333F0
 	push {r4, r5, r6, lr}
 	add r5, r0, #0
 	ldrb r0, [r1, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	cmp r0, #0
 	bne _02233424
 	add r0, r5, #0
@@ -1947,7 +1947,7 @@ ov80_02233490: ; 0x02233490
 	add r5, r1, #0
 	add r4, r0, #0
 	ldrb r0, [r5, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	cmp r0, #0
 	bne _022334EA
 	add r0, r4, #0

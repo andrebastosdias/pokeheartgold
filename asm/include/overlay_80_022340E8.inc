@@ -124,7 +124,7 @@
 .public BattleArcade_MultiplayerCheck
 .public ov80_022383A8
 .public ov80_022383C0
-.public ov80_02238498
+.public BattleArcade_GetEffectiveSetIndex
 .public ov80_0223BE88
 .public ov80_0223BE90
 .public ov80_0223BE98

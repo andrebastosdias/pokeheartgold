@@ -322,7 +322,7 @@ ov80_02234390: ; 0x02234390
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	add r5, r0, #0
-	bl ov80_02238498
+	bl BattleArcade_GetEffectiveSetIndex
 	add r1, r0, #0
 	add r2, r5, #0
 	ldrb r0, [r5, #0x10]
@@ -365,7 +365,7 @@ ov80_02234390: ; 0x02234390
 	add r3, r5, r3
 	bl ov80_0222A6B8
 	add r0, r5, #0
-	bl ov80_02238498
+	bl BattleArcade_GetEffectiveSetIndex
 	ldr r3, _0223441C ; =ov80_0223BE98
 	mov r2, #0
 _022343FE:
@@ -2172,7 +2172,7 @@ ov80_022351AC: ; 0x022351AC
 	add r7, r0, #0
 	add r6, r1, #0
 	add r5, r2, #0
-	bl ov80_02238498
+	bl BattleArcade_GetEffectiveSetIndex
 	cmp r0, #3
 	bhs _022351C4
 	ldr r0, _02235204 ; =ov80_0223DCA0
@@ -2223,7 +2223,7 @@ ov80_02235208: ; 0x02235208
 	add r7, r0, #0
 	add r6, r1, #0
 	add r5, r2, #0
-	bl ov80_02238498
+	bl BattleArcade_GetEffectiveSetIndex
 	cmp r0, #3
 	bhs _02235220
 	ldr r0, _02235260 ; =ov80_0223DCA0

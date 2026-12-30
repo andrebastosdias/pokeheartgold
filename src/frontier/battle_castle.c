@@ -77,7 +77,7 @@ BattleSetup *BattleCastle_NewBattleSetup(CastleContext *ctx, FrontierLaunchArgs 
     FrontierTrainer_CopyToBattleSetup(setup, &trainer, opponentCount, BATTLER_ENEMY, HEAP_ID_FIELD2);
     Party_InitWithMaxSize(setup->party[BATTLER_ENEMY], BattleCastle_GetOpponentMonCount(ctx->type, FALSE));
     for (i = 0; i < BATTLER_MAX; i++) {
-        setup->trainer[i].data.aiFlags = ov80_02237E88(ctx);
+        setup->trainer[i].data.aiFlags = BattleCastle_GetAIFlags(ctx);
     }
     mon = AllocMonZeroed(HEAP_ID_FIELD2);
     for (i = 0; i < opponentCount; i++) {

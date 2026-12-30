@@ -3,6 +3,7 @@
 #include "global.h"
 
 #include "battle/battle_setup.h"
+#include "frontier/battle_castle.h"
 #include "frontier/frontier.h"
 #include "frontier/frontier_script_context.h"
 #include "frontier/overlay_80_02229EE0.h"
@@ -85,7 +86,7 @@ BOOL FrtCmd_187(FrontierScriptContext *ctx) {
     ov80_02235364(setup->party[index1], arcadeData->playerParty, 0, 0);
     ov80_02235364(setup->party[index1], arcadeData->playerParty, 1, 1);
 
-    if (ov80_02237D8C(arcadeData->type) == 0) {
+    if (BattleCastle_MultiplayerCheck(arcadeData->type) == FALSE) {
         ov80_02235364(setup->party[index1], arcadeData->playerParty, 2, 2);
     } else {
         ov80_02235364(setup->party[index2], arcadeData->playerParty, 0, 2);
@@ -141,7 +142,7 @@ BOOL FrtCmd_ArcadeStartBattle(FrontierScriptContext *ctx) {
 
 static void GameBoardArgs_Set(GAME_BOARD_ARGS *args, ArcadeContext *data) {
     args->type = data->type;
-    args->unk1E = ov80_02238498(data);
+    args->unk1E = BattleArcade_GetEffectiveSetIndex(data);
 
     args->unk14 = &data->unk20;
     args->unk10 = &data->boardEvent;
@@ -255,7 +256,7 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         }
         break;
     case 19:
-        *out = ov80_02238498(arcadeCtx);
+        *out = BattleArcade_GetEffectiveSetIndex(arcadeCtx);
         break;
     case 20:
         *out = ov80_02234774(arcadeCtx, var0);

@@ -230,7 +230,7 @@
 .public ov80_0222A7CC
 .public BattleCastle_GetMonCount
 .public BattleCastle_GetOpponentMonCount
-.public ov80_02237D8C
+.public BattleCastle_MultiplayerCheck
 .public ov80_02237FA4
 .public ov83_0223DD60
 .public ov83_0223DE60

@@ -30,6 +30,7 @@
 .public sub_0202D240
 .public sub_0202D254
 .public sub_0202D274
+.public sub_02030A98
 .public sub_02030AA4
 .public sub_02030AD4
 .public sub_02030AE8
@@ -39,7 +40,6 @@
 .public sub_02030B1C
 .public sub_02030B30
 .public sub_02030B88
-.public sub_02030BD0
 .public sub_02030BF4
 .public sub_02030C34
 .public sub_02030C5C

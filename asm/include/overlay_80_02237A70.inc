@@ -25,11 +25,9 @@
 .public ov80_02237ADC
 .public BattleCastle_GetOpponentMonCount
 .public ov80_02237D88
-.public ov80_02237D8C
 .public ov80_02237D9C
 .public ov80_02237E18
 .public ov80_02237E30
-.public ov80_02237ED8
+.public BattleCastle_GetEffectiveSetIndex
 .public ov80_02237EFC
 .public ov80_02237FA4
-.public ov80_02237E88

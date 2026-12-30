@@ -20,8 +20,6 @@
 .public ov80_02237120
 .public ov80_02237130
 .public ov80_022371B0
-.public ov80_02237254
-.public ov80_022372B4
 .public ov80_0223C464
 .public ov80_0223C478
 .public ov80_0223C47A
@@ -39,5 +37,4 @@
 .public ov80_0223C4B8
 .public ov80_0223C508
 .public ov80_0223C558
-.public ov80_02237264
 .public ov80_02236C78

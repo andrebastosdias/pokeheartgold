@@ -206,7 +206,7 @@
 .public gOverlayTemplate_PokemonSummary
 .public ov80_0222A7CC
 .public BattleFactory_GetMonCount
-.public ov80_02237254
+.public BattleFactory_MultiplayerCheck
 .public ov81_0223DD60
 .public ov81_0223DEA8
 .public ov81_0223E234

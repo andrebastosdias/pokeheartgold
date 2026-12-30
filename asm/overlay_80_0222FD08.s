@@ -194,7 +194,7 @@ _0222FEA8:
 	bl _s32_div_f
 	strh r0, [r4, #0xe]
 	ldrb r0, [r4, #4]
-	bl ov80_02237254
+	bl BattleFactory_MultiplayerCheck
 	cmp r0, #1
 	bne _0222FECC
 	ldr r0, _0222FED8 ; =_0223DD40
@@ -234,7 +234,7 @@ ov80_0222FF00: ; 0x0222FF00
 	sub sp, #0x1fc
 	sub sp, #0xd8
 	add r4, r0, #0
-	bl ov80_022372B4
+	bl BattleFactory_GetEffectiveSetIndex
 	add r1, r0, #0
 	add r2, r4, #0
 	ldrb r0, [r4, #4]
@@ -242,7 +242,7 @@ ov80_0222FF00: ; 0x0222FF00
 	mov r3, #0xe
 	bl ov80_02236BE4
 	add r0, r4, #0
-	bl ov80_022372B4
+	bl BattleFactory_GetEffectiveSetIndex
 	mov r3, #0x26
 	lsl r3, r3, #4
 	add r1, r4, r3
@@ -296,7 +296,7 @@ _0222FF74:
 	cmp r0, #6
 	blt _0222FF6A
 	ldrb r0, [r4, #4]
-	bl ov80_02237254
+	bl BattleFactory_MultiplayerCheck
 	cmp r0, #1
 	bne _02230038
 	mov r0, #0xa
@@ -322,7 +322,7 @@ _0222FFA4:
 	cmp r5, #6
 	blt _0222FFA4
 	add r0, r4, #0
-	bl ov80_022372B4
+	bl BattleFactory_GetEffectiveSetIndex
 	mov r3, #0x59
 	lsl r3, r3, #4
 	add r1, r4, r3

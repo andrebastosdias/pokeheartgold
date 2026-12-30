@@ -18,7 +18,7 @@ u32 sub_02030E08(SaveData *saveData);
 void sub_02030E18(u32, u32, u32, u32, u8 *);
 u32 sub_02030E58(u32, u32, u8, u32, u32);
 void sub_02030B04(SaveData *);
-u8 sub_02030BD0(int index, const u8 *ranks);
+u8 BattleHall_GetTypeRank(int index, const u8 *ranks);
 void *sub_02030E88(SaveData *saveData);
 void *sub_02030FA0(SaveData *saveData);
 void sub_02030FB0(void *, u32, u32, u32, u8 *);

@@ -19,7 +19,7 @@ typedef struct ArcadeContext {
     u8 boardEvent;
     u32 weather;
     u16 winStreak;
-    u16 unk1A;
+    u16 setIndex;
     u8 cursorSpeed;
     u8 bpGain;
     u8 unk1E;
@@ -55,8 +55,7 @@ typedef struct ArcadeContext {
     u8 unkA73;
     u8 unkA74;
     u8 unkA75;
-    u8 unkA76;
-    u8 unkA77;
+    u16 partnerSetIndex;
     u16 multiWinStreak;
     u8 unkA7A;
     u8 unkA7B;
@@ -68,7 +67,6 @@ void BattleArcadeData_Init(void *a0, u32 a1);
 void BattleArcadeData_Free(void *a0);
 u8 BattleArcade_GetWonBattlePoints(ArcadeContext *ctx, Party *playerParty, Party *opponentParty, int a3);
 void ov80_02235364(Party *party, Party *playerParty, int a2, int a3);
-int ov80_02237D8C(u8 a0);
 void ov80_02234550(void *a0, GAME_BOARD_ARGS *args);
 void BattleArcade_SetPartyBeforeBattle(ArcadeContext *ctx);
 void BattleArcade_SetPartyAfterBattle(ArcadeContext *ctx);

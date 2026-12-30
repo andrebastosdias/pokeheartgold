@@ -780,7 +780,7 @@ _0223E38E:
 	mov r1, #0x86
 	lsl r1, r1, #2
 	ldr r1, [r4, r1]
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	cmp r0, #0xa
 	blo _0223E3AC
 	ldr r0, _0223E5C4 ; =0x000005F3
@@ -2480,7 +2480,7 @@ _0223F14A:
 	mov r1, #0x86
 	lsl r1, r1, #2
 	ldr r1, [r6, r1]
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	add r0, r0, #1
 	lsl r0, r0, #0x18
 	lsr r2, r0, #0x18
@@ -3055,7 +3055,7 @@ _0223F5AC:
 	lsl r0, r4, #0x18
 	ldr r1, [r6, r7]
 	lsr r0, r0, #0x18
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	cmp r0, #0xa
 	blo _0223F5C6
 	lsl r1, r4, #0x18
@@ -3483,7 +3483,7 @@ ov82_0223F84C: ; 0x0223F84C
 	mov r1, #0x86
 	lsl r1, r1, #2
 	ldr r1, [r4, r1]
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	add r0, r0, #1
 	lsl r0, r0, #0x18
 	lsr r2, r0, #0x18

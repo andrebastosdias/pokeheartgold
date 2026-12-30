@@ -96,11 +96,11 @@
 .public BattleCastle_GetMonCount
 .public BattleCastle_GetOpponentMonCount
 .public ov80_02237D88
-.public ov80_02237D8C
+.public BattleCastle_MultiplayerCheck
 .public ov80_02237D9C
 .public ov80_02237E18
 .public ov80_02237E30
-.public ov80_02237ED8
+.public BattleCastle_GetEffectiveSetIndex
 .public ov80_0223BE54
 .public ov80_0223BE60
 .public ov80_0223DD48

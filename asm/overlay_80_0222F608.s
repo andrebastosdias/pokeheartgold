@@ -563,7 +563,7 @@ _0222FA46:
 	b _0222FBE6
 _0222FA4C:
 	add r0, r4, #0
-	bl ov80_022372B4
+	bl BattleFactory_GetEffectiveSetIndex
 	ldr r1, [sp, #0x18]
 	strh r0, [r1]
 	b _0222FBE6
@@ -606,7 +606,7 @@ _0222FA96:
 	b _0222FBE6
 _0222FA9E:
 	ldrb r0, [r4, #4]
-	bl ov80_02237254
+	bl BattleFactory_MultiplayerCheck
 	ldr r1, [sp, #0x18]
 	strh r0, [r1]
 	b _0222FBE6

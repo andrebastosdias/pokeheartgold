@@ -37,11 +37,11 @@ BattleSetup *BattleHall_NewBattleSetup(HallContext *ctx, FrontierLaunchArgs *arg
     FrontierTrainer_CopyToBattleSetup(setup, &trainer, opponentCount, BATTLER_ENEMY, HEAP_ID_FIELD2);
     Party_InitWithMaxSize(setup->party[BATTLER_ENEMY], opponentCount);
 
-    rank = sub_02030BD0(ctx->selectedType, ctx->ranks[ctx->type]);
+    rank = BattleHall_GetTypeRank(ctx->selectedType, ctx->ranks[ctx->type]);
     if (ctx->type == FRONTIER_MODE_LINK_2) {
         rank = 9;
     }
-    u32 aiFlags = ov80_02237980(ctx, index, rank);
+    u32 aiFlags = BattleHall_GetAIFlags(ctx, index, rank);
     for (i = 0; i < BATTLER_MAX; i++) {
         setup->trainer[i].data.aiFlags = aiFlags;
     }

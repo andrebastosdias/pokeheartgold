@@ -127,7 +127,7 @@
 .public Options_GetTextFrameDelay
 .public Options_GetFrame
 .public Save_SpecialRibbons_Get
-.public sub_02030BD0
+.public BattleHall_GetTypeRank
 .public sub_02037030
 .public sub_02037474
 .public sub_0203769C

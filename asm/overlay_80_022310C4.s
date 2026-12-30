@@ -391,7 +391,7 @@ _022313DA:
 	add r1, r5, r1
 	add r2, r2, r3
 	add r1, r1, r2
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	add r7, r0, #0
 	add r0, r5, #0
 	bl ov80_02231A14
@@ -787,7 +787,7 @@ _02231726:
 	lsl r1, r2, #3
 	add r1, r2, r1
 	add r1, r6, r1
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	strb r0, [r7, #8]
 	ldr r0, _022317B4 ; =0x000006FC
 	lsl r2, r4, #0x18
@@ -1144,7 +1144,7 @@ _022319C0:
 	lsl r1, r2, #3
 	add r1, r2, r1
 	add r1, r6, r1
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	cmp r0, #0xa
 	blo _022319DA
 	add r4, r4, #1
@@ -1198,7 +1198,7 @@ ov80_02231A14: ; 0x02231A14
 	lsl r1, r2, #3
 	add r1, r2, r1
 	add r1, r3, r1
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	add r4, r0, #0
 	add r0, r6, #0
 	bl ov80_022379C8
@@ -1311,7 +1311,7 @@ _02231B26:
 	lsl r1, r2, #3
 	add r1, r2, r1
 	add r1, r7, r1
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	cmp r0, #0
 	beq _02231B4E
 	add r0, r5, #0

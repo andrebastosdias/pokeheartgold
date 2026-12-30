@@ -416,7 +416,7 @@ _02230EBA:
 	lsl r1, r2, #3
 	add r1, r2, r1
 	add r1, r3, r1
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	add r2, r0, #0
 	cmp r2, #0xa
 	bhs _02230FB6
@@ -488,7 +488,7 @@ _02230F4C:
 	lsl r1, r2, #3
 	add r1, r2, r1
 	add r1, r3, r1
-	bl sub_02030BD0
+	bl BattleHall_GetTypeRank
 	strh r0, [r5]
 	b _02230FB6
 _02230F64:

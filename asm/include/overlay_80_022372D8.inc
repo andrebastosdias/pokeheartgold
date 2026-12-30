@@ -44,5 +44,4 @@
 .public ov80_02237820
 .public ov80_02237894
 .public ov80_022378F8
-.public ov80_02237980
 .public ov80_022379C0

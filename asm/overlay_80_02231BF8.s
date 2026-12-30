@@ -177,7 +177,7 @@ FrtCmd_155: ; 0x02231D34
 	mov r1, #1
 	bl Party_SafeCopyMonToSlot_ResetAprijuiceModifiers
 	ldrb r0, [r4, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	cmp r0, #0
 	bne _02231D84
 	ldr r0, [r5, #4]
@@ -537,7 +537,7 @@ _0223201E:
 	b _0223228E
 _02232020:
 	add r0, r4, #0
-	bl ov80_02237ED8
+	bl BattleCastle_GetEffectiveSetIndex
 	strh r0, [r5]
 	b _0223228E
 _0223202A:
@@ -646,7 +646,7 @@ _022320EC:
 	mov r0, #0
 	strh r0, [r5]
 	ldrb r0, [r4, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	cmp r0, #1
 	bne _02232118
 	ldr r0, _022322A0 ; =0x00000A1B
@@ -671,7 +671,7 @@ _0223211A:
 	b _0223228E
 _02232120:
 	ldrb r0, [r4, #0x10]
-	bl ov80_02237D8C
+	bl BattleCastle_MultiplayerCheck
 	strh r0, [r5]
 	b _0223228E
 _0223212A:

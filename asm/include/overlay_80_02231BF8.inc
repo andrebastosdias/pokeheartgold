@@ -79,9 +79,9 @@
 .public ov80_02233490
 .public ov80_02233648
 .public BattleCastle_NewBattleSetup
-.public ov80_02237D8C
+.public BattleCastle_MultiplayerCheck
 .public ov80_02237E30
-.public ov80_02237ED8
+.public BattleCastle_GetEffectiveSetIndex
 .public ov80_02237EFC
 .public ov80_02237FA4
 .public ov80_0223BE24

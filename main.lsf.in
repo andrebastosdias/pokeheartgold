@@ -153,6 +153,8 @@ Static main
     Object src/unk_0203049C.c
     Object asm/unk_020304B4.s
     Object asm/unk_02030A98.s
+    Object src/frontier/battle_hall_rank.c
+    Object asm/unk_02030BF4.s
     Object src/unk_0203170C.c
     Object asm/unk_020318C8.s
     Object src/pokeathlon/pokeathlon_save.c
@@ -1285,17 +1287,28 @@ Overlay OVY_80
     Object asm/overlay_80_02236E24.s
     Object src/frontier/battle_factory.c
     Object asm/overlay_80_02237120.s
+    Object src/frontier/battle_factory_ai.c
     Object asm/overlay_80_022372D8.s
     Object src/frontier/battle_hall.c
     Object asm/overlay_80_02237820.s
     Object src/frontier/battle_hall_rules.c
     Object asm/overlay_80_02237894.s
+    Object src/frontier/battle_hall_ai.c
+    Object asm/overlay_80_022379C0.s
     Object asm/overlay_80_02237A70.s
     Object src/frontier/battle_castle.c
     Object asm/overlay_80_02237D88.s
+    Object src/frontier/battle_castle_multiplayer.c
+    Object asm/overlay_80_02237D9C.s
+    Object src/frontier/battle_castle_ai.c
+    Object asm/overlay_80_02237EFC.s
     Object asm/overlay_80_02238034.s
     Object src/frontier/battle_arcade.c
     Object asm/overlay_80_02238370.s
+    Object src/frontier/battle_arcade_multiplayer.c
+    Object asm/overlay_80_02238384.s
+    Object src/frontier/battle_arcade_ai.c
+    Object asm/overlay_80_022384BC.s
     Object asm/overlay_80_022384D8.s
     Object asm/frontier_map.s
     Object asm/overlay_80_02239960.s
