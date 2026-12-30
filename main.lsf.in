@@ -1257,15 +1257,19 @@ Overlay OVY_80
 {
     After OVY_42
     Object asm/overlay_80_02229EE0.s
+    Object src/frontier/frontier_mon_init.c
     Object src/frontier/frontier_mon.c
     Object asm/overlay_80_0222A30C.s
     Object src/frontier/frontier_trainer.c
-    Object asm/overlay_80_0222A4EC.s
+    Object src/frontier/frontier_mon_ot.c
+    Object asm/overlay_80_0222A52C.s
     Object asm/frontier_system.s
     Object src/frontier/frontier_script_context.c
     Object asm/overlay_80_0222ACA0.s
     Object asm/overlay_80_0222AEF8.s
     Object asm/overlay_80_0222BDF4.s
+    Object src/frontier/battle_hall_rank_data.c
+    Object asm/overlay_80_0223C5E0.s
     Object asm/overlay_80_0222F608.s
     Object asm/overlay_80_0222FD08.s
     Object asm/overlay_80_02230B8C.s
@@ -1290,11 +1294,11 @@ Overlay OVY_80
     Object src/frontier/battle_factory_ai.c
     Object asm/overlay_80_022372D8.s
     Object src/frontier/battle_hall.c
-    Object asm/overlay_80_02237820.s
     Object src/frontier/battle_hall_rules.c
-    Object asm/overlay_80_02237894.s
+    Object src/frontier/battle_hall_opponents.c
+    Object asm/overlay_80_02237920.s
     Object src/frontier/battle_hall_ai.c
-    Object asm/overlay_80_022379C0.s
+    Object asm/overlay_80_022379C8.s
     Object asm/overlay_80_02237A70.s
     Object src/frontier/battle_castle.c
     Object asm/overlay_80_02237D88.s

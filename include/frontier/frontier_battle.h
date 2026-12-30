@@ -17,8 +17,11 @@
 #define FRONTIER_LEVEL_CODE_50  120
 #define FRONTIER_LEVEL_CODE_100 121
 
+void ov80_02229EF4(void *dest, u32 index, NarcId narc);
 u16 *ov80_02229F04(FrontierTrainerHeader *trainer, u16 trainerId, enum HeapID heapID, NarcId narc);
 
+u32 FrontierMon_Init(FrontierMon *mon, u16 monId, u32 otId, u32 pid, u8 iv, u8 replacementItemIndex, BOOL replaceItem, enum HeapID heapID, NarcId narc);
+u32 FrontierMon_InitWithRandomOT(FrontierMon *mon, u16 monId, int index, u8 iv, u32 pid, enum HeapID heapID, NarcId narc);
 void FrontierMon_CopyToPokemon(const FrontierMon *frontierMon, Pokemon *mon, int level);
 void FrontierTrainer_CopyToBattleSetup(BattleSetup *setup, const FrontierTrainerHeader *trainer, int numMons, int battler, enum HeapID heapID);
 BattleSetup *BattleTower_NewBattleSetup(FrontierFieldSystem *frontierFsys, FrontierLaunchArgs *args);

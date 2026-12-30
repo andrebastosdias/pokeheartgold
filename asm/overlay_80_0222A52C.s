@@ -4,39 +4,6 @@
 
 	.text
 
-	thumb_func_start ov80_0222A4EC
-ov80_0222A4EC: ; 0x0222A4EC
-	push {r3, r4, r5, r6, r7, lr}
-	sub sp, #0x18
-	add r7, r0, #0
-	str r1, [sp, #0x14]
-	add r5, r2, #0
-	add r4, r3, #0
-	bl LCRandom
-	add r6, r0, #0
-	bl LCRandom
-	lsl r0, r0, #0x10
-	add r2, r6, #0
-	orr r2, r0
-	lsl r0, r5, #0x18
-	str r4, [sp]
-	lsr r0, r0, #0x18
-	str r0, [sp, #4]
-	mov r0, #0
-	str r0, [sp, #8]
-	ldr r0, [sp, #0x34]
-	ldr r3, [sp, #0x30]
-	str r0, [sp, #0xc]
-	ldr r0, [sp, #0x38]
-	str r0, [sp, #0x10]
-	ldr r1, [sp, #0x14]
-	add r0, r7, #0
-	bl ov80_02229F6C
-	add sp, #0x18
-	pop {r3, r4, r5, r6, r7, pc}
-	.balign 4, 0
-	thumb_func_end ov80_0222A4EC
-
 	thumb_func_start ov80_0222A52C
 ov80_0222A52C: ; 0x0222A52C
 	push {r3, r4, r5, r6, r7, lr}
@@ -86,7 +53,7 @@ _0222A570:
 	str r0, [sp, #8]
 	ldrh r1, [r7]
 	ldr r0, [sp, #0xc]
-	bl ov80_0222A4EC
+	bl FrontierMon_InitWithRandomOT
 	ldr r1, [sp, #0x30]
 	cmp r1, #0
 	beq _0222A58C

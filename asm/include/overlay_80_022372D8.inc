@@ -2,7 +2,6 @@
 #pragma once
 .public LCRandom
 .public GetMonData
-.public CalcShininessByOtIdAndPersonality
 .public Party_GetMonByIndex
 .public SaveArray_Party_Get
 .public FX_Sqrt
@@ -12,7 +11,6 @@
 .public _fsub
 .public _s32_div_f
 .public _u32_div_f
-.public ov80_0222A4EC
 .public ov80_022372D8
 .public ov80_02237334
 .public ov80_02237448
@@ -24,7 +22,6 @@
 .public ov80_02237A40
 .public ov80_0223C5A8
 .public ov80_0223C5B4
-.public ov80_0223C5B8
 .public ov80_0223C5E0
 .public ov80_0223C608
 .public ov80_0223C698
@@ -34,14 +31,10 @@
 .public ov80_0223D4C0
 .public ov80_0223C5A8
 .public ov80_0223C5B4
-.public ov80_0223C5B8
 .public ov80_0223C5E0
 .public ov80_0223C608
 .public ov80_0223C698
 .public ov80_0223C738
 .public ov80_0223C990
 .public ov80_0223CD4A
-.public ov80_02237820
-.public ov80_02237894
-.public ov80_022378F8
-.public ov80_022379C0
+.public BattleHall_ClampRank

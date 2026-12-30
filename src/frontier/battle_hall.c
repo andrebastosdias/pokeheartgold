@@ -8,6 +8,9 @@
 #include "unk_02035900.h"
 #include "use_item_on_mon.h"
 
+// A multiple of 25 keeps the nature unchanged
+#define HALL_PERSONALITY_STEP 250025
+
 BattleSetup *BattleHall_NewBattleSetup(HallContext *ctx, FrontierLaunchArgs *args) {
     int i;
     FrontierTrainerHeader trainer;
@@ -45,12 +48,12 @@ BattleSetup *BattleHall_NewBattleSetup(HallContext *ctx, FrontierLaunchArgs *arg
     for (i = 0; i < BATTLER_MAX; i++) {
         setup->trainer[i].data.aiFlags = aiFlags;
     }
-    ov80_02237894(&ctx->opponentMons[index], rank, ctx->trainerIds[index], &ctx->monIds[index], opponentCount, HEAP_ID_FIELD2, NARC_a_2_0_4);
+    BattleHall_GenerateOpponentMons(&ctx->opponentMons[index], rank, ctx->trainerIds[index], &ctx->monIds[index], opponentCount, HEAP_ID_FIELD2, NARC_a_2_0_4);
     // Each opponent uses the same record with a new non-shiny personality
     mon = AllocMonZeroed(HEAP_ID_FIELD2);
     for (i = 0; i < opponentCount; i++) {
-        while (ov80_02237820(ctx, index)) {}
-        FrontierMon_CopyToPokemon(&ctx->opponentMons[index], mon, (u8)ov80_022378F8(ctx, rank));
+        while (BattleHall_ChangePersonalityAndCheckShiny(ctx, index)) {}
+        FrontierMon_CopyToPokemon(&ctx->opponentMons[index], mon, (u8)BattleHall_GetOpponentLevel(ctx, rank));
         UpdateMonAbility(mon);
         BattleSetup_AddMonToParty(setup, mon, BATTLER_ENEMY);
     }
@@ -65,12 +68,21 @@ BattleSetup *BattleHall_NewBattleSetup(HallContext *ctx, FrontierLaunchArgs *arg
         FrontierTrainer_CopyToBattleSetup(setup, &trainer, opponentCount, BATTLER_ENEMY2, HEAP_ID_FIELD2);
         Party_InitWithMaxSize(setup->party[BATTLER_ENEMY2], opponentCount);
         mon = AllocMonZeroed(HEAP_ID_FIELD2);
-        while (ov80_02237820(ctx, index)) {}
-        FrontierMon_CopyToPokemon(&ctx->opponentMons[index], mon, (u8)ov80_022378F8(ctx, rank));
+        while (BattleHall_ChangePersonalityAndCheckShiny(ctx, index)) {}
+        FrontierMon_CopyToPokemon(&ctx->opponentMons[index], mon, (u8)BattleHall_GetOpponentLevel(ctx, rank));
         UpdateMonAbility(mon);
         BattleSetup_AddMonToParty(setup, mon, BATTLER_ENEMY2);
         Heap_Free(mon);
         break;
     }
     return setup;
+}
+
+BOOL BattleHall_ChangePersonalityAndCheckShiny(HallContext *ctx, int index) {
+    if (ctx->opponentMons[index].pid > HALL_PERSONALITY_STEP) {
+        ctx->opponentMons[index].pid -= HALL_PERSONALITY_STEP;
+    } else {
+        ctx->opponentMons[index].pid += HALL_PERSONALITY_STEP;
+    }
+    return CalcShininessByOtIdAndPersonality(ctx->opponentMons[index].otId, ctx->opponentMons[index].pid);
 }

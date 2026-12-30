@@ -4,15 +4,6 @@
 
     .text
 
-	thumb_func_start ov80_022379C0
-ov80_022379C0: ; 0x022379C0
-	cmp r0, #0xa
-	blo _022379C6
-	mov r0, #9
-_022379C6:
-	bx lr
-	thumb_func_end ov80_022379C0
-
 	thumb_func_start ov80_022379C8
 ov80_022379C8: ; 0x022379C8
 	push {r4, r5, r6, lr}

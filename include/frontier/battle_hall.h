@@ -3,11 +3,21 @@
 
 #include "frontier/frontier_battle.h"
 
+typedef struct BattleHallRankData {
+    u8 unk0;
+    u8 iv;
+    u8 unk2[2];
+} BattleHallRankData;
+
+extern const BattleHallRankData gBattleHallRankData[10];
+
 typedef struct HallContext {
     u8 unk0[4];
     u8 type;
     u8 battleIndex;
-    u8 unk6[0x12];
+    u8 unk6;
+    u8 opponentLevel;
+    u8 unk8[0x10];
     union {
         struct {
             u16 trainerIds[20];
@@ -32,9 +42,12 @@ u8 BattleHall_GetMonCount(u8 type);
 u8 BattleHall_GetOpponentMonCount(u8 type);
 BattleSetup *BattleHall_NewBattleSetup(HallContext *ctx, FrontierLaunchArgs *args);
 u32 BattleHall_GetBattleType(u8 type);
-BOOL ov80_02237820(HallContext *ctx, int index);
-void ov80_02237894(FrontierMon *mons, int rank, u16 trainerId, const u16 *monIds, int count, enum HeapID heapID, NarcId narc);
-int ov80_022378F8(HallContext *ctx, int rank);
+u16 ov80_022379C8(HallContext *ctx);
+BOOL BattleHall_ChangePersonalityAndCheckShiny(HallContext *ctx, int index);
+void BattleHall_GenerateOpponentMons(FrontierMon *mons, int rank, u16 trainerId, const u16 *monIds, int count, enum HeapID heapID, NarcId narc);
+int BattleHall_GetOpponentLevel(HallContext *ctx, int rank);
+u32 BattleHall_GetOpponentIV(u32 rank);
+u32 BattleHall_ClampRank(u32 rank);
 u32 BattleHall_GetAIFlags(HallContext *ctx, int index, int rank);
 
 #endif // POKEHEARTGOLD_BATTLE_HALL_H

@@ -1,5 +1,9 @@
 #include "frontier/battle_hall.h"
 
+u32 BattleHall_GetOpponentIV(u32 rank) {
+    return gBattleHallRankData[BattleHall_ClampRank(rank)].iv;
+}
+
 u32 BattleHall_GetAIFlags(HallContext *ctx, int index, int rank) {
     u32 flags;
 
@@ -23,4 +27,11 @@ u32 BattleHall_GetAIFlags(HallContext *ctx, int index, int rank) {
         flags = 7;
     }
     return flags;
+}
+
+u32 BattleHall_ClampRank(u32 rank) {
+    if (rank >= 10) {
+        rank = 9;
+    }
+    return rank;
 }

@@ -12,7 +12,7 @@ ov80_022372D8: ; 0x022372D8
 	add r0, r2, #0
 	str r1, [sp]
 	mov r4, #0
-	bl ov80_022379C0
+	bl BattleHall_ClampRank
 	lsl r1, r5, #0x19
 	lsl r0, r0, #0x18
 	ldr r2, [sp, #0x18]
@@ -70,7 +70,7 @@ ov80_02237334: ; 0x02237334
 	lsr r0, r0, #0x18
 	str r0, [sp, #8]
 	add r0, r3, #0
-	bl ov80_022379C0
+	bl BattleHall_ClampRank
 	lsl r0, r0, #0x18
 	lsr r0, r0, #0x18
 	str r0, [sp, #4]
@@ -214,7 +214,7 @@ ov80_02237448: ; 0x02237448
 	lsr r4, r0, #0x18
 	add r0, r2, #0
 	str r7, [sp, #0xc]
-	bl ov80_022379C0
+	bl BattleHall_ClampRank
 	lsl r0, r0, #0x18
 	lsr r2, r0, #0x18
 	ldr r0, [sp, #0x30]
