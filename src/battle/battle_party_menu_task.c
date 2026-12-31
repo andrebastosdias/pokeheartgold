@@ -18,7 +18,7 @@ void BattlePartyMenu_Start(BattlePartyMenu *menu) {
     data->palette = BattleSystem_GetPaletteData(menu->battleSystem);
     data->state = BATTLE_PARTY_STATE_INIT;
     data->initialSlot = menu->slot;
-    data->unk2077_4 = 0;
+    data->canToggleContestMoves = 0;
     data->battlerType = BattleSystem_GetBattlerType(menu->battleSystem, menu->battler);
 }
 
@@ -59,13 +59,13 @@ static void BattlePartyMenu_Task(SysTask *task, void *taskData) {
     case BATTLE_PARTY_STATE_SHOW_MOVE_DETAIL:
         data->state = ov08_0221C948(data);
         break;
-    case BATTLE_PARTY_STATE_11:
+    case BATTLE_PARTY_STATE_SHOW_MOVE_SELECTION:
         data->state = ov08_0221C954(data);
         break;
-    case BATTLE_PARTY_STATE_12:
+    case BATTLE_PARTY_STATE_SHOW_FORGET_MOVE:
         data->state = ov08_0221C978(data);
         break;
-    case BATTLE_PARTY_STATE_13:
+    case BATTLE_PARTY_STATE_SHOW_PP_MOVES:
         data->state = ov08_0221C9A4(data);
         break;
     case BATTLE_PARTY_STATE_14:
@@ -86,19 +86,19 @@ static void BattlePartyMenu_Task(SysTask *task, void *taskData) {
     case BATTLE_PARTY_STATE_SELECT_MOVE:
         data->state = ov08_0221C604(data);
         break;
-    case BATTLE_PARTY_STATE_20:
-        data->state = ov08_0221C6F8(data);
+    case BATTLE_PARTY_STATE_CONFIRM_FORGET_MOVE:
+        data->state = BattlePartyMenu_HandleForgetMove(data);
         break;
-    case BATTLE_PARTY_STATE_21:
-        data->state = ov08_0221C814(data);
+    case BATTLE_PARTY_STATE_SELECT_PP_MOVE:
+        data->state = BattlePartyMenu_HandlePPMove(data);
         break;
     case BATTLE_PARTY_STATE_WAIT_BUTTON:
         data->state = BattlePartyMenu_WaitForButton(data);
         break;
-    case BATTLE_PARTY_STATE_23:
+    case BATTLE_PARTY_STATE_ITEM_EFFECT:
         data->state = ov08_0221CA90(data);
         break;
-    case BATTLE_PARTY_STATE_24:
+    case BATTLE_PARTY_STATE_ALL_PP_EFFECT:
         data->state = ov08_0221CC38(data);
         break;
     case BATTLE_PARTY_STATE_FADE_OUT:

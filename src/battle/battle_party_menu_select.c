@@ -20,7 +20,7 @@ u8 BattlePartyMenu_HandleSlot(BattlePartyMenuData *data) {
             PlaySE(SEQ_SE_DP_DECIDE);
             ov08_022220AC(data, data->menu->slot);
             if (data->menu->listMode == 2) {
-                return ov08_0221C1C8(data);
+                return BattlePartyMenu_HandleItemTarget(data);
             }
             data->nextState = BATTLE_PARTY_STATE_SHOW_ACTIONS;
             return BATTLE_PARTY_STATE_WAIT_BUTTON;

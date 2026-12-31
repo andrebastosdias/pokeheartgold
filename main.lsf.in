@@ -658,9 +658,11 @@ Overlay OVY_8
     Object src/battle/battle_party_menu_task.c
     Object src/battle/battle_party_menu_init.c
     Object src/battle/battle_party_menu_select.c
-    Object asm/overlay_08_0221C1C8.s
+    Object src/battle/battle_party_menu_item.c
     Object src/battle/battle_party_menu_action.c
     Object asm/overlay_08_0221C3C8.s
+    Object src/battle/battle_party_menu_forget.c
+    Object src/battle/battle_party_menu_pp.c
     Object src/battle/battle_party_menu_screens.c
     Object asm/overlay_08_0221C930.s
     Object src/battle/battle_party_menu_feedback.c
@@ -674,7 +676,14 @@ Overlay OVY_8
     Object asm/overlay_08_0221D6CC.s
     Object src/battle/battle_party_menu.c
     Object src/battle/battle_party_menu_multi.c
+    Object src/battle/battle_party_menu_hm.c
+    Object asm/overlay_08_0221DB7C.s
+    Object src/battle/battle_party_menu_consume.c
     Object asm/overlay_08.s
+    Object src/battle/battle_bag_use.c
+    Object asm/overlay_08_02222D78.s
+    Object src/battle/battle_bag_item.c
+    Object asm/overlay_08_022233B8.s
     Object src/battle/battle_party_menu_cursor.c
     Object asm/overlay_08_02224B88.s
     Object src/battle/battle_party_menu_layout.c

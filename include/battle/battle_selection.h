@@ -66,13 +66,19 @@ typedef struct BattlePartyMenu {
     u8 unk13;
     u8 activeSlot;
     u8 partnerSlot;
-    u8 unk16[0xC];
-    u16 unk22;
-    u16 switchBlocked; // Also used as a move ID
+    u8 unk16[2];
+    int embargoTurns[2];
+    u16 hpRestored;
+    u16 item;
+    union {
+        u16 switchBlocked;
+        u16 newMove;
+    };
     int battler;
     u8 partyOrder[PARTY_SIZE];
     u8 keyPressed;
-    u8 unk33[2];
+    u8 itemPocket;
+    u8 moveSlot;
     u8 listMode;
     u8 done;
 } BattlePartyMenu;
@@ -87,7 +93,7 @@ typedef struct BattleBagMenu {
 
 typedef struct BattleBagTask {
     BattleSystem *battleSystem;
-    void *unk04;
+    struct BattleBagArgs *bagArgs;
     BattleBagMenu *menu;
     u8 command;
     u8 battler;

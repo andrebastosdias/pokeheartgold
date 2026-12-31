@@ -178,7 +178,7 @@ _0221CBDA:
 	ldrb r2, [r2]
 	ldr r0, [r5, #8]
 	ldr r3, [r5, #0xc]
-	bl ov08_0221DBCC
+	bl BattlePartyMenu_ConsumeItem
 	add r0, r4, #0
 	bl ov08_022201C0
 	mov r1, #0x19
@@ -352,7 +352,7 @@ _0221CD28:
 	ldrb r2, [r2]
 	ldr r0, [r0, #8]
 	ldr r3, [r3, #0xc]
-	bl ov08_0221DBCC
+	bl BattlePartyMenu_ConsumeItem
 	add r0, r5, #0
 	bl ov08_022201C0
 	ldr r0, _0221CD60 ; =0x00002079

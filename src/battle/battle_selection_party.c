@@ -143,7 +143,7 @@ void ov12_0225F4E0(SysTask *task, void *taskData) {
         data->menu->switchBlocked = data->switchBlocked;
         data->menu->doublesSelection = data->doublesSelection;
         data->menu->listMode = data->listMode;
-        data->menu->unk22 = data->unk14;
+        data->menu->item = data->unk14;
         data->menu->battler = data->battler;
         data->menu->keyPressed = data->keyPressed;
         data->menu->activeSlot = !(data->battlersSwitchingMask & MaskOfFlagNo(data->battler)) ? data->selectedPartySlot[data->battler] : PARTY_SIZE;

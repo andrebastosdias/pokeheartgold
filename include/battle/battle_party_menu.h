@@ -19,20 +19,20 @@ enum BattlePartyMenuState {
     BATTLE_PARTY_STATE_SHOW_SUMMARY,
     BATTLE_PARTY_STATE_SHOW_MOVES,
     BATTLE_PARTY_STATE_SHOW_MOVE_DETAIL,
-    BATTLE_PARTY_STATE_11,
-    BATTLE_PARTY_STATE_12,
-    BATTLE_PARTY_STATE_13,
+    BATTLE_PARTY_STATE_SHOW_MOVE_SELECTION,
+    BATTLE_PARTY_STATE_SHOW_FORGET_MOVE,
+    BATTLE_PARTY_STATE_SHOW_PP_MOVES,
     BATTLE_PARTY_STATE_14,
     BATTLE_PARTY_STATE_PRINT_MESSAGE,
     BATTLE_PARTY_STATE_ERASE_MESSAGE,
     BATTLE_PARTY_STATE_WAIT_PRINTER,
     BATTLE_PARTY_STATE_WAIT_DISMISS,
     BATTLE_PARTY_STATE_SELECT_MOVE,
-    BATTLE_PARTY_STATE_20,
-    BATTLE_PARTY_STATE_21,
+    BATTLE_PARTY_STATE_CONFIRM_FORGET_MOVE,
+    BATTLE_PARTY_STATE_SELECT_PP_MOVE,
     BATTLE_PARTY_STATE_WAIT_BUTTON,
-    BATTLE_PARTY_STATE_23,
-    BATTLE_PARTY_STATE_24,
+    BATTLE_PARTY_STATE_ITEM_EFFECT,
+    BATTLE_PARTY_STATE_ALL_PP_EFFECT,
     BATTLE_PARTY_STATE_FADE_OUT,
     BATTLE_PARTY_STATE_EXIT,
 };
@@ -50,6 +50,16 @@ enum BattlePartySlotType {
     BATTLE_PARTY_SLOT_RESERVE,
 };
 
+typedef struct BattlePartyMenuMove {
+    u16 move;
+    u8 pp;
+    u8 maxPP;
+    u8 type;
+    u8 category;
+    u8 accuracy;
+    u8 power;
+} BattlePartyMenuMove;
+
 typedef struct BattlePartyMenuMon {
     Pokemon *mon;
     u16 species;
@@ -59,7 +69,8 @@ typedef struct BattlePartyMenuMon {
     u8 gender : 3;
     u8 statusIcon : 4;
     u8 isEgg : 1;
-    u8 unk18[0x38];
+    u8 unk18[0x30 - 0x18];
+    BattlePartyMenuMove moves[MAX_MON_MOVES];
 } BattlePartyMenuMon;
 
 typedef struct BattlePartyMenuInput {
@@ -88,15 +99,18 @@ typedef struct BattlePartyMenuData {
     Window messageWindow;
     u8 unk2070[0x2076 - 0x2070];
     u8 initialSlot;
-    u8 unk2077_0 : 4;
-    u8 unk2077_4 : 4;
+    u8 showContestMoves : 4;
+    u8 canToggleContestMoves : 4;
     u8 state;
     u8 nextState;
     u8 screen;
     u8 printer;
-    u8 unk207C[0x2088 - 0x207C];
+    u8 itemEffectState;
+    u8 unk207D[0x2088 - 0x207D];
     BattlePartyMenuInput *input;
-    u8 unk208C[3];
+    u8 actionSelection;
+    u8 moveSelection;
+    u8 forgetMoveSelection;
     u8 battlerType;
 } BattlePartyMenuData;
 
@@ -104,13 +118,13 @@ void BattlePartyMenu_Start(BattlePartyMenu *menu);
 u8 BattlePartyMenu_Init(BattlePartyMenuData *data);
 u8 BattlePartyMenu_HandleSlot(BattlePartyMenuData *data);
 u8 BattlePartyMenu_HandleAction(BattlePartyMenuData *data);
-u8 ov08_0221C1C8(BattlePartyMenuData *data);
+u8 BattlePartyMenu_HandleItemTarget(BattlePartyMenuData *data);
 u8 ov08_0221C3C8(BattlePartyMenuData *data);
 u8 ov08_0221C488(BattlePartyMenuData *data);
 u8 ov08_0221C58C(BattlePartyMenuData *data);
 u8 ov08_0221C604(BattlePartyMenuData *data);
-u8 ov08_0221C6F8(BattlePartyMenuData *data);
-u8 ov08_0221C814(BattlePartyMenuData *data);
+u8 BattlePartyMenu_HandleForgetMove(BattlePartyMenuData *data);
+u8 BattlePartyMenu_HandlePPMove(BattlePartyMenuData *data);
 u8 BattlePartyMenu_ShowParty(BattlePartyMenuData *data);
 u8 BattlePartyMenu_ShowActions(BattlePartyMenuData *data);
 u8 ov08_0221C930(BattlePartyMenuData *data);
@@ -148,10 +162,16 @@ u8 BattlePartyMenu_IsEgg(BattlePartyMenuData *data);
 BOOL BattlePartyMenu_IsDoublesOrTag(BattlePartyMenuData *data);
 BOOL BattlePartyMenu_IsInterleaved(BattlePartyMenuData *data);
 BOOL BattlePartyMenu_IsPartnerSlot(BattlePartyMenuData *data, int slot);
+void BattlePartyMenu_ConsumeItem(BattleSystem *battleSystem, u16 item, u8 itemPocket, enum HeapID heapId);
+BOOL BattlePartyMenu_IsSelectedMoveHM(BattlePartyMenuData *data);
+void ov08_0221DB7C(BattlePartyMenuData *data);
+void ov08_0221DBB4(BattlePartyMenuData *data);
 void ov08_0221DC00(BattlePartyMenuData *data);
 void ov08_0221DD40(BattlePartyMenuData *data);
 void ov08_0221DD70(BattlePartyMenuData *data, u8 screen);
+void ov08_0221F220(BattlePartyMenuData *data);
 void ov08_022201C0(BattlePartyMenuData *data);
+void ov08_0222057C(BattlePartyMenuData *data);
 void ov08_022205E0(BattlePartyMenuData *data);
 void ov08_02220A50(BattlePartyMenuData *data);
 void ov08_02220C5C(BattlePartyMenuData *data, u8 screen);
