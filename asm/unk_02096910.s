@@ -530,7 +530,7 @@ _02108594:
 	.word ov80_0222B860, sub_020342B8, 0
 	.word ov80_0222B8F8, sub_020342B8, 0
 	.word ov80_0222B940, sub_020342B8, 0
-	.word ov80_0222B9CC, sub_020342B8, ov80_0222BA5C
+	.word BattleCastle_ReceivePartnerParty, sub_020342B8, ov80_0222BA5C
 	.word ov83_0224140C, sub_020342B8, 0
 	.word BattleCastle_ReceivePlayerChoice, sub_020342B8, 0
 	.word ov83_022414DC, sub_020342B8, 0
@@ -552,7 +552,7 @@ _02108594:
 	.word ov80_0222BBD0, sub_020342B8, 0
 	.word ov80_0222BC6C, sub_020342B8, 0
 	.word ov80_0222BCB8, sub_020342B8, 0
-	.word ov80_0222BD44, sub_020342B8, ov80_0222BDD4
+	.word BattleArcade_ReceivePartnerParty, sub_020342B8, ov80_0222BDD4
 	.word ov84_0223ED34, sub_020342B8, 0
 	.word ov84_0223EDA8, sub_020342B8, 0
 	.word ov84_0223EE08, sub_020342B8, 0

@@ -38,14 +38,14 @@
 .public ov80_0222B860
 .public ov80_0222B8F8
 .public ov80_0222B940
-.public ov80_0222B9CC
+.public BattleCastle_ReceivePartnerParty
 .public ov80_0222BA5C
 .public ov80_0222BAB0
 .public ov80_0222BB18
 .public ov80_0222BBD0
 .public ov80_0222BC6C
 .public ov80_0222BCB8
-.public ov80_0222BD44
+.public BattleArcade_ReceivePartnerParty
 .public ov80_0222BDD4
 .public ov80_022385D8
 .public ov81_02241020

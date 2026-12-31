@@ -24,15 +24,15 @@ static void ov80_02233F40(SPLEmitter *emitter);
 static BOOL ov80_02234028(FrontierScriptContext *ctx);
 
 BOOL FrtCmd_ArcadeAlloc(FrontierScriptContext *ctx) {
-    u32 spC = FrontierScript_ReadVar(ctx);
-    u32 r4 = FrontierScript_ReadVar(ctx);
-    u32 sp10 = FrontierScript_ReadVar(ctx);
-    u32 r6 = FrontierScript_ReadVar(ctx);
-    u32 r7 = FrontierScript_ReadVar(ctx);
-    u16 *sp14 = FrontierScript_ReadVarPtr(ctx);
+    u32 resume = FrontierScript_ReadVar(ctx);
+    u32 type = FrontierScript_ReadVar(ctx);
+    u16 slot1 = FrontierScript_ReadVar(ctx);
+    u16 slot2 = FrontierScript_ReadVar(ctx);
+    u16 slot3 = FrontierScript_ReadVar(ctx);
+    u16 *result = FrontierScript_ReadVarPtr(ctx);
 
     FrontierLaunchArgs *args = Frontier_GetLaunchArgs(ctx->frontierSystem->unk0);
-    Frontier_SetData(ctx->frontierSystem->unk0, BattleArcadeData_Alloc(args->saveData, spC, r4, sp10, r6, r7, sp14));
+    Frontier_SetData(ctx->frontierSystem->unk0, BattleArcadeData_Alloc(args->saveData, resume, type, slot1, slot2, slot3, result));
 
     return FALSE;
 }
@@ -83,14 +83,14 @@ BOOL FrtCmd_187(FrontierScriptContext *ctx) {
         index2 = 2;
     }
 
-    ov80_02235364(setup->party[index1], arcadeData->playerParty, 0, 0);
-    ov80_02235364(setup->party[index1], arcadeData->playerParty, 1, 1);
+    BattleArcade_CopyHeldItem(setup->party[index1], arcadeData->playerParty, 0, 0);
+    BattleArcade_CopyHeldItem(setup->party[index1], arcadeData->playerParty, 1, 1);
 
     if (BattleCastle_MultiplayerCheck(arcadeData->type) == FALSE) {
-        ov80_02235364(setup->party[index1], arcadeData->playerParty, 2, 2);
+        BattleArcade_CopyHeldItem(setup->party[index1], arcadeData->playerParty, 2, 2);
     } else {
-        ov80_02235364(setup->party[index2], arcadeData->playerParty, 0, 2);
-        ov80_02235364(setup->party[index2], arcadeData->playerParty, 1, 3);
+        BattleArcade_CopyHeldItem(setup->party[index2], arcadeData->playerParty, 0, 2);
+        BattleArcade_CopyHeldItem(setup->party[index2], arcadeData->playerParty, 1, 3);
     }
 
     if (arcadeData->boardEvent == 0x11) {
@@ -144,7 +144,7 @@ static void GameBoardArgs_Set(GAME_BOARD_ARGS *args, ArcadeContext *data) {
     args->type = data->type;
     args->unk1E = BattleArcade_GetEffectiveSetIndex(data);
 
-    args->unk14 = &data->unk20;
+    args->unk14 = &data->eventRoll;
     args->unk10 = &data->boardEvent;
     args->bpGain = data->bpGain;
 
@@ -160,7 +160,7 @@ static void GameBoardArgs_Set(GAME_BOARD_ARGS *args, ArcadeContext *data) {
     args->weather = &data->weather;
     args->randomFlag = data->randomFlag;
     data->randomFlag = 0;
-    data->unk1F = 0;
+    data->eventFailed = 0;
 
     int partyCnt = Party_GetCount(data->playerParty);
 
@@ -226,7 +226,7 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         OS_ResetSystem(0);
         break;
     case 9:
-        *out = sub_02030E98(arcadeCtx->unk8);
+        *out = sub_02030E98(arcadeCtx->save);
         break;
     case 10:
         ov80_02234588(arcadeCtx, 2);
@@ -251,8 +251,8 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
     case 18:
         party = SaveArray_Party_Get(args->saveData);
         for (i = 0; i < 3; i++) {
-            mon = Party_GetMonByIndex(party, arcadeCtx->unk2C[i]);
-            SetMonData(mon, MON_DATA_HELD_ITEM, &arcadeCtx->unk412[i]);
+            mon = Party_GetMonByIndex(party, arcadeCtx->partySlots[i]);
+            SetMonData(mon, MON_DATA_HELD_ITEM, &arcadeCtx->heldItems[i]);
         }
         break;
     case 19:
@@ -400,7 +400,7 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         GfGfx_EngineATogglePlanes(GX_PLANEMASK_BG2, GF_PLANE_TOGGLE_OFF);
         break;
     case 47:
-        *out = arcadeCtx->unk1F;
+        *out = arcadeCtx->eventFailed;
         break;
     case 48:
         *out = 0;
@@ -414,17 +414,17 @@ BOOL FrtCmd_ArcadeAction(FrontierScriptContext *ctx) {
         }
         break;
     case 49:
-        ov80_0222A52C(arcadeCtx->unk330, arcadeCtx->unk314, arcadeCtx->unk31C, arcadeCtx->unk320, NULL, 4, 0xb, 0xcd);
+        FrontierMon_InitTeam(arcadeCtx->opponentMons, arcadeCtx->opponentMonIds, arcadeCtx->opponentIVs, arcadeCtx->opponentPids, NULL, 4, HEAP_ID_FIELD2, NARC_a_2_0_3);
         break;
     case 50:
-        ov80_022383C0(arcadeCtx);
+        BattleArcade_BuildOpponentParty(arcadeCtx);
         break;
     case 51:
         *out = arcadeCtx->unk1E;
         arcadeCtx->unk1E = 1;
         break;
     case 52:
-        arcadeCtx->unkA7C = 0;
+        arcadeCtx->receivedCount = 0;
         break;
     }
 
@@ -480,8 +480,8 @@ static BOOL ov80_02234028(FrontierScriptContext *ctx) {
     ov80_0222BE9C(ctx, ctx->data[0]);
     ArcadeContext *arcadeCtx = Frontier_GetData(ctx->frontierSystem->unk0);
 
-    if (arcadeCtx->unkA7C >= 2) {
-        arcadeCtx->unkA7C = 0;
+    if (arcadeCtx->receivedCount >= 2) {
+        arcadeCtx->receivedCount = 0;
         return TRUE;
     }
 
@@ -505,7 +505,7 @@ BOOL FrtCmd_ArcadePrintMsg(FrontierScriptContext *ctx) {
 
 BOOL FrtCmd_ArcadeSetEvent(FrontierScriptContext *ctx) {
     ArcadeContext *arcadeCtx = Frontier_GetData(ctx->frontierSystem->unk0);
-    ov80_02234E98(arcadeCtx, arcadeCtx->boardEvent);
+    BattleArcade_ApplyEvent(arcadeCtx, arcadeCtx->boardEvent);
     return TRUE;
 }
 

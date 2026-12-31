@@ -241,7 +241,7 @@ FrtCmd_099: ; 0x0222F7E0
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl Frontier_GetData
-	bl ov80_022307F0
+	bl BattleFactory_BuildParties
 	mov r0, #0
 	pop {r3, pc}
 	.balign 4, 0
@@ -253,7 +253,7 @@ FrtCmd_100: ; 0x0222F7F4
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl Frontier_GetData
-	bl ov80_022308C4
+	bl BattleFactory_SelectNextOpponents
 	mov r0, #0
 	pop {r3, pc}
 	.balign 4, 0
@@ -265,7 +265,7 @@ FrtCmd_101: ; 0x0222F808
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl Frontier_GetData
-	bl ov80_022309F8
+	bl BattleFactory_SwapRental
 	mov r0, #0
 	pop {r3, pc}
 	.balign 4, 0
@@ -277,7 +277,7 @@ FrtCmd_102: ; 0x0222F81C
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl Frontier_GetData
-	bl ov80_02230A60
+	bl BattleFactory_BuildOpponentParty
 	mov r0, #0
 	pop {r3, pc}
 	.balign 4, 0
@@ -444,7 +444,7 @@ _0222F954:
 	bl AllocMonZeroed
 	add r6, r0, #0
 	add r0, r4, #0
-	bl ov80_02237120
+	bl BattleFactory_GetLevel
 	add r2, r0, #0
 	mov r0, #0x3f
 	lsl r0, r0, #4
@@ -489,7 +489,7 @@ _0222F99C:
 	add r6, r4, r0
 _0222F9BC:
 	add r0, r4, #0
-	bl ov80_02237120
+	bl BattleFactory_GetLevel
 	add r2, r0, #0
 	add r0, r6, #0
 	add r1, r5, #0
@@ -707,7 +707,7 @@ _0222FB64:
 	b _0222FBE6
 _0222FB70:
 	add r0, r4, #0
-	bl ov80_02230AE4
+	bl BattleFactory_IncrementSwapCount
 	b _0222FBE6
 _0222FB78:
 	ldr r0, [sp, #0x18]
@@ -733,7 +733,7 @@ _0222FB94:
 	b _0222FBE6
 _0222FBA0:
 	add r0, r4, #0
-	bl ov80_022371B0
+	bl BattleFactory_RestorePartnerParty
 	b _0222FBE6
 _0222FBA8:
 	mov r0, #0
@@ -755,11 +755,11 @@ _0222FBA8:
 	add r1, r4, r1
 	add r2, r4, r2
 	add r3, r4, r3
-	bl ov80_0222A52C
+	bl FrontierMon_InitTeam
 	b _0222FBE6
 _0222FBD4:
 	add r0, r4, #0
-	bl ov80_02237130
+	bl BattleFactory_RestoreRentals
 	b _0222FBE6
 _0222FBDC:
 	ldrb r1, [r4, #0xb]

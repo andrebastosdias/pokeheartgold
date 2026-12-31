@@ -1,8 +1,8 @@
 	.include "macros.inc"
-	.include "overlay_80_02237A70.inc"
+	.include "overlay_80_02237EFC.inc"
 	.include "global.inc"
 
-    .text
+	.text
 
 	thumb_func_start ov80_02237EFC
 ov80_02237EFC: ; 0x02237EFC

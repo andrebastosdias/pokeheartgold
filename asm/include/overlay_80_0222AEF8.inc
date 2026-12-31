@@ -1,10 +1,8 @@
 
 #pragma once
-.public Heap_Free
 .public GF_AssertFail
 .public Save_PlayerData_GetProfile
 .public sub_02030E08
-.public sub_02030FA0
 .public Save_Frontier_GetStatic
 .public FrontierSave_GetStat
 .public sub_02036FD8
@@ -13,11 +11,8 @@
 .public sub_0205C1F0
 .public sub_0205C268
 .public SizeOfStructPokemon
-.public AllocMonZeroed
 .public GetMonData
-.public Party_AddMon
 .public Party_GetMonByIndex
-.public Party_SwapSlots
 .public SaveArray_Party_Get
 .public MI_CpuCopy8
 .public ov80_0222AEF8
@@ -59,21 +54,5 @@
 .public ov80_0222B920
 .public ov80_0222B940
 .public ov80_0222B968
-.public ov80_0222B9CC
-.public ov80_0222BA5C
-.public ov80_0222BA7C
-.public ov80_0222BAB0
-.public ov80_0222BAE0
-.public ov80_0222BB18
-.public ov80_0222BB54
-.public ov80_0222BBD0
-.public ov80_0222BC48
-.public ov80_0222BC6C
-.public ov80_0222BC94
-.public ov80_0222BCB8
-.public ov80_0222BCE0
-.public ov80_0222BD44
-.public ov80_0222BDD4
 .public BattleFactory_GetMonCount
 .public BattleCastle_GetMonCount
-.public BattleArcade_GetMonCount

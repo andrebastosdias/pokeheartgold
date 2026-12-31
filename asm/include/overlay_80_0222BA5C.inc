@@ -1,0 +1,23 @@
+
+#pragma once
+.public GF_AssertFail
+.public sub_02030FA0
+.public sub_02036FD8
+.public sub_02037030
+.public sub_0203769C
+.public SizeOfStructPokemon
+.public Party_GetMonByIndex
+.public MI_CpuCopy8
+.public ov80_0222BA5C
+.public ov80_0222BA7C
+.public ov80_0222BAB0
+.public ov80_0222BAE0
+.public ov80_0222BB18
+.public ov80_0222BB54
+.public ov80_0222BBD0
+.public ov80_0222BC48
+.public ov80_0222BC6C
+.public ov80_0222BC94
+.public ov80_0222BCB8
+.public ov80_0222BCE0
+.public BattleArcade_GetMonCount

@@ -12,7 +12,7 @@ u8 inline FrontierScript_ReadShort(FrontierScriptContext *ctx) {
 typedef BOOL (*FrontierFunction)(FrontierScriptContext *);
 
 u16 *FrontierScript_ReadVarPtr(FrontierScriptContext *ctx);
-u32 FrontierScript_ReadVar(FrontierScriptContext *ctx);
+u16 FrontierScript_ReadVar(FrontierScriptContext *ctx);
 void ov80_0222F210(FrontierMap *map);
 void ov80_0222F278(FrontierMap *map);
 void ov80_0222F33C(FrontierMap *map);

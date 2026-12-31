@@ -11,5 +11,6 @@ u32 sub_0205C144(u8 a0);
 u32 sub_0205C174(u8, u8);
 u32 sub_0205C1A0(u8);
 u32 sub_0205C1F0(u8);
+u32 sub_0205C218(u8 type);
 
 #endif // POKEHEARTGOLD_UNK_0205BFF0_H

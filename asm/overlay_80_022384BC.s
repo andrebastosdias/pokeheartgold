@@ -1,8 +1,8 @@
 	.include "macros.inc"
-	.include "overlay_80_02238034.inc"
+	.include "overlay_80_022384BC.inc"
 	.include "global.inc"
 
-    .text
+	.text
 
 	thumb_func_start ov80_022384BC
 ov80_022384BC: ; 0x022384BC

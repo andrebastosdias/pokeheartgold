@@ -17,6 +17,21 @@
 #define FRONTIER_LEVEL_CODE_50  120
 #define FRONTIER_LEVEL_CODE_100 121
 
+typedef struct FrontierTrainerRange {
+    u16 lower;
+    u16 upper;
+    u16 lastLower;
+    u16 lastUpper;
+} FrontierTrainerRange;
+
+extern const FrontierTrainerRange gBattleFactoryTrainerRanges[8];
+
+void BattleFactory_SelectTrainers(u8 type, u32 set, u16 *trainerIds, int count);
+void BattleCastle_SelectTrainers(u8 type, u32 set, u16 *trainerIds, int count);
+void BattleArcade_SelectTrainers(u8 type, u32 set, u16 *trainerIds, int count);
+void FrontierMon_InitTeam(FrontierMon *mons, const u16 *monIds, const u8 *ivs, const u32 *pids, u32 *generatedPids, int count, enum HeapID heapID, NarcId narc);
+void Frontier_GenerateOpponentMons(u8 count, u16 trainerId, u16 partnerId, u16 *monIds, FrontierMon *mons, u8 *ivs, u32 *pids, u8 multiplayer);
+
 void ov80_02229EF4(void *dest, u32 index, NarcId narc);
 u16 *ov80_02229F04(FrontierTrainerHeader *trainer, u16 trainerId, enum HeapID heapID, NarcId narc);
 
