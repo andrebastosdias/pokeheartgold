@@ -1,5 +1,12 @@
 #include "frontier/battle_hall.h"
 
+const BattleHallMonRange gBattleHallBossMonRanges[4] = {
+    { 1,   154 },
+    { 155, 270 },
+    { 271, 375 },
+    { 376, 477 },
+};
+
 const BattleHallRankData gBattleHallRankData[10] = {
     { .iv = 8 },
     { .iv = 10 },

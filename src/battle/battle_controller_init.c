@@ -16,7 +16,7 @@ static inline void SetAIController(OpponentData *opponentData) {
     opponentData->selectCommand = ov12_0225E104;
     opponentData->selectMove = ov12_0225E404;
     opponentData->selectTarget = ov12_0225E6FC;
-    opponentData->selectItem = ov12_0225F3A4;
+    opponentData->selectItem = BattleSelection_ReplyAIItem;
     opponentData->selectPartyMon = ov12_0225F8AC;
     opponentData->selectYesNo = ov12_0225FC80;
     opponentData->controllerType = BATTLER_CONTROLLER_AI;

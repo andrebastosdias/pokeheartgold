@@ -1302,7 +1302,6 @@ Overlay OVY_80
     Object src/frontier/battle_hall_opponents.c
     Object asm/overlay_80_02237920.s
     Object src/frontier/battle_hall_multiplayer.c
-    Object asm/overlay_80_0223793C.s
     Object src/frontier/battle_hall_ai.c
     Object src/frontier/battle_hall_level.c
     Object asm/overlay_80_02237A70.s

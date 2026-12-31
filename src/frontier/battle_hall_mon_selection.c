@@ -2,10 +2,6 @@
 
 #include "math_util.h"
 
-// The second boss uses the fourth pair of the same table
-extern const BattleHallMonRange ov80_0223C5A8[4];
-extern const BattleHallMonRange ov80_0223C5B4;
-
 void BattleHall_SelectMonIds(u8 count, u8 monType, u8 rank, u8 battleIndex, u16 species, u16 *monIds, u8 boss) {
     const BattleHallMonRange *range;
     int selected = 0;
@@ -25,18 +21,18 @@ void BattleHall_SelectMonIds(u8 count, u8 monType, u8 rank, u8 battleIndex, u16 
             speciesIndex = 376;
         }
 
-        for (i = 0; i < 4; i++) {
-            if (speciesIndex < ov80_0223C5A8[i].last) {
+        for (i = 0; i < NELEMS(gBattleHallBossMonRanges); i++) {
+            if (speciesIndex < gBattleHallBossMonRanges[i].last) {
                 break;
             }
         }
-        if (i == 4) {
-            i = 3;
+        if (i == NELEMS(gBattleHallBossMonRanges)) {
+            i = NELEMS(gBattleHallBossMonRanges) - 1;
         }
         if (boss == 2) {
-            range = &ov80_0223C5B4;
+            range = &gBattleHallBossMonRanges[3];
         } else {
-            range = &ov80_0223C5A8[i];
+            range = &gBattleHallBossMonRanges[i];
         }
     } else {
         range = &gBattleHallMonRanges[clampedRank];

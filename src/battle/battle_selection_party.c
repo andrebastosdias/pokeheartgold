@@ -11,6 +11,21 @@
 
 #include "unk_020163E0.h"
 
+void BattleSelection_ReplyAIItem(SysTask *task, void *taskData) {
+    BattleBagTask *data = taskData;
+    BattleItemUse item;
+
+    // Only the item field is set. The actual choice is stored in trainerAIData
+    item.item = 1;
+    BattleController_EmitSelectedBagItem(data->battleSystem, data->battler, item);
+    BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);
+    Heap_Free(data->menu->partyMenu->party);
+    Heap_Free(data->menu->partyMenu);
+    Heap_Free(data->menu);
+    Heap_Free(data);
+    SysTask_Destroy(task);
+}
+
 void ov12_0225F3FC(SysTask *task, void *taskData) {
     BattleBagTask *data = taskData;
     BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);

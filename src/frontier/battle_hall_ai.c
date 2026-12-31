@@ -1,5 +1,15 @@
 #include "frontier/battle_hall.h"
 
+#include "party.h"
+#include "pokemon.h"
+
+u32 BattleHall_GetBossRank(HallContext *ctx) {
+    Party *party = SaveArray_Party_Get(ctx->saveData);
+    Pokemon *mon = Party_GetMonByIndex(party, ctx->partyMonIndexes[0]);
+    int level = GetMonData(mon, MON_DATA_LEVEL, NULL);
+    return (u8)(level / 10);
+}
+
 u32 BattleHall_GetOpponentIV(u32 rank) {
     return gBattleHallRankData[BattleHall_ClampRank(rank)].iv;
 }

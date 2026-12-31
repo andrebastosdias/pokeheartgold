@@ -17,7 +17,7 @@ void BattleHall_PrepareRoster(HallContext *ctx, u16 unused) {
 
     u8 index = ctx->battleIndex * 2;
     if (ctx->trainerIds[index] == 307 || ctx->trainerIds[index] == 308) {
-        rank = ov80_0223793C(ctx);
+        rank = BattleHall_GetBossRank(ctx);
     }
     if (ctx->trainerIds[index] == 307) {
         boss = 1;

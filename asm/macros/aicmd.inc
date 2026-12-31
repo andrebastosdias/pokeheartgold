@@ -200,6 +200,10 @@
 	.word \battler
 	.endm
 
+	.macro LoadCurrentMoveEffect
+	.word 40
+	.endm
+
 	.macro LoadBattlerAbility battler
 	.word 41
 	.word \battler
@@ -299,6 +303,14 @@
 	.word \battler
 	.word \check
 	.word (\target - . - 4) / 4
+	.endm
+
+	.macro Escape
+	.word 61
+	.endm
+
+	.macro Dummy3E
+	.word 62
 	.endm
 
 	.macro LoadHeldItem battler
@@ -489,4 +501,9 @@
 	.word 106
 	.word \battler
 	.word (\target - . - 4) / 4
+	.endm
+
+	.macro LoadAbility battler
+	.word 108
+	.word \battler
 	.endm

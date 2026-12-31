@@ -208,7 +208,6 @@
 .public ov12_0225E740
 .public ov12_0225E760
 .public ov12_0225E830
-.public ov12_0225F3A4
 .public ov12_0225F3FC
 .public ov12_0225F434
 .public ov12_0225F4E0

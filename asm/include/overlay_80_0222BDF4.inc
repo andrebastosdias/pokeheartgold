@@ -382,8 +382,6 @@
 .public ov80_0223C4B8
 .public ov80_0223C508
 .public ov80_0223C558
-.public ov80_0223C5A8
-.public ov80_0223C5B4
 .public ov80_0223B9CC
 .public ov80_0223B9D0
 .public ov80_0223B9D8
@@ -438,8 +436,6 @@
 .public ov80_0223C4B8
 .public ov80_0223C508
 .public ov80_0223C558
-.public ov80_0223C5A8
-.public ov80_0223C5B4
 .public ov81_0223DD60
 .public ov81_0223DEA8
 .public ov81_0223E234

@@ -145,7 +145,7 @@ void ov12_0225FA44(SysTask *task, void *data);
 void ov12_0225E104(SysTask *task, void *data);
 void ov12_0225E404(SysTask *task, void *data);
 void ov12_0225E6FC(SysTask *task, void *data);
-void ov12_0225F3A4(SysTask *task, void *data);
+void BattleSelection_ReplyAIItem(SysTask *task, void *data);
 void ov12_0225F8AC(SysTask *task, void *data);
 void ov12_0225FC80(SysTask *task, void *data);
 

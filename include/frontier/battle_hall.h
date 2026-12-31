@@ -13,6 +13,7 @@ typedef struct BattleHallMonRange {
     u16 last;
 } BattleHallMonRange;
 
+extern const BattleHallMonRange gBattleHallBossMonRanges[4];
 extern const BattleHallMonRange gBattleHallMonRanges[10];
 extern const u16 gBattleHallTypeClasses[NUMBER_OF_MON_TYPES][4];
 extern const u16 gBattleHallRankClasses[10][8];
@@ -71,7 +72,7 @@ void BattleHall_PrepareRoster(HallContext *ctx, u16 unused);
 void BattleHall_SelectTrainerClasses(u8 typeIndex, int count, u8 rank, u8 battleIndex, u16 *trainerIds);
 void BattleHall_SelectTrainers(u8 type, int count, u16 setIndex, u8 rank, u8 battleIndex, u16 *trainerIds);
 void BattleHall_SelectMonIds(u8 count, u8 monType, u8 rank, u8 battleIndex, u16 species, u16 *monIds, u8 boss);
-u32 ov80_0223793C(HallContext *ctx);
+u32 BattleHall_GetBossRank(HallContext *ctx);
 u8 BattleHall_GetMonCount(u8 type);
 u8 BattleHall_GetOpponentMonCount(u8 type);
 BattleSetup *BattleHall_NewBattleSetup(HallContext *ctx, FrontierLaunchArgs *args);
