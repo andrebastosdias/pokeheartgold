@@ -1353,6 +1353,26 @@ Overlay OVY_83
 {
     After OVY_80
     Object asm/overlay_83.s
+    Object src/frontier/battle_castle_item.c
+    Object asm/overlay_83_02240F7C.s
+    Object src/frontier/battle_castle_pp.c
+    Object asm/overlay_83_02241354.s
+    Object src/frontier/battle_castle_player_choice.c
+    Object asm/overlay_83_022414CC.s
+    Object src/frontier/battle_castle_use_item.c
+    Object asm/overlay_83_0224153C.s
+    Object src/frontier/battle_castle_recovery.c
+    Object asm/overlay_83_02241730.s
+    Object src/frontier/battle_castle_opponent_choice.c
+    Object asm/overlay_83_02245210.s
+    Object src/frontier/battle_castle_level.c
+    Object asm/overlay_83_022459A0.s
+    Object src/frontier/battle_castle_party_slot.c
+    Object asm/overlay_83_0224777C.s
+    Object src/frontier/battle_castle_held_items.c
+    Object asm/overlay_83_02247F4C.s
+    Object src/frontier/battle_castle_berries.c
+    Object asm/overlay_83_02247FC8.s
 }
 
 Overlay OVY_84

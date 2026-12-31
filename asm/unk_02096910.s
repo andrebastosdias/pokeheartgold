@@ -532,11 +532,11 @@ _02108594:
 	.word ov80_0222B940, sub_020342B8, 0
 	.word ov80_0222B9CC, sub_020342B8, ov80_0222BA5C
 	.word ov83_0224140C, sub_020342B8, 0
-	.word ov83_02241474, sub_020342B8, 0
+	.word BattleCastle_ReceivePlayerChoice, sub_020342B8, 0
 	.word ov83_022414DC, sub_020342B8, 0
 	.word ov83_02241510, sub_020342B8, 0
 	.word ov83_0224514C, sub_020342B8, 0
-	.word ov83_022451B8, sub_020342B8, 0
+	.word BattleCastle_ReceiveOpponentChoice, sub_020342B8, 0
 	.word ov83_02245220, sub_020342B8, 0
 	.word ov83_02245254, sub_020342B8, 0
 	.word sub_02096A7C, sub_020342B8, 0

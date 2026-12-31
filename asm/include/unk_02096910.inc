@@ -56,11 +56,11 @@
 .public ov82_0223F7B4
 .public ov82_0223F814
 .public ov83_0224140C
-.public ov83_02241474
+.public BattleCastle_ReceivePlayerChoice
 .public ov83_022414DC
 .public ov83_02241510
 .public ov83_0224514C
-.public ov83_022451B8
+.public BattleCastle_ReceiveOpponentChoice
 .public ov83_02245220
 .public ov83_02245254
 .public ov84_0223ED34
