@@ -99,13 +99,13 @@ void ov12_02260EA4(BattleSystem *battleSystem, OpponentData *opponentData) {
         }
     } else if (battleType & BATTLE_TYPE_PAL_PARK) {
         if (opponentData->battlerType & BATTLER_TYPE_IS_ENEMY) {
-            SetSpecialController(opponentData, ov12_0225E1D4, NULL, BATTLER_CONTROLLER_AI);
+            SetSpecialController(opponentData, BattleSelection_PalParkCommand, NULL, BATTLER_CONTROLLER_AI);
         } else {
             SetSpecialController(opponentData, ov12_0225DAD4, NULL, BATTLER_CONTROLLER_LOCAL);
         }
     } else if (battleType & BATTLE_TYPE_SAFARI) {
         if (opponentData->battlerType & BATTLER_TYPE_IS_ENEMY) {
-            SetSpecialController(opponentData, ov12_0225E154, NULL, BATTLER_CONTROLLER_AI);
+            SetSpecialController(opponentData, BattleSelection_SafariCommand, NULL, BATTLER_CONTROLLER_AI);
         } else {
             SetSpecialController(opponentData, ov12_0225DAD4, ov12_0225FA44, BATTLER_CONTROLLER_LOCAL);
         }

@@ -53,7 +53,6 @@
 .public CalcMonLevelAndStats
 .public GetMonData
 .public SetMonData
-.public GetMonBaseStat
 .public GetNatureFromPersonality
 .public GetMonSpriteCharAndPlttNarcIdsEx
 .public GetMonPicHeightBySpeciesGenderForm
@@ -76,7 +75,6 @@
 .public MIi_CpuClearFast
 .public MI_CpuFill8
 .public memset
-.public _s32_div_f
 .public gSystem
 .public ov07_0221BEDC
 .public ov07_0221BFE0
@@ -145,7 +143,6 @@
 .public ov12_0223B52C
 .public ov12_0223B580
 .public BattleSystem_IsInitialized
-.public ov12_0223B694
 .public BattleSystem_AreBattleAnimationsOn
 .public BattleSystem_GetTextFrameDelay
 .public ov12_0223B750
@@ -167,7 +164,6 @@
 .public ov12_0223BBD8
 .public BattleSystem_GetHpBar
 .public BattleSystem_SetBattleOutcomeFlags
-.public BattleSystem_Random
 .public BattleSystem_SetRandTemp
 .public ov12_0223BE0C
 .public ov12_0223BF14
@@ -178,7 +174,6 @@
 .public ov12_0223C1C4
 .public ov12_0223C1F4
 .public BattleSystem_PrintBattleMessage
-.public BattleMon_Get
 .public BattleSystem_ApplyTypeChart
 .public BattleSystem_CalcEffectiveness
 .public CheckAbilityActive
@@ -197,8 +192,6 @@
 .public ov12_0225DAD4
 .public ov12_0225E104
 .public ov12_0225E134
-.public ov12_0225E154
-.public ov12_0225E1D4
 .public ov12_0225E1FC
 .public ov12_0225E250
 .public ov12_0225E4CC
@@ -236,7 +229,6 @@
 .public ov12_02261F38
 .public ov12_02261FD4
 .public ov12_02262014
-.public BattleController_EmitSelectedCommand
 .public BattleController_EmitSelectedTarget
 .public BattleController_EmitSelectedBagItem
 .public BattleController_EmitPartyMenuResult
@@ -305,8 +297,6 @@
 .public ov12_02260D28
 .public ov12_02260D84
 .public ov12_0226D128
-.public ov12_0226D140
-.public ov12_0226D141
 .public ov12_0226D15A
 .public ov12_0226D1E8
 .public ov12_0226D1EA

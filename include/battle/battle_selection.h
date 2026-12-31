@@ -166,8 +166,9 @@ void ov12_0225F980(SysTask *task, void *data);
 void ov12_0225FCC0(SysTask *task, void *data);
 
 // Pal Park and Safari Zone
-void ov12_0225E1D4(SysTask *task, void *data);
-void ov12_0225E154(SysTask *task, void *data);
+extern const u8 sSafariEscapeRateStages[13][2];
+void BattleSelection_SafariCommand(SysTask *task, void *data);
+void BattleSelection_PalParkCommand(SysTask *task, void *data);
 
 void ov12_02261EB8(BattleSystem *battleSystem);
 void ov12_02261ED4(BattleSystem *battleSystem);

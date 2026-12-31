@@ -8,10 +8,12 @@
 #include "battle/battle_input.h"
 #include "battle/battle_selection.h"
 #include "battle/battle_system.h"
+#include "battle/overlay_12_0224E4FC.h"
 #include "battle/trainer_ai.h"
 #include "msgdata/msg/msg_0197.h"
 
 #include "filesystem_files_def.h"
+#include "pokemon.h"
 #include "system.h"
 #include "unk_02005D10.h"
 
@@ -245,6 +247,31 @@ void ov12_0225E104(SysTask *task, void *taskData) {
 
 void ov12_0225E134(SysTask *task, void *taskData) {
     BattleCommandTask *data = taskData;
+    BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);
+    Heap_Free(data);
+    SysTask_Destroy(task);
+}
+
+void BattleSelection_SafariCommand(SysTask *task, void *taskData) {
+    BattleCommandTask *data = taskData;
+    int stage = ov12_0223B694(data->battleSystem);
+    BattleContext *ctx = BattleSystem_GetBattleContext(data->battleSystem);
+    u16 species = BattleMon_Get(ctx, data->battler, BMON_DATA_SPECIES, NULL);
+    int rate = GetMonBaseStat(species, BASE_GREAT_MARSH_RATE);
+    rate = sSafariEscapeRateStages[stage][0] * rate / sSafariEscapeRateStages[stage][1];
+    if (BattleSystem_Random(data->battleSystem) % 255 <= rate) {
+        BattleController_EmitSelectedCommand(data->battleSystem, data->battler, BATTLE_INPUT_RUN);
+    } else {
+        BattleController_EmitSelectedCommand(data->battleSystem, data->battler, BATTLE_INPUT_SAFARI_WATCHING);
+    }
+    BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);
+    Heap_Free(data);
+    SysTask_Destroy(task);
+}
+
+void BattleSelection_PalParkCommand(SysTask *task, void *taskData) {
+    BattleCommandTask *data = taskData;
+    BattleController_EmitSelectedCommand(data->battleSystem, data->battler, BATTLE_INPUT_RUN);
     BattleController_EmitClearCommand(data->battleSystem, data->battler, data->command);
     Heap_Free(data);
     SysTask_Destroy(task);

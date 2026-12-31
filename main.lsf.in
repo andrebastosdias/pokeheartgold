@@ -706,7 +706,6 @@ Overlay OVY_12
     Object asm/overlay_12_02237D00.s
     Object src/battle/battle_overlay.c
     Object src/battle/battle_ui_setup.c
-    Object asm/overlay_12_0226BFD8.s
     Object src/battle/battle_link_types.c
     Object asm/overlay_12_0226BFE8.s
     Object src/battle/battle_link_multi_types.c
@@ -721,10 +720,10 @@ Overlay OVY_12
     Object asm/overlay_12_0223A7A0.s
     Object src/battle/battle_system.c
     Object src/battle/battle_command.c
-    Object asm/overlay_12_battle_command.s
     Object src/battle/battle_command_move_data.c
     Object asm/overlay_12_0226C30C.s
     Object src/battle/battle_command_data.c
+    Object src/battle/battle_command_moon_ball.c
     Object asm/overlay_12_0226C3E8.s
     Object src/battle/battle_command_secret_power.c
     Object asm/overlay_12_0226C4C4.s
@@ -775,7 +774,6 @@ Overlay OVY_12
     Object src/battle/battle_display_trainer_slide_tasks.c
     Object src/battle/battle_display_hp_bar_tasks.c
     Object src/battle/battle_selection_command.c
-    Object asm/overlay_12_0225E154.s
     Object src/battle/battle_selection_move.c
     Object src/battle/battle_selection_target.c
     Object asm/overlay_12_0225E830.s
@@ -788,6 +786,8 @@ Overlay OVY_12
     Object src/battle/battle_display_fade_tasks.c
     Object asm/overlay_12_02260584.s
     Object src/battle/battle_display_message_tasks.c
+    Object asm/overlay_12_0226D120.s
+    Object src/battle/battle_selection_safari.c
     Object asm/overlay_12_02260668.s
     Object src/battle/battle_display_mosaic_task.c
     Object src/battle/battle_display_party_gauge_tasks.c

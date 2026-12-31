@@ -1,5 +1,10 @@
 #include "battle/battle_022378C0.h"
 
+const u8 sSoloTypes[2] = {
+    BATTLER_TYPE_SOLO_PLAYER,
+    BATTLER_TYPE_SOLO_ENEMY,
+};
+
 // Rows are local Link IDs and columns are battler IDs
 const u8 sLinkSoloTypes[2][2] = {
     { BATTLER_TYPE_SOLO_PLAYER, BATTLER_TYPE_SOLO_ENEMY  },

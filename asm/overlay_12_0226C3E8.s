@@ -1,24 +1,5 @@
 #include "constants/items.h"
-#include "constants/species.h"
 	.rodata
-
-.public sMoonBallPokemon
-
-sMoonBallPokemon: ; 0x0226C3E8
-	.short SPECIES_NIDORAN_F
-	.short SPECIES_NIDORINA
-	.short SPECIES_NIDOQUEEN
-	.short SPECIES_NIDORAN_M
-	.short SPECIES_NIDORINO
-	.short SPECIES_NIDOKING
-	.short SPECIES_CLEFFA
-	.short SPECIES_CLEFAIRY
-	.short SPECIES_CLEFABLE
-	.short SPECIES_IGGLYBUFF
-	.short SPECIES_JIGGLYPUFF
-	.short SPECIES_WIGGLYTUFF
-	.short SPECIES_SKITTY
-	.short SPECIES_DELCATTY
 
 .public sPickupTable1
 

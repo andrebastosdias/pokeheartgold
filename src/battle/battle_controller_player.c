@@ -335,7 +335,7 @@ static void BattleControllerPlayer_SelectionScreenInput(BattleSystem *battleSyst
                         ctx->unk_4[battlerId] = SSI_STATE_13;
                         ctx->playerActions[battlerId].command = CONTROLLER_COMMAND_SAFARI_THROW_BALL;
                         break;
-                    case 4:
+                    case BATTLE_INPUT_RUN:
                         ctx->unk_0[battlerId] = SSI_STATE_END;
                         ctx->unk_4[battlerId] = SSI_STATE_13;
                         ctx->playerActions[battlerId].command = CONTROLLER_COMMAND_RUN_INPUT;
@@ -358,12 +358,12 @@ static void BattleControllerPlayer_SelectionScreenInput(BattleSystem *battleSyst
                         ctx->unk_4[battlerId] = SSI_STATE_13;
                         ctx->playerActions[battlerId].command = CONTROLLER_COMMAND_SAFARI_RUN;
                         break;
-                    case 4:
+                    case BATTLE_INPUT_RUN:
                         ctx->unk_0[battlerId] = SSI_STATE_END;
                         ctx->unk_4[battlerId] = SSI_STATE_13;
                         ctx->playerActions[battlerId].command = CONTROLLER_COMMAND_RUN_INPUT;
                         break;
-                    case 5:
+                    case BATTLE_INPUT_SAFARI_WATCHING:
                         ctx->unk_0[battlerId] = SSI_STATE_END;
                         ctx->unk_0[battlerId] = SSI_STATE_13;
                         ctx->playerActions[battlerId].command = CONTROLLER_COMMAND_SAFARI_WATCHING;

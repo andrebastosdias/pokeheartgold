@@ -107,6 +107,9 @@ enum BattleMenuInputCodes {
     // Pal Park
     BATTLE_INPUT_BALL = 1,
 
+    // Safari Zone
+    BATTLE_INPUT_SAFARI_WATCHING = 5,
+
     // VS Recorder
     BATTLE_INPUT_STOP = 1,
 

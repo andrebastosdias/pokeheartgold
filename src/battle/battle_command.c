@@ -7122,8 +7122,13 @@ static void Task_GetPokemon(SysTask *task, void *inData) {
     }
 }
 
-extern u8 sStandardBallCatchRates[4];
-extern u16 sMoonBallPokemon[14];
+// Multipliers in tenths
+static const u8 sStandardBallCatchRates[] = {
+    20, // Ultra Ball
+    15, // Great Ball
+    10, // Poké Ball
+    15, // Safari Ball
+};
 
 static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *ctx) {
     s32 catchRate;
@@ -7271,8 +7276,7 @@ static u32 BattleSystem_CalculateBallShakes(BattleSystem *bsys, BattleContext *c
             catchRate = 1;
         }
     } else {
-        // Item IDs from 2-5: Ultra Ball, Great Ball, Pokeball, Safari Ball.
-        ballMultiplier = sStandardBallCatchRates[ctx->itemTemp - 2];
+        ballMultiplier = sStandardBallCatchRates[ctx->itemTemp - ITEM_ULTRA_BALL];
     }
 
     s32 maxHpTimes3 = ctx->battleMons[ctx->battlerIdTarget].maxHp * 3;

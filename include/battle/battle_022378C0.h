@@ -5,6 +5,7 @@
 #include "battle_setup.h"
 #include "overlay_manager.h"
 
+extern const u8 sSoloTypes[2];
 extern const u8 sLinkSoloTypes[2][2];
 extern const u8 sLinkDoubleTypes[2][BATTLER_MAX];
 extern const u8 sLinkMultiTypes[BATTLER_MAX][BATTLER_MAX];

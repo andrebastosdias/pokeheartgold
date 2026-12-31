@@ -10,8 +10,6 @@
 #include "math_util.h"
 #include "pokemon_mood.h"
 
-extern const u8 sSoloTypes[2];
-
 static const u8 sDoubleTypes[BATTLER_MAX] = {
     BATTLER_TYPE_PLAYER_SIDE_SLOT_1,
     BATTLER_TYPE_ENEMY_SIDE_SLOT_1,

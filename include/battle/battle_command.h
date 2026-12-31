@@ -15,6 +15,7 @@ extern const u16 sProtectSuccessChance[4];
 extern const u8 sFlailDamageTable[6][2];
 extern const u16 sLowKickDamageTable[6][2];
 extern const BattleCommandData sBattleCommandData;
+extern const u16 sMoonBallPokemon[14];
 extern const u32 sSecretPowerEffectTable[TERRAIN_OTHERS + 1];
 extern const BtlCmdFunc sBattleScriptCommandTable[225];
 extern const u8 sCamouflageTypeTable[TERRAIN_OTHERS + 1];
